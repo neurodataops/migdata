@@ -1,0 +1,13 @@
+{"timestamp": "2026-02-25T08:34:51.907911+00:00", "level": "INFO", "logger": "run_demo", "message": "[pipeline] started", "data": {"seed": 42, "source": "mock", "conversion": "mock", "loader": "mock", "validation": "mock"}}
+{"timestamp": "2026-02-25T08:35:30.689524+00:00", "level": "INFO", "logger": "run_demo", "message": "[pipeline] started", "data": {"seed": 42, "source": "mock", "conversion": "mock", "loader": "mock", "validation": "mock"}}
+{"timestamp": "2026-02-25T08:35:30.690522+00:00", "level": "INFO", "logger": "run_demo", "message": "[step_1_source] started"}
+{"timestamp": "2026-02-25T08:35:31.661403+00:00", "level": "INFO", "logger": "run_demo", "message": "[step_1_source] completed", "data": {"paths": {"catalog": "C:\\dev\\data-migration\\mock_data\\source_catalog.json", "query_logs": "C:\\dev\\data-migration\\mock_data\\query_logs.json"}}}
+{"timestamp": "2026-02-25T08:35:31.662397+00:00", "level": "INFO", "logger": "run_demo", "message": "[step_2_conversion] started"}
+{"timestamp": "2026-02-25T08:35:31.771698+00:00", "level": "INFO", "logger": "run_demo", "message": "[step_2_conversion] completed", "data": {"paths": {"conversion_report": "C:\\dev\\data-migration\\artifacts\\conversion_report.json", "transpiled_dir": "C:\\dev\\data-migration\\artifacts\\transpiled_sql"}}}
+{"timestamp": "2026-02-25T08:35:31.771698+00:00", "level": "INFO", "logger": "run_demo", "message": "[step_3_load] started"}
+{"timestamp": "2026-02-25T08:35:51.269255+00:00", "level": "INFO", "logger": "run_demo", "message": "[step_3_load] completed", "data": {"paths": {"load_summary": "C:\\dev\\data-migration\\artifacts\\load_summary.json", "target_dir": "C:\\dev\\data-migration\\artifacts\\target_tables"}}}
+{"timestamp": "2026-02-25T08:35:51.269255+00:00", "level": "INFO", "logger": "run_demo", "message": "[step_4_validation] started"}
+{"timestamp": "2026-02-25T08:35:52.719128+00:00", "level": "INFO", "logger": "run_demo", "message": "[step_4_validation] completed", "data": {"paths": {"validation_results": "C:\\dev\\data-migration\\test_results\\validation_results.json", "confidence_scores": "C:\\dev\\data-migration\\test_results\\confidence_scores.csv"}}}
+{"timestamp": "2026-02-25T08:35:52.719128+00:00", "level": "INFO", "logger": "run_demo", "message": "[step_5_tests] started"}
+{"timestamp": "2026-02-25T08:35:53.754559+00:00", "level": "INFO", "logger": "run_demo", "message": "[step_5_tests] completed", "data": {"total": 252, "passed": 252}}
+{"timestamp": "2026-02-25T08:35:53.756564+00:00", "level": "INFO", "logger": "run_demo", "message": "[pipeline] completed", "data": {"elapsed_seconds": 23.07}}

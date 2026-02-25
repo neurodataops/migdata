@@ -1,0 +1,563 @@
+{
+  "generated_at": "2026-02-25T14:05:31.768691",
+  "summary": {
+    "total_objects": 33,
+    "classifications": {
+      "AUTO_CONVERT": 30,
+      "MANUAL_REWRITE_REQUIRED": 3
+    },
+    "total_warnings": 0,
+    "manual_rewrite_count": 3
+  },
+  "objects": [
+    {
+      "object_name": "public.customers",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/public.customers\n+++ databricks/public.customers\n@@ -1,12 +1,12 @@\n CREATE TABLE public.customers (\n-    customer_id INTEGER NOT NULL ENCODE LZO,\n-    first_name VARCHAR(128) NOT NULL ENCODE LZO,\n-    last_name VARCHAR(128) NOT NULL ENCODE BYTEDICT,\n-    email VARCHAR(256) NOT NULL ENCODE LZO,\n-    phone VARCHAR(32) ENCODE LZO,\n-    created_at TIMESTAMP NOT NULL ENCODE LZO,\n-    updated_at TIMESTAMP ENCODE ZSTD,\n-    is_active BOOLEAN NOT NULL ENCODE ZSTD,\n-    lifetime_value DECIMAL(12,2) ENCODE LZO,\n-    segment_code VARCHAR(32) ENCODE ZSTD\n-) DISTSTYLE ALL;\n+ customer_id INTEGER NOT NULL ,\n+ first_name STRING NOT NULL ,\n+ last_name STRING NOT NULL ,\n+ email STRING NOT NULL ,\n+ phone STRING ,\n+ created_at TIMESTAMP NOT NULL ,\n+ updated_at TIMESTAMP ,\n+ is_active BOOLEAN NOT NULL ,\n+ lifetime_value DECIMAL(12,2) ,\n+ segment_code STRING \n+) ;",
+      "sha256": "d759391525e66dd1343bd6c1faf3bd4070946c6c9b0235fbedeb71be240e246d"
+    },
+    {
+      "object_name": "public.orders",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/public.orders\n+++ databricks/public.orders\n@@ -1,12 +1,12 @@\n CREATE TABLE public.orders (\n-    order_id INTEGER NOT NULL ENCODE LZO,\n-    customer_id INTEGER NOT NULL ENCODE ZSTD,\n-    order_date DATE NOT NULL ENCODE BYTEDICT,\n-    status VARCHAR(32) NOT NULL ENCODE RAW,\n-    total_amount DECIMAL(14,2) NOT NULL ENCODE RAW,\n-    discount_amount DECIMAL(10,2) ENCODE ZSTD,\n-    shipping_cost DECIMAL(8,2) ENCODE ZSTD,\n-    currency_code VARCHAR(3) NOT NULL ENCODE RAW,\n-    created_at TIMESTAMP NOT NULL ENCODE LZO,\n-    warehouse_id INTEGER ENCODE LZO\n-) DISTSTYLE AUTO;\n+ order_id INTEGER NOT NULL ,\n+ customer_id INTEGER NOT NULL ,\n+ order_date DATE NOT NULL ,\n+ status STRING NOT NULL ,\n+ total_amount DECIMAL(14,2) NOT NULL ,\n+ discount_amount DECIMAL(10,2) ,\n+ shipping_cost DECIMAL(8,2) ,\n+ currency_code STRING NOT NULL ,\n+ created_at TIMESTAMP NOT NULL ,\n+ warehouse_id INTEGER \n+) ;",
+      "sha256": "17ac24e08f94f2c67f561ace717389e40942b8581308abd12867e099056db710"
+    },
+    {
+      "object_name": "public.order_items",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 3,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/public.order_items\n+++ databricks/public.order_items\n@@ -1,10 +1,10 @@\n CREATE TABLE public.order_items (\n-    item_id INTEGER NOT NULL ENCODE BYTEDICT,\n-    order_id INTEGER NOT NULL ENCODE BYTEDICT,\n-    product_id INTEGER NOT NULL ENCODE LZO,\n-    quantity INTEGER NOT NULL ENCODE RAW,\n-    unit_price DECIMAL(10,2) NOT NULL ENCODE RAW,\n-    discount_pct DECIMAL(5,2) ENCODE ZSTD,\n-    line_total DECIMAL(12,2) NOT NULL ENCODE LZO,\n-    created_at TIMESTAMP NOT NULL ENCODE LZO\n-) DISTSTYLE ALL;\n+ item_id INTEGER NOT NULL ,\n+ order_id INTEGER NOT NULL ,\n+ product_id INTEGER NOT NULL ,\n+ quantity INTEGER NOT NULL ,\n+ unit_price DECIMAL(10,2) NOT NULL ,\n+ discount_pct DECIMAL(5,2) ,\n+ line_total DECIMAL(12,2) NOT NULL ,\n+ created_at TIMESTAMP NOT NULL \n+) ;",
+      "sha256": "5c89137358b64eed930461c9d51630218bb5259e67feae29c05cb3801d717ca4"
+    },
+    {
+      "object_name": "public.products",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/public.products\n+++ databricks/public.products\n@@ -1,12 +1,12 @@\n CREATE TABLE public.products (\n-    product_id INTEGER NOT NULL ENCODE BYTEDICT,\n-    product_name VARCHAR(256) NOT NULL ENCODE RAW,\n-    category_id INTEGER NOT NULL ENCODE ZSTD,\n-    sku VARCHAR(64) NOT NULL ENCODE RAW,\n-    price DECIMAL(10,2) NOT NULL ENCODE RAW,\n-    cost DECIMAL(10,2) ENCODE ZSTD,\n-    weight_kg DECIMAL(6,2) ENCODE RAW,\n-    is_active BOOLEAN NOT NULL ENCODE LZO,\n-    created_at TIMESTAMP NOT NULL ENCODE ZSTD,\n-    updated_at TIMESTAMP ENCODE ZSTD\n-) DISTSTYLE KEY;\n+ product_id INTEGER NOT NULL ,\n+ product_name STRING NOT NULL ,\n+ category_id INTEGER NOT NULL ,\n+ sku STRING NOT NULL ,\n+ price DECIMAL(10,2) NOT NULL ,\n+ cost DECIMAL(10,2) ,\n+ weight_kg DECIMAL(6,2) ,\n+ is_active BOOLEAN NOT NULL ,\n+ created_at TIMESTAMP NOT NULL ,\n+ updated_at TIMESTAMP \n+) ;",
+      "sha256": "4796fd2c35537d0fb585d464f7eec93a5a7bc8aae8e3d554677a79d8db467230"
+    },
+    {
+      "object_name": "public.categories",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/public.categories\n+++ databricks/public.categories\n@@ -1,8 +1,8 @@\n CREATE TABLE public.categories (\n-    id INTEGER NOT NULL ENCODE LZO,\n-    code VARCHAR(32) NOT NULL ENCODE LZO,\n-    name VARCHAR(128) NOT NULL ENCODE RAW,\n-    description VARCHAR(512) ENCODE BYTEDICT,\n-    is_active BOOLEAN NOT NULL ENCODE RAW,\n-    sort_order INTEGER ENCODE LZO\n-) DISTSTYLE ALL;\n+ id INTEGER NOT NULL ,\n+ code STRING NOT NULL ,\n+ name STRING NOT NULL ,\n+ description STRING ,\n+ is_active BOOLEAN NOT NULL ,\n+ sort_order INTEGER \n+) ;",
+      "sha256": "77cdda34539d4001bd4dd4ea66ae3786f73326979a397ec9978089bfeace730e"
+    },
+    {
+      "object_name": "analytics.page_views",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/analytics.page_views\n+++ databricks/analytics.page_views\n@@ -1,12 +1,12 @@\n CREATE TABLE analytics.page_views (\n-    event_id BIGINT NOT NULL ENCODE BYTEDICT,\n-    user_id INTEGER NOT NULL ENCODE BYTEDICT,\n-    event_type VARCHAR(64) NOT NULL ENCODE ZSTD,\n-    event_timestamp TIMESTAMP NOT NULL ENCODE RAW,\n-    session_id VARCHAR(128) ENCODE ZSTD,\n-    page_url VARCHAR(1024) ENCODE ZSTD,\n-    referrer_url VARCHAR(1024) ENCODE RAW,\n-    device_type VARCHAR(32) ENCODE BYTEDICT,\n-    country_code VARCHAR(2) ENCODE BYTEDICT,\n-    properties VARCHAR(4096) ENCODE RAW\n-) DISTSTYLE ALL;\n+ event_id BIGINT NOT NULL ,\n+ user_id INTEGER NOT NULL ,\n+ event_type STRING NOT NULL ,\n+ event_timestamp TIMESTAMP NOT NULL ,\n+ session_id STRING ,\n+ page_url STRING ,\n+ referrer_url STRING ,\n+ device_type STRING ,\n+ country_code STRING ,\n+ properties STRING \n+) ;",
+      "sha256": "16a31d70573fa097f1340f1ab11877fc382ea57f417330e77ec731c2c357da79"
+    },
+    {
+      "object_name": "analytics.sessions",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/analytics.sessions\n+++ databricks/analytics.sessions\n@@ -1,12 +1,12 @@\n CREATE TABLE analytics.sessions (\n-    session_id VARCHAR(128) NOT NULL ENCODE LZO,\n-    user_id INTEGER NOT NULL ENCODE ZSTD,\n-    start_time TIMESTAMP NOT NULL ENCODE ZSTD,\n-    end_time TIMESTAMP ENCODE BYTEDICT,\n-    duration_seconds INTEGER ENCODE LZO,\n-    page_count INTEGER ENCODE BYTEDICT,\n-    device_type VARCHAR(32) ENCODE BYTEDICT,\n-    browser VARCHAR(64) ENCODE BYTEDICT,\n-    os VARCHAR(64) ENCODE RAW,\n-    country_code VARCHAR(2) ENCODE LZO\n-) DISTSTYLE EVEN;\n+ session_id STRING NOT NULL ,\n+ user_id INTEGER NOT NULL ,\n+ start_time TIMESTAMP NOT NULL ,\n+ end_time TIMESTAMP ,\n+ duration_seconds INTEGER ,\n+ page_count INTEGER ,\n+ device_type STRING ,\n+ browser STRING ,\n+ os STRING ,\n+ country_code STRING \n+) ;",
+      "sha256": "747d7574ccfa739ef25c4566b2fc9cd7ffd117d5831154d32e7634ba9c9db15c"
+    },
+    {
+      "object_name": "analytics.user_segments",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/analytics.user_segments\n+++ databricks/analytics.user_segments\n@@ -1,8 +1,8 @@\n CREATE TABLE analytics.user_segments (\n-    segment_id INTEGER NOT NULL ENCODE BYTEDICT,\n-    segment_name VARCHAR(128) NOT NULL ENCODE LZO,\n-    criteria_json VARCHAR(4096) ENCODE RAW,\n-    user_count INTEGER ENCODE ZSTD,\n-    created_at TIMESTAMP NOT NULL ENCODE LZO,\n-    updated_by VARCHAR(64) ENCODE RAW\n-) DISTSTYLE ALL;\n+ segment_id INTEGER NOT NULL ,\n+ segment_name STRING NOT NULL ,\n+ criteria_json STRING ,\n+ user_count INTEGER ,\n+ created_at TIMESTAMP NOT NULL ,\n+ updated_by STRING \n+) ;",
+      "sha256": "23834b381df595095f565862aaaed9d7c9173fb64fd078f436f032a57111cd4b"
+    },
+    {
+      "object_name": "analytics.ab_test_results",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/analytics.ab_test_results\n+++ databricks/analytics.ab_test_results\n@@ -1,10 +1,10 @@\n CREATE TABLE analytics.ab_test_results (\n-    test_id INTEGER NOT NULL ENCODE LZO,\n-    test_name VARCHAR(128) NOT NULL ENCODE BYTEDICT,\n-    variant VARCHAR(32) NOT NULL ENCODE LZO,\n-    user_id INTEGER NOT NULL ENCODE LZO,\n-    conversion BOOLEAN NOT NULL ENCODE RAW,\n-    revenue DECIMAL(10,2) ENCODE RAW,\n-    assigned_at TIMESTAMP NOT NULL ENCODE ZSTD,\n-    converted_at TIMESTAMP ENCODE LZO\n-) DISTSTYLE EVEN;\n+ test_id INTEGER NOT NULL ,\n+ test_name STRING NOT NULL ,\n+ variant STRING NOT NULL ,\n+ user_id INTEGER NOT NULL ,\n+ conversion BOOLEAN NOT NULL ,\n+ revenue DECIMAL(10,2) ,\n+ assigned_at TIMESTAMP NOT NULL ,\n+ converted_at TIMESTAMP \n+) ;",
+      "sha256": "62ca0bd548472219922c02961dd73e0081d42fb1c9186fbec4edd3f5634fc9a9"
+    },
+    {
+      "object_name": "analytics.funnel_events",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/analytics.funnel_events\n+++ databricks/analytics.funnel_events\n@@ -1,12 +1,12 @@\n CREATE TABLE analytics.funnel_events (\n-    event_id BIGINT NOT NULL ENCODE LZO,\n-    user_id INTEGER NOT NULL ENCODE ZSTD,\n-    event_type VARCHAR(64) NOT NULL ENCODE ZSTD,\n-    event_timestamp TIMESTAMP NOT NULL ENCODE BYTEDICT,\n-    session_id VARCHAR(128) ENCODE ZSTD,\n-    page_url VARCHAR(1024) ENCODE RAW,\n-    referrer_url VARCHAR(1024) ENCODE BYTEDICT,\n-    device_type VARCHAR(32) ENCODE ZSTD,\n-    country_code VARCHAR(2) ENCODE ZSTD,\n-    properties VARCHAR(4096) ENCODE RAW\n-) DISTSTYLE KEY;\n+ event_id BIGINT NOT NULL ,\n+ user_id INTEGER NOT NULL ,\n+ event_type STRING NOT NULL ,\n+ event_timestamp TIMESTAMP NOT NULL ,\n+ session_id STRING ,\n+ page_url STRING ,\n+ referrer_url STRING ,\n+ device_type STRING ,\n+ country_code STRING ,\n+ properties STRING \n+) ;",
+      "sha256": "39d83bccf5d03b4180a5f4f1241967fde9b49b64d05af57453a3c8fb6e389f71"
+    },
+    {
+      "object_name": "staging.stg_customers_raw",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/staging.stg_customers_raw\n+++ databricks/staging.stg_customers_raw\n@@ -1,9 +1,9 @@\n CREATE TABLE staging.stg_customers_raw (\n-    row_id BIGINT NOT NULL ENCODE BYTEDICT,\n-    raw_payload VARCHAR(65535) ENCODE ZSTD,\n-    source_system VARCHAR(64) ENCODE LZO,\n-    ingested_at TIMESTAMP NOT NULL ENCODE RAW,\n-    file_name VARCHAR(256) ENCODE LZO,\n-    batch_id VARCHAR(64) ENCODE ZSTD,\n-    is_processed BOOLEAN NOT NULL ENCODE ZSTD\n-) DISTSTYLE ALL;\n+ row_id BIGINT NOT NULL ,\n+ raw_payload STRING ,\n+ source_system STRING ,\n+ ingested_at TIMESTAMP NOT NULL ,\n+ file_name STRING ,\n+ batch_id STRING ,\n+ is_processed BOOLEAN NOT NULL \n+) ;",
+      "sha256": "0d2c454eee58543ad71790cb6b975e29e2f442f130489627b4dcf70787250f88"
+    },
+    {
+      "object_name": "staging.stg_orders_raw",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/staging.stg_orders_raw\n+++ databricks/staging.stg_orders_raw\n@@ -1,9 +1,9 @@\n CREATE TABLE staging.stg_orders_raw (\n-    row_id BIGINT NOT NULL ENCODE LZO,\n-    raw_payload VARCHAR(65535) ENCODE LZO,\n-    source_system VARCHAR(64) ENCODE ZSTD,\n-    ingested_at TIMESTAMP NOT NULL ENCODE RAW,\n-    file_name VARCHAR(256) ENCODE BYTEDICT,\n-    batch_id VARCHAR(64) ENCODE ZSTD,\n-    is_processed BOOLEAN NOT NULL ENCODE ZSTD\n-) DISTSTYLE KEY;\n+ row_id BIGINT NOT NULL ,\n+ raw_payload STRING ,\n+ source_system STRING ,\n+ ingested_at TIMESTAMP NOT NULL ,\n+ file_name STRING ,\n+ batch_id STRING ,\n+ is_processed BOOLEAN NOT NULL \n+) ;",
+      "sha256": "e8de532fa1bf353f794933953231d14cd55c672c5f811a411487e8216e3705e4"
+    },
+    {
+      "object_name": "staging.stg_products_raw",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/staging.stg_products_raw\n+++ databricks/staging.stg_products_raw\n@@ -1,9 +1,9 @@\n CREATE TABLE staging.stg_products_raw (\n-    row_id BIGINT NOT NULL ENCODE ZSTD,\n-    raw_payload VARCHAR(65535) ENCODE BYTEDICT,\n-    source_system VARCHAR(64) ENCODE RAW,\n-    ingested_at TIMESTAMP NOT NULL ENCODE BYTEDICT,\n-    file_name VARCHAR(256) ENCODE BYTEDICT,\n-    batch_id VARCHAR(64) ENCODE BYTEDICT,\n-    is_processed BOOLEAN NOT NULL ENCODE LZO\n-) DISTSTYLE EVEN;\n+ row_id BIGINT NOT NULL ,\n+ raw_payload STRING ,\n+ source_system STRING ,\n+ ingested_at TIMESTAMP NOT NULL ,\n+ file_name STRING ,\n+ batch_id STRING ,\n+ is_processed BOOLEAN NOT NULL \n+) ;",
+      "sha256": "12d648640fbf37886eac16f8c392d06ee9de0f03c0f4fb1f922d125fe9c09230"
+    },
+    {
+      "object_name": "staging.stg_transactions_raw",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/staging.stg_transactions_raw\n+++ databricks/staging.stg_transactions_raw\n@@ -1,9 +1,9 @@\n CREATE TABLE staging.stg_transactions_raw (\n-    row_id BIGINT NOT NULL ENCODE ZSTD,\n-    raw_payload VARCHAR(65535) ENCODE ZSTD,\n-    source_system VARCHAR(64) ENCODE BYTEDICT,\n-    ingested_at TIMESTAMP NOT NULL ENCODE ZSTD,\n-    file_name VARCHAR(256) ENCODE RAW,\n-    batch_id VARCHAR(64) ENCODE BYTEDICT,\n-    is_processed BOOLEAN NOT NULL ENCODE ZSTD\n-) DISTSTYLE ALL;\n+ row_id BIGINT NOT NULL ,\n+ raw_payload STRING ,\n+ source_system STRING ,\n+ ingested_at TIMESTAMP NOT NULL ,\n+ file_name STRING ,\n+ batch_id STRING ,\n+ is_processed BOOLEAN NOT NULL \n+) ;",
+      "sha256": "c567ca9094693ad97e93ff3989fa083fdcefb0a7501e5ca09e4893639d8fa12f"
+    },
+    {
+      "object_name": "staging.stg_clickstream",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/staging.stg_clickstream\n+++ databricks/staging.stg_clickstream\n@@ -1,9 +1,9 @@\n CREATE TABLE staging.stg_clickstream (\n-    row_id BIGINT NOT NULL ENCODE LZO,\n-    raw_payload VARCHAR(65535) ENCODE ZSTD,\n-    source_system VARCHAR(64) ENCODE ZSTD,\n-    ingested_at TIMESTAMP NOT NULL ENCODE BYTEDICT,\n-    file_name VARCHAR(256) ENCODE BYTEDICT,\n-    batch_id VARCHAR(64) ENCODE BYTEDICT,\n-    is_processed BOOLEAN NOT NULL ENCODE ZSTD\n-) DISTSTYLE KEY;\n+ row_id BIGINT NOT NULL ,\n+ raw_payload STRING ,\n+ source_system STRING ,\n+ ingested_at TIMESTAMP NOT NULL ,\n+ file_name STRING ,\n+ batch_id STRING ,\n+ is_processed BOOLEAN NOT NULL \n+) ;",
+      "sha256": "377494aa05e61fe6fb109eb426e943c3f16b611caa748426bed3553e87be6a89"
+    },
+    {
+      "object_name": "finance.invoices",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/finance.invoices\n+++ databricks/finance.invoices\n@@ -1,12 +1,12 @@\n CREATE TABLE finance.invoices (\n-    id INTEGER NOT NULL ENCODE BYTEDICT,\n-    reference_number VARCHAR(64) NOT NULL ENCODE BYTEDICT,\n-    amount DECIMAL(14,2) NOT NULL ENCODE RAW,\n-    currency_code VARCHAR(3) NOT NULL ENCODE BYTEDICT,\n-    transaction_date DATE NOT NULL ENCODE BYTEDICT,\n-    status VARCHAR(32) NOT NULL ENCODE ZSTD,\n-    customer_id INTEGER ENCODE ZSTD,\n-    notes VARCHAR(1024) ENCODE RAW,\n-    created_at TIMESTAMP NOT NULL ENCODE ZSTD,\n-    updated_at TIMESTAMP ENCODE LZO\n-) DISTSTYLE EVEN;\n+ id INTEGER NOT NULL ,\n+ reference_number STRING NOT NULL ,\n+ amount DECIMAL(14,2) NOT NULL ,\n+ currency_code STRING NOT NULL ,\n+ transaction_date DATE NOT NULL ,\n+ status STRING NOT NULL ,\n+ customer_id INTEGER ,\n+ notes STRING ,\n+ created_at TIMESTAMP NOT NULL ,\n+ updated_at TIMESTAMP \n+) ;",
+      "sha256": "e24a62ae4f113224d23b00fc64dae50888d52e05e3e86cfc30296697fd0a8a6c"
+    },
+    {
+      "object_name": "finance.payments",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/finance.payments\n+++ databricks/finance.payments\n@@ -1,11 +1,11 @@\n CREATE TABLE finance.payments (\n-    payment_id INTEGER NOT NULL ENCODE BYTEDICT,\n-    invoice_id INTEGER NOT NULL ENCODE ZSTD,\n-    payment_method VARCHAR(32) NOT NULL ENCODE LZO,\n-    amount DECIMAL(14,2) NOT NULL ENCODE LZO,\n-    currency_code VARCHAR(3) NOT NULL ENCODE ZSTD,\n-    payment_date DATE NOT NULL ENCODE LZO,\n-    status VARCHAR(32) NOT NULL ENCODE LZO,\n-    gateway_ref VARCHAR(128) ENCODE ZSTD,\n-    created_at TIMESTAMP NOT NULL ENCODE BYTEDICT\n-) DISTSTYLE KEY;\n+ payment_id INTEGER NOT NULL ,\n+ invoice_id INTEGER NOT NULL ,\n+ payment_method STRING NOT NULL ,\n+ amount DECIMAL(14,2) NOT NULL ,\n+ currency_code STRING NOT NULL ,\n+ payment_date DATE NOT NULL ,\n+ status STRING NOT NULL ,\n+ gateway_ref STRING ,\n+ created_at TIMESTAMP NOT NULL \n+) ;",
+      "sha256": "176518bd0d0be6c07f660ce04c93caf92858c455bc096e32ad5a489f080b23b9"
+    },
+    {
+      "object_name": "finance.refunds",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/finance.refunds\n+++ databricks/finance.refunds\n@@ -1,12 +1,12 @@\n CREATE TABLE finance.refunds (\n-    id INTEGER NOT NULL ENCODE BYTEDICT,\n-    reference_number VARCHAR(64) NOT NULL ENCODE RAW,\n-    amount DECIMAL(14,2) NOT NULL ENCODE RAW,\n-    currency_code VARCHAR(3) NOT NULL ENCODE ZSTD,\n-    transaction_date DATE NOT NULL ENCODE RAW,\n-    status VARCHAR(32) NOT NULL ENCODE ZSTD,\n-    customer_id INTEGER ENCODE RAW,\n-    notes VARCHAR(1024) ENCODE BYTEDICT,\n-    created_at TIMESTAMP NOT NULL ENCODE ZSTD,\n-    updated_at TIMESTAMP ENCODE RAW\n-) DISTSTYLE EVEN;\n+ id INTEGER NOT NULL ,\n+ reference_number STRING NOT NULL ,\n+ amount DECIMAL(14,2) NOT NULL ,\n+ currency_code STRING NOT NULL ,\n+ transaction_date DATE NOT NULL ,\n+ status STRING NOT NULL ,\n+ customer_id INTEGER ,\n+ notes STRING ,\n+ created_at TIMESTAMP NOT NULL ,\n+ updated_at TIMESTAMP \n+) ;",
+      "sha256": "5601995905b71ff6adf44b97a0291ead3239994a92e99185af1df85fd3199f9a"
+    },
+    {
+      "object_name": "finance.ledger_entries",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/finance.ledger_entries\n+++ databricks/finance.ledger_entries\n@@ -1,12 +1,12 @@\n CREATE TABLE finance.ledger_entries (\n-    id INTEGER NOT NULL ENCODE LZO,\n-    reference_number VARCHAR(64) NOT NULL ENCODE ZSTD,\n-    amount DECIMAL(14,2) NOT NULL ENCODE RAW,\n-    currency_code VARCHAR(3) NOT NULL ENCODE ZSTD,\n-    transaction_date DATE NOT NULL ENCODE RAW,\n-    status VARCHAR(32) NOT NULL ENCODE LZO,\n-    customer_id INTEGER ENCODE ZSTD,\n-    notes VARCHAR(1024) ENCODE RAW,\n-    created_at TIMESTAMP NOT NULL ENCODE RAW,\n-    updated_at TIMESTAMP ENCODE ZSTD\n-) DISTSTYLE KEY;\n+ id INTEGER NOT NULL ,\n+ reference_number STRING NOT NULL ,\n+ amount DECIMAL(14,2) NOT NULL ,\n+ currency_code STRING NOT NULL ,\n+ transaction_date DATE NOT NULL ,\n+ status STRING NOT NULL ,\n+ customer_id INTEGER ,\n+ notes STRING ,\n+ created_at TIMESTAMP NOT NULL ,\n+ updated_at TIMESTAMP \n+) ;",
+      "sha256": "841ae7c38486e26ba52aed485ec5f393b8834c290aa26c172515ded9f5126d82"
+    },
+    {
+      "object_name": "finance.exchange_rates",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/finance.exchange_rates\n+++ databricks/finance.exchange_rates\n@@ -1,8 +1,8 @@\n CREATE TABLE finance.exchange_rates (\n-    id INTEGER NOT NULL ENCODE RAW,\n-    code VARCHAR(32) NOT NULL ENCODE LZO,\n-    name VARCHAR(128) NOT NULL ENCODE ZSTD,\n-    description VARCHAR(512) ENCODE RAW,\n-    is_active BOOLEAN NOT NULL ENCODE LZO,\n-    sort_order INTEGER ENCODE LZO\n-) DISTSTYLE ALL;\n+ id INTEGER NOT NULL ,\n+ code STRING NOT NULL ,\n+ name STRING NOT NULL ,\n+ description STRING ,\n+ is_active BOOLEAN NOT NULL ,\n+ sort_order INTEGER \n+) ;",
+      "sha256": "7204bb29214240d072fc3dc8ba066afa4234ec8adb005bb4d16b8a09e5f7b69e"
+    },
+    {
+      "object_name": "marketing.campaigns",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/marketing.campaigns\n+++ databricks/marketing.campaigns\n@@ -1,12 +1,12 @@\n CREATE TABLE marketing.campaigns (\n-    campaign_id INTEGER NOT NULL ENCODE ZSTD,\n-    campaign_name VARCHAR(256) NOT NULL ENCODE RAW,\n-    channel VARCHAR(64) NOT NULL ENCODE BYTEDICT,\n-    start_date DATE NOT NULL ENCODE RAW,\n-    end_date DATE ENCODE LZO,\n-    budget DECIMAL(12,2) ENCODE LZO,\n-    spend DECIMAL(12,2) ENCODE BYTEDICT,\n-    status VARCHAR(32) NOT NULL ENCODE RAW,\n-    created_by VARCHAR(64) ENCODE LZO,\n-    created_at TIMESTAMP NOT NULL ENCODE LZO\n-) DISTSTYLE ALL;\n+ campaign_id INTEGER NOT NULL ,\n+ campaign_name STRING NOT NULL ,\n+ channel STRING NOT NULL ,\n+ start_date DATE NOT NULL ,\n+ end_date DATE ,\n+ budget DECIMAL(12,2) ,\n+ spend DECIMAL(12,2) ,\n+ status STRING NOT NULL ,\n+ created_by STRING ,\n+ created_at TIMESTAMP NOT NULL \n+) ;",
+      "sha256": "06a12755fa5bc31441bcebfb1e904c3807c67de66b2b9b98d3daf756104bf158"
+    },
+    {
+      "object_name": "marketing.email_sends",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/marketing.email_sends\n+++ databricks/marketing.email_sends\n@@ -1,12 +1,12 @@\n CREATE TABLE marketing.email_sends (\n-    event_id BIGINT NOT NULL ENCODE BYTEDICT,\n-    user_id INTEGER NOT NULL ENCODE LZO,\n-    event_type VARCHAR(64) NOT NULL ENCODE LZO,\n-    event_timestamp TIMESTAMP NOT NULL ENCODE ZSTD,\n-    session_id VARCHAR(128) ENCODE LZO,\n-    page_url VARCHAR(1024) ENCODE RAW,\n-    referrer_url VARCHAR(1024) ENCODE ZSTD,\n-    device_type VARCHAR(32) ENCODE BYTEDICT,\n-    country_code VARCHAR(2) ENCODE ZSTD,\n-    properties VARCHAR(4096) ENCODE LZO\n-) DISTSTYLE ALL;\n+ event_id BIGINT NOT NULL ,\n+ user_id INTEGER NOT NULL ,\n+ event_type STRING NOT NULL ,\n+ event_timestamp TIMESTAMP NOT NULL ,\n+ session_id STRING ,\n+ page_url STRING ,\n+ referrer_url STRING ,\n+ device_type STRING ,\n+ country_code STRING ,\n+ properties STRING \n+) ;",
+      "sha256": "c68ab5d8f558d6b9bc797c111865bbfdcabf85e051b1cc556068a73a7bac4cea"
+    },
+    {
+      "object_name": "marketing.ad_impressions",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/marketing.ad_impressions\n+++ databricks/marketing.ad_impressions\n@@ -1,12 +1,12 @@\n CREATE TABLE marketing.ad_impressions (\n-    event_id BIGINT NOT NULL ENCODE ZSTD,\n-    user_id INTEGER NOT NULL ENCODE RAW,\n-    event_type VARCHAR(64) NOT NULL ENCODE BYTEDICT,\n-    event_timestamp TIMESTAMP NOT NULL ENCODE ZSTD,\n-    session_id VARCHAR(128) ENCODE ZSTD,\n-    page_url VARCHAR(1024) ENCODE ZSTD,\n-    referrer_url VARCHAR(1024) ENCODE ZSTD,\n-    device_type VARCHAR(32) ENCODE BYTEDICT,\n-    country_code VARCHAR(2) ENCODE LZO,\n-    properties VARCHAR(4096) ENCODE ZSTD\n-) DISTSTYLE KEY;\n+ event_id BIGINT NOT NULL ,\n+ user_id INTEGER NOT NULL ,\n+ event_type STRING NOT NULL ,\n+ event_timestamp TIMESTAMP NOT NULL ,\n+ session_id STRING ,\n+ page_url STRING ,\n+ referrer_url STRING ,\n+ device_type STRING ,\n+ country_code STRING ,\n+ properties STRING \n+) ;",
+      "sha256": "b95b8b39ab952ed3d45645d3d819db44413a1787169eb4dfdb60946aaec60096"
+    },
+    {
+      "object_name": "marketing.conversions",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/marketing.conversions\n+++ databricks/marketing.conversions\n@@ -1,9 +1,9 @@\n CREATE TABLE marketing.conversions (\n-    conversion_id BIGINT NOT NULL ENCODE LZO,\n-    user_id INTEGER NOT NULL ENCODE LZO,\n-    campaign_id INTEGER ENCODE BYTEDICT,\n-    conversion_type VARCHAR(64) NOT NULL ENCODE ZSTD,\n-    revenue DECIMAL(12,2) ENCODE ZSTD,\n-    converted_at TIMESTAMP NOT NULL ENCODE BYTEDICT,\n-    attribution_model VARCHAR(32) ENCODE RAW\n-) DISTSTYLE AUTO;\n+ conversion_id BIGINT NOT NULL ,\n+ user_id INTEGER NOT NULL ,\n+ campaign_id INTEGER ,\n+ conversion_type STRING NOT NULL ,\n+ revenue DECIMAL(12,2) ,\n+ converted_at TIMESTAMP NOT NULL ,\n+ attribution_model STRING \n+) ;",
+      "sha256": "c5960c49dc5d1ded9266717be61189d1cc0960ac6f35bb2c42d8292aeeda2e2f"
+    },
+    {
+      "object_name": "marketing.attribution_touches",
+      "object_type": "TABLE",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 4,
+      "applied_rules": [
+        "remove_diststyle",
+        "remove_encode",
+        "varchar_to_string",
+        "append_using_delta"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/marketing.attribution_touches\n+++ databricks/marketing.attribution_touches\n@@ -1,10 +1,10 @@\n CREATE TABLE marketing.attribution_touches (\n-    touch_id BIGINT NOT NULL ENCODE ZSTD,\n-    user_id INTEGER NOT NULL ENCODE RAW,\n-    campaign_id INTEGER NOT NULL ENCODE LZO,\n-    channel VARCHAR(64) NOT NULL ENCODE RAW,\n-    touch_timestamp TIMESTAMP NOT NULL ENCODE RAW,\n-    touch_position INTEGER NOT NULL ENCODE BYTEDICT,\n-    is_converting_touch BOOLEAN NOT NULL ENCODE RAW,\n-    credit DECIMAL(5,4) ENCODE LZO\n-) DISTSTYLE EVEN;\n+ touch_id BIGINT NOT NULL ,\n+ user_id INTEGER NOT NULL ,\n+ campaign_id INTEGER NOT NULL ,\n+ channel STRING NOT NULL ,\n+ touch_timestamp TIMESTAMP NOT NULL ,\n+ touch_position INTEGER NOT NULL ,\n+ is_converting_touch BOOLEAN NOT NULL ,\n+ credit DECIMAL(5,4) \n+) ;",
+      "sha256": "ba9628b1521d877165eeae1497369e633a400db9132475f47fafeb7047588ad4"
+    },
+    {
+      "object_name": "public.v_active_customers",
+      "object_type": "VIEW",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 1,
+      "applied_rules": [],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/public.v_active_customers\n+++ databricks/public.v_active_customers\n@@ -1,5 +1,5 @@\n CREATE OR REPLACE VIEW public.v_active_customers AS\n SELECT customer_id, first_name, last_name, email, lifetime_value,\n-       created_at, updated_at\n+ created_at, updated_at\n FROM public.customers\n WHERE is_active = TRUE;",
+      "sha256": "99bf6ddaffd0cf9a99d16a05346c63de8da140168822c7db64f9b1e3b0997ffe"
+    },
+    {
+      "object_name": "public.v_order_summary",
+      "object_type": "VIEW",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 3,
+      "applied_rules": [],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/public.v_order_summary\n+++ databricks/public.v_order_summary\n@@ -1,11 +1,11 @@\n CREATE OR REPLACE VIEW public.v_order_summary AS\n SELECT o.order_id, o.customer_id,\n-       c.first_name || ' ' || c.last_name AS customer_name,\n-       o.order_date, o.status, o.total_amount,\n-       COUNT(oi.item_id) AS item_count,\n-       SUM(oi.quantity) AS total_units\n+ c.first_name || ' ' || c.last_name AS customer_name,\n+ o.order_date, o.status, o.total_amount,\n+ COUNT(oi.item_id) AS item_count,\n+ SUM(oi.quantity) AS total_units\n FROM public.orders o\n JOIN public.customers c ON o.customer_id = c.customer_id\n LEFT JOIN public.order_items oi ON o.order_id = oi.order_id\n GROUP BY o.order_id, o.customer_id, c.first_name, c.last_name,\n-         o.order_date, o.status, o.total_amount;\n+ o.order_date, o.status, o.total_amount;",
+      "sha256": "94bfebbfa820c415b0521ae22ff8926d31689cf595cee7ed9613f75db66c76bf"
+    },
+    {
+      "object_name": "marketing.v_campaign_performance",
+      "object_type": "VIEW",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 2,
+      "applied_rules": [],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/marketing.v_campaign_performance\n+++ databricks/marketing.v_campaign_performance\n@@ -1,10 +1,10 @@\n CREATE OR REPLACE VIEW marketing.v_campaign_performance AS\n SELECT c.campaign_id, c.campaign_name, c.channel, c.budget, c.spend,\n-       COUNT(DISTINCT cv.conversion_id) AS conversions,\n-       COALESCE(SUM(cv.revenue), 0) AS total_revenue,\n-       CASE WHEN c.spend > 0\n-            THEN ROUND((COALESCE(SUM(cv.revenue), 0) - c.spend) / c.spend * 100, 2)\n-            ELSE 0 END AS roi_pct\n+ COUNT(DISTINCT cv.conversion_id) AS conversions,\n+ COALESCE(SUM(cv.revenue), 0) AS total_revenue,\n+ CASE WHEN c.spend > 0\n+ THEN ROUND((COALESCE(SUM(cv.revenue), 0) - c.spend) / c.spend * 100, 2)\n+ ELSE 0 END AS roi_pct\n FROM marketing.campaigns c\n LEFT JOIN marketing.conversions cv ON c.campaign_id = cv.campaign_id\n GROUP BY c.campaign_id, c.campaign_name, c.channel, c.budget, c.spend;",
+      "sha256": "37fd2178ab661f4bad8c91ef3cf97153de3119e7c02ee984bd40cf36e5773b2a"
+    },
+    {
+      "object_name": "analytics.sp_refresh_user_segments",
+      "object_type": "PROCEDURE",
+      "classification": "MANUAL_REWRITE_REQUIRED",
+      "difficulty": 10,
+      "applied_rules": [
+        "getdate_to_current_timestamp",
+        "dateadd_rewrite"
+      ],
+      "warnings": [],
+      "manual_flags": [
+        "stored_procedure",
+        "plpgsql_function",
+        "raise_statement"
+      ],
+      "diff": "--- source/analytics.sp_refresh_user_segments\n+++ databricks/analytics.sp_refresh_user_segments\n@@ -1,17 +1,17 @@\n CREATE OR REPLACE PROCEDURE analytics.sp_refresh_user_segments()\n AS $$\n DECLARE\n-    v_count INT;\n+ v_count INT;\n BEGIN\n-    DELETE FROM analytics.user_segments WHERE created_at < DATEADD(day, -90, GETDATE());\n+ DELETE FROM analytics.user_segments WHERE created_at < DATE_ADD(CURRENT_TIMESTAMP(, INTERVAL -90 day));\n \n-    INSERT INTO analytics.user_segments (segment_name, criteria_json, user_count, created_at)\n-    SELECT 'high_value', '{\"ltv_min\": 1000}',\n-           COUNT(*), GETDATE()\n-    FROM public.customers\n-    WHERE lifetime_value >= 1000;\n+ INSERT INTO analytics.user_segments (segment_name, criteria_json, user_count, created_at)\n+ SELECT 'high_value', '{\"ltv_min\": 1000}',\n+ COUNT(*), CURRENT_TIMESTAMP()\n+ FROM public.customers\n+ WHERE lifetime_value >= 1000;\n \n-    GET DIAGNOSTICS v_count = ROW_COUNT;\n-    RAISE INFO 'Refreshed segments: % rows', v_count;\n+ GET DIAGNOSTICS v_count = ROW_COUNT;\n+ RAISE INFO 'Refreshed segments: % rows', v_count;\n END;\n $$ LANGUAGE plpgsql;",
+      "sha256": "2ec4d1aa076b2598091e00db89de5eea953d2aba27e39f796eb9427eb3591961"
+    },
+    {
+      "object_name": "finance.sp_daily_revenue_snapshot",
+      "object_type": "PROCEDURE",
+      "classification": "MANUAL_REWRITE_REQUIRED",
+      "difficulty": 10,
+      "applied_rules": [
+        "getdate_to_current_timestamp"
+      ],
+      "warnings": [],
+      "manual_flags": [
+        "stored_procedure",
+        "plpgsql_function",
+        "raise_statement",
+        "if_then"
+      ],
+      "diff": "--- source/finance.sp_daily_revenue_snapshot\n+++ databricks/finance.sp_daily_revenue_snapshot\n@@ -1,15 +1,15 @@\n CREATE OR REPLACE PROCEDURE finance.sp_daily_revenue_snapshot(p_date DATE)\n AS $$\n BEGIN\n-    INSERT INTO finance.ledger_entries (reference_number, amount, currency_code,\n-                                        transaction_date, status, created_at)\n-    SELECT 'SNAP-' || TO_CHAR(p_date, 'YYYYMMDD'),\n-           SUM(total_amount), 'USD', p_date, 'posted', GETDATE()\n-    FROM public.orders\n-    WHERE order_date = p_date AND status = 'completed';\n+ INSERT INTO finance.ledger_entries (reference_number, amount, currency_code,\n+ transaction_date, status, created_at)\n+ SELECT 'SNAP-' || TO_CHAR(p_date, 'YYYYMMDD'),\n+ SUM(total_amount), 'USD', p_date, 'posted', CURRENT_TIMESTAMP()\n+ FROM public.orders\n+ WHERE order_date = p_date AND status = 'completed';\n \n-    IF NOT FOUND THEN\n-        RAISE WARNING 'No completed orders for %', p_date;\n-    END IF;\n+ IF NOT FOUND THEN\n+ RAISE WARNING 'No completed orders for %', p_date;\n+ END IF;\n END;\n $$ LANGUAGE plpgsql;",
+      "sha256": "154b7e28531cf2cf7e309c5c71d619ccc550a9e5523c559a556d9147aa845d7e"
+    },
+    {
+      "object_name": "marketing.sp_campaign_roi_report",
+      "object_type": "PROCEDURE",
+      "classification": "MANUAL_REWRITE_REQUIRED",
+      "difficulty": 10,
+      "applied_rules": [],
+      "warnings": [],
+      "manual_flags": [
+        "stored_procedure",
+        "plpgsql_function",
+        "cursor_usage",
+        "raise_statement",
+        "for_loop",
+        "loop_construct"
+      ],
+      "diff": "--- source/marketing.sp_campaign_roi_report\n+++ databricks/marketing.sp_campaign_roi_report\n@@ -1,24 +1,24 @@\n CREATE OR REPLACE PROCEDURE marketing.sp_campaign_roi_report(\n-    p_start_date DATE, p_end_date DATE\n+ p_start_date DATE, p_end_date DATE\n )\n AS $$\n DECLARE\n-    rec RECORD;\n-    v_cursor CURSOR FOR\n-        SELECT c.campaign_id, c.campaign_name, c.spend,\n-               COALESCE(SUM(cv.revenue), 0) AS total_revenue\n-        FROM marketing.campaigns c\n-        LEFT JOIN marketing.conversions cv ON c.campaign_id = cv.campaign_id\n-            AND cv.converted_at BETWEEN p_start_date AND p_end_date\n-        WHERE c.start_date <= p_end_date\n-        GROUP BY c.campaign_id, c.campaign_name, c.spend;\n+ rec RECORD;\n+ v_cursor CURSOR FOR\n+ SELECT c.campaign_id, c.campaign_name, c.spend,\n+ COALESCE(SUM(cv.revenue), 0) AS total_revenue\n+ FROM marketing.campaigns c\n+ LEFT JOIN marketing.conversions cv ON c.campaign_id = cv.campaign_id\n+ AND cv.converted_at BETWEEN p_start_date AND p_end_date\n+ WHERE c.start_date <= p_end_date\n+ GROUP BY c.campaign_id, c.campaign_name, c.spend;\n BEGIN\n-    FOR rec IN v_cursor LOOP\n-        RAISE INFO 'Campaign: %, Spend: %, Revenue: %, ROI: %',\n-            rec.campaign_name, rec.spend, rec.total_revenue,\n-            CASE WHEN rec.spend > 0\n-                 THEN ROUND((rec.total_revenue - rec.spend) / rec.spend * 100, 2)\n-                 ELSE 0 END;\n-    END LOOP;\n+ FOR rec IN v_cursor LOOP\n+ RAISE INFO 'Campaign: %, Spend: %, Revenue: %, ROI: %',\n+ rec.campaign_name, rec.spend, rec.total_revenue,\n+ CASE WHEN rec.spend > 0\n+ THEN ROUND((rec.total_revenue - rec.spend) / rec.spend * 100, 2)\n+ ELSE 0 END;\n+ END LOOP;\n END;\n $$ LANGUAGE plpgsql;",
+      "sha256": "cd0d857d4cc4fcbef23d323acfefe5d10e0d776aeab0c08a697c3332f28922d7"
+    },
+    {
+      "object_name": "public.f_mask_email",
+      "object_type": "UDF",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 3,
+      "applied_rules": [
+        "len_to_length",
+        "charindex_to_locate"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/public.f_mask_email\n+++ databricks/public.f_mask_email\n@@ -2,9 +2,9 @@\n RETURNS VARCHAR\n STABLE\n AS $$\n-    SELECT CASE\n-        WHEN CHARINDEX('@', p_email) > 0\n-        THEN LEFT(p_email, 1) || '***' || SUBSTRING(p_email, CHARINDEX('@', p_email), LEN(p_email))\n-        ELSE '***'\n-    END\n+ SELECT CASE\n+ WHEN LOCATE('@', p_email) > 0\n+ THEN LEFT(p_email, 1) || '***' || SUBSTRING(p_email, LOCATE('@', p_email), LENGTH(p_email))\n+ ELSE '***'\n+ END\n $$ LANGUAGE sql;",
+      "sha256": "eb4055b49c47591563eecba495ebe553dd551d830c4f810d48f52e40c4398a9e"
+    },
+    {
+      "object_name": "finance.f_fiscal_quarter",
+      "object_type": "UDF",
+      "classification": "AUTO_CONVERT",
+      "difficulty": 2,
+      "applied_rules": [
+        "dateadd_rewrite"
+      ],
+      "warnings": [],
+      "manual_flags": [],
+      "diff": "--- source/finance.f_fiscal_quarter\n+++ databricks/finance.f_fiscal_quarter\n@@ -2,6 +2,6 @@\n RETURNS VARCHAR\n STABLE\n AS $$\n-    SELECT 'FY' || EXTRACT(YEAR FROM DATEADD(month, 3, p_date))\n-           || '-Q' || CEILING(EXTRACT(MONTH FROM DATEADD(month, 3, p_date)) / 3.0)\n+ SELECT 'FY' || EXTRACT(YEAR FROM DATE_ADD(p_date, INTERVAL 3 month))\n+ || '-Q' || CEILING(EXTRACT(MONTH FROM DATE_ADD(p_date, INTERVAL 3 month)) / 3.0)\n $$ LANGUAGE sql;",
+      "sha256": "5760ed5cc2d5f82f64eddbb9c060a623749869bd843cedb94b4e10f8786b2fcf"
+    }
+  ],
+  "flagged_manual_items": [
+    {
+      "object": "analytics.sp_refresh_user_segments",
+      "type": "PROCEDURE",
+      "flags": [
+        "stored_procedure",
+        "plpgsql_function",
+        "raise_statement"
+      ],
+      "guidance": "Rewrite as Databricks notebook or workflow. PL/pgSQL control flow has no Spark SQL equivalent."
+    },
+    {
+      "object": "finance.sp_daily_revenue_snapshot",
+      "type": "PROCEDURE",
+      "flags": [
+        "stored_procedure",
+        "plpgsql_function",
+        "raise_statement",
+        "if_then"
+      ],
+      "guidance": "Rewrite as Databricks notebook or workflow. PL/pgSQL control flow has no Spark SQL equivalent."
+    },
+    {
+      "object": "marketing.sp_campaign_roi_report",
+      "type": "PROCEDURE",
+      "flags": [
+        "stored_procedure",
+        "plpgsql_function",
+        "cursor_usage",
+        "raise_statement",
+        "for_loop",
+        "loop_construct"
+      ],
+      "guidance": "Rewrite as Databricks notebook or workflow. PL/pgSQL control flow has no Spark SQL equivalent."
+    }
+  ]
+}

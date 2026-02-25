@@ -1,0 +1,4 @@
+{"timestamp": "2026-02-25T08:35:51.280259+00:00", "level": "INFO", "logger": "mock_validator", "message": "[validation] started"}
+{"timestamp": "2026-02-25T08:35:52.704130+00:00", "level": "INFO", "logger": "mock_validator", "message": "[validation] completed", "data": {"tables": 25, "pass_rate": 93.0}}
+{"timestamp": "2026-02-25T08:35:52.704130+00:00", "level": "INFO", "logger": "mock_validator", "message": "[save] started"}
+{"timestamp": "2026-02-25T08:35:52.718145+00:00", "level": "INFO", "logger": "mock_validator", "message": "[save] completed", "data": {"validation_results": "C:\\dev\\data-migration\\test_results\\validation_results.json", "confidence_csv": "C:\\dev\\data-migration\\test_results\\confidence_scores.csv"}}

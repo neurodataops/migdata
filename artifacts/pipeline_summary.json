@@ -1,0 +1,51 @@
+{
+  "completed_at": "2026-02-25T14:05:53.755559",
+  "elapsed_seconds": 23.07,
+  "seed": 42,
+  "steps": {
+    "source": {
+      "tables": 25,
+      "columns": 213,
+      "queries": 682
+    },
+    "conversion": {
+      "total_objects": 33,
+      "classifications": {
+        "AUTO_CONVERT": 30,
+        "MANUAL_REWRITE_REQUIRED": 3
+      },
+      "total_warnings": 0,
+      "manual_rewrite_count": 3
+    },
+    "load": {
+      "tables_loaded": 25,
+      "total_rows": 46833,
+      "total_parquet_files": 25,
+      "tables_with_mismatches": 3
+    },
+    "validation": {
+      "tables_validated": 25,
+      "tables_skipped": 0,
+      "total_checks": 100,
+      "passed": 93,
+      "failed": 7,
+      "pass_rate": 93.0,
+      "avg_confidence": 0.8706
+    },
+    "tests": {
+      "total": 252,
+      "passed": 252,
+      "failed": 0
+    }
+  },
+  "output_paths": {
+    "catalog": "C:\\dev\\data-migration\\mock_data\\source_catalog.json",
+    "query_logs": "C:\\dev\\data-migration\\mock_data\\query_logs.json",
+    "conversion_report": "C:\\dev\\data-migration\\artifacts\\conversion_report.json",
+    "transpiled_dir": "C:\\dev\\data-migration\\artifacts\\transpiled_sql",
+    "load_summary": "C:\\dev\\data-migration\\artifacts\\load_summary.json",
+    "target_dir": "C:\\dev\\data-migration\\artifacts\\target_tables",
+    "validation_results": "C:\\dev\\data-migration\\test_results\\validation_results.json",
+    "confidence_scores": "C:\\dev\\data-migration\\test_results\\confidence_scores.csv"
+  }
+}

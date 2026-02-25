@@ -1,0 +1,960 @@
+{
+  "generated_at": "2026-02-25T14:05:52.704130",
+  "summary": {
+    "tables_validated": 25,
+    "tables_skipped": 0,
+    "total_checks": 100,
+    "passed": 93,
+    "failed": 7,
+    "pass_rate": 93.0,
+    "avg_confidence": 0.8706
+  },
+  "tables": [
+    {
+      "table": "public.customers",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 1869,
+          "target_count": 1869,
+          "delta_pct": 0.0,
+          "detail": "Source=1869, Target=1869, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "ff121f448b26c8f6ee6e6c8c02e537a9",
+          "source_hash": "ff121f448b26c8f6ee6e6c8c02e537a9",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "public.orders",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "a98c272a95466556462122eb3d39de9c",
+          "source_hash": "a98c272a95466556462122eb3d39de9c",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "public.order_items",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": false,
+          "target_hash": "0286bf820c61715670676793e7be6446",
+          "source_hash": "6446eb7e39767607651716c028fb6820",
+          "detail": "Hash mismatch detected (simulated)"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.705,
+      "difficulty": 3
+    },
+    {
+      "table": "public.products",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "e84181f55fa2fb0abe4725682540b579",
+          "source_hash": "e84181f55fa2fb0abe4725682540b579",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": false,
+          "drift_count": 1,
+          "drift_items": [
+            {
+              "column": "is_active",
+              "issue": "type_mismatch",
+              "expected": "BOOLEAN",
+              "actual": "STRING"
+            }
+          ],
+          "detail": "1 drift(s) detected"
+        }
+      ],
+      "confidence": 0.69,
+      "difficulty": 4
+    },
+    {
+      "table": "public.categories",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "13a601db18c1962cb811f7971a190c06",
+          "source_hash": "13a601db18c1962cb811f7971a190c06",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": false,
+          "drift_count": 1,
+          "drift_items": [
+            {
+              "column": "description",
+              "issue": "type_mismatch",
+              "expected": "VARCHAR(512)",
+              "actual": "STRING"
+            }
+          ],
+          "detail": "1 drift(s) detected"
+        }
+      ],
+      "confidence": 0.69,
+      "difficulty": 4
+    },
+    {
+      "table": "analytics.page_views",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "source_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "analytics.sessions",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "d5a5a10993f8b7feb6176430706f152b",
+          "source_hash": "d5a5a10993f8b7feb6176430706f152b",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "analytics.user_segments",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 1923,
+          "target_count": 1923,
+          "delta_pct": 0.0,
+          "detail": "Source=1923, Target=1923, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": false,
+          "target_hash": "c49c3aa6c22bf8efb008757c1fe1fd87",
+          "source_hash": "78df1ef1c757800bfe8fb22c6aa3c94c",
+          "detail": "Hash mismatch detected (simulated)"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.69,
+      "difficulty": 4
+    },
+    {
+      "table": "analytics.ab_test_results",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "cad039a70ae848257f59144a6c9cfe9b",
+          "source_hash": "cad039a70ae848257f59144a6c9cfe9b",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "analytics.funnel_events",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "source_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "staging.stg_customers_raw",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "source_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "staging.stg_orders_raw",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 122,
+          "target_count": 122,
+          "delta_pct": 0.0,
+          "detail": "Source=122, Target=122, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "source_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "staging.stg_products_raw",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "source_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": false,
+          "drift_count": 1,
+          "drift_items": [
+            {
+              "column": "source_system",
+              "issue": "type_mismatch",
+              "expected": "VARCHAR(64)",
+              "actual": "STRING"
+            }
+          ],
+          "detail": "1 drift(s) detected"
+        }
+      ],
+      "confidence": 0.69,
+      "difficulty": 4
+    },
+    {
+      "table": "staging.stg_transactions_raw",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 1653,
+          "target_count": 1653,
+          "delta_pct": 0.0,
+          "detail": "Source=1653, Target=1653, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "source_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "staging.stg_clickstream",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 1266,
+          "target_count": 1266,
+          "delta_pct": 0.0,
+          "detail": "Source=1266, Target=1266, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "source_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "finance.invoices",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "3b403f7d7f6d18306086be77ad60e42e",
+          "source_hash": "3b403f7d7f6d18306086be77ad60e42e",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "finance.payments",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "0b9d294c46889a47ddec8321b6d225bd",
+          "source_hash": "0b9d294c46889a47ddec8321b6d225bd",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "finance.refunds",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "3b403f7d7f6d18306086be77ad60e42e",
+          "source_hash": "3b403f7d7f6d18306086be77ad60e42e",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "finance.ledger_entries",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "3b403f7d7f6d18306086be77ad60e42e",
+          "source_hash": "3b403f7d7f6d18306086be77ad60e42e",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "finance.exchange_rates",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": false,
+          "target_hash": "13a601db18c1962cb811f7971a190c06",
+          "source_hash": "60c091a1797f118bc2691c81bd106a31",
+          "detail": "Hash mismatch detected (simulated)"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.69,
+      "difficulty": 4
+    },
+    {
+      "table": "marketing.campaigns",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": false,
+          "target_hash": "298aa4e840a9022f1e903f03a0d8b2bb",
+          "source_hash": "bb2b8d0a30f309e1f2209a048e4aa892",
+          "detail": "Hash mismatch detected (simulated)"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.69,
+      "difficulty": 4
+    },
+    {
+      "table": "marketing.email_sends",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "source_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "marketing.ad_impressions",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "source_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "marketing.conversions",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "3937f5045ada30007296f8eada4a22ec",
+          "source_hash": "3937f5045ada30007296f8eada4a22ec",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "marketing.attribution_touches",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "f54ddb8a7c9dffca2d5dee6175b38f05",
+          "source_hash": "f54ddb8a7c9dffca2d5dee6175b38f05",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    }
+  ]
+}

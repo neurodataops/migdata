@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Migration Test Report</title>
+<style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 2rem; background: #f8f9fa; color: #333; }
+    h1 { color: #1a1a2e; }
+    .summary { display: flex; gap: 1.5rem; margin: 1.5rem 0; }
+    .card { background: white; border-radius: 8px; padding: 1.2rem 1.8rem;
+             box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; min-width: 120px; }
+    .card .value { font-size: 2rem; font-weight: 700; }
+    .card .label { font-size: 0.85rem; color: #666; margin-top: 0.3rem; }
+    .card.green .value { color: #27ae60; }
+    .card.red .value { color: #e74c3c; }
+    .card.blue .value { color: #2980b9; }
+    table { width: 100%; border-collapse: collapse; background: white;
+             border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    th { background: #1a1a2e; color: white; padding: 0.8rem 1rem; text-align: left; }
+    td { padding: 0.6rem 1rem; border-bottom: 1px solid #eee; }
+    tr.suite-header td { background: #eef2f7; font-size: 0.95rem; }
+    tr.pass td { }
+    tr.fail td { background: #fff5f5; }
+    .status { font-weight: 700; width: 50px; }
+    .status.pass { color: #27ae60; }
+    .status.fail { color: #e74c3c; }
+    .timestamp { color: #999; font-size: 0.85rem; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<h1>Migration Toolkit — Test Report</h1>
+<div class="summary">
+    <div class="card blue"><div class="value">252</div><div class="label">Total Tests</div></div>
+    <div class="card green"><div class="value">252</div><div class="label">Passed</div></div>
+    <div class="card red"><div class="value">0</div><div class="label">Failed</div></div>
+    <div class="card green">
+        <div class="value">100.0%</div><div class="label">Pass Rate</div></div>
+</div>
+<table>
+<thead><tr><th>Status</th><th>Test Name</th><th>Duration</th><th>Message</th></tr></thead>
+<tbody>
+
+        <tr class="suite-header">
+            <td colspan="4"><strong>schema_conversion</strong>
+            — 106/106 passed</td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_public.customers</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_public.orders</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_public.order_items</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_public.products</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_public.categories</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_analytics.page_views</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_analytics.sessions</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_analytics.user_segments</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_analytics.ab_test_results</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_analytics.funnel_events</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_staging.stg_customers_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_staging.stg_orders_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_staging.stg_products_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_staging.stg_transactions_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_staging.stg_clickstream</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_finance.invoices</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_finance.payments</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_finance.refunds</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_finance.ledger_entries</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_finance.exchange_rates</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_marketing.campaigns</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_marketing.email_sends</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_marketing.ad_impressions</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_marketing.conversions</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>table_in_report_marketing.attribution_touches</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_public.customers</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_public.orders</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_public.order_items</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_public.products</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_public.categories</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_analytics.page_views</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_analytics.sessions</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_analytics.user_segments</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_analytics.ab_test_results</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_analytics.funnel_events</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_staging.stg_customers_raw</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_staging.stg_orders_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_staging.stg_products_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_staging.stg_transactions_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_staging.stg_clickstream</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_finance.invoices</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_finance.payments</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_finance.refunds</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_finance.ledger_entries</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_finance.exchange_rates</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_marketing.campaigns</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_marketing.email_sends</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_marketing.ad_impressions</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_marketing.conversions</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_marketing.attribution_touches</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_public.v_active_customers</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_public.v_order_summary</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>file_exists_marketing.v_campaign_performance</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_analytics_ab_test_results.sql</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_analytics_funnel_events.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_analytics_page_views.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_analytics_sessions.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_analytics_user_segments.sql</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_finance_exchange_rates.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_finance_invoices.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_finance_ledger_entries.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_finance_payments.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_finance_refunds.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_marketing_ad_impressions.sql</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_marketing_attribution_touches.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_marketing_campaigns.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_marketing_conversions.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_marketing_email_sends.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_marketing_v_campaign_performance.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_public_categories.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_public_customers.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_public_orders.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_public_order_items.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_public_products.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_public_v_active_customers.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_public_v_order_summary.sql</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_staging_stg_clickstream.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_staging_stg_customers_raw.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_staging_stg_orders_raw.sql</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_staging_stg_products_raw.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_redshift_keywords_staging_stg_transactions_raw.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_analytics_ab_test_results.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_analytics_funnel_events.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_analytics_page_views.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_analytics_sessions.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_analytics_user_segments.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_finance_exchange_rates.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_finance_invoices.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_finance_ledger_entries.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_finance_payments.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_finance_refunds.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_marketing_ad_impressions.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_marketing_attribution_touches.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_marketing_campaigns.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_marketing_conversions.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_marketing_email_sends.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_public_categories.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_public_customers.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_public_orders.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_public_order_items.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_public_products.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_staging_stg_clickstream.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_staging_stg_customers_raw.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_staging_stg_orders_raw.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_staging_stg_products_raw.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>using_delta_staging_stg_transactions_raw.sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="suite-header">
+            <td colspan="4"><strong>sql_translation</strong>
+            — 17/17 passed</td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_nvl_to_coalesce</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_getdate_to_current_timestamp</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_len_to_length</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_charindex_to_locate</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_varchar_removal</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_identity_rewrite</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_dateadd_rewrite</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_date_part_to_extract</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_random_to_rand</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_numeric_to_decimal</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_sysdate_rewrite</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_double_colon_cast</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>rule_hashtext_to_hash</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>auto_convert_simple</td>
+            <td>0.0020s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>warnings_on_listagg</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>diff_generated</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>idempotent_output</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="suite-header">
+            <td colspan="4"><strong>data_parity</strong>
+            — 100/100 passed</td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_public.customers</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_public.customers</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_public.customers</td>
+            <td>0.0082s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_public.customers</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_public.orders</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_public.orders</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_public.orders</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_public.orders</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_public.order_items</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_public.order_items</td>
+            <td>0.0030s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_public.order_items</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_public.order_items</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_public.products</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_public.products</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_public.products</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_public.products</td>
+            <td>0.0070s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_public.categories</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_public.categories</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_public.categories</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_public.categories</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_analytics.page_views</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_analytics.page_views</td>
+            <td>0.0070s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_analytics.page_views</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_analytics.page_views</td>
+            <td>0.0070s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_analytics.sessions</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_analytics.sessions</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_analytics.sessions</td>
+            <td>0.0063s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_analytics.sessions</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_analytics.user_segments</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_analytics.user_segments</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_analytics.user_segments</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_analytics.user_segments</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_analytics.ab_test_results</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_analytics.ab_test_results</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_analytics.ab_test_results</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_analytics.ab_test_results</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_analytics.funnel_events</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_analytics.funnel_events</td>
+            <td>0.0090s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_analytics.funnel_events</td>
+            <td>0.0070s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_analytics.funnel_events</td>
+            <td>0.0070s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_staging.stg_customers_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_staging.stg_customers_raw</td>
+            <td>0.0070s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_staging.stg_customers_raw</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_staging.stg_customers_raw</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_staging.stg_orders_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_staging.stg_orders_raw</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_staging.stg_orders_raw</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_staging.stg_orders_raw</td>
+            <td>0.0030s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_staging.stg_products_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_staging.stg_products_raw</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_staging.stg_products_raw</td>
+            <td>0.0103s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_staging.stg_products_raw</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_staging.stg_transactions_raw</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_staging.stg_transactions_raw</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_staging.stg_transactions_raw</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_staging.stg_transactions_raw</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_staging.stg_clickstream</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_staging.stg_clickstream</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_staging.stg_clickstream</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_staging.stg_clickstream</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_finance.invoices</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_finance.invoices</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_finance.invoices</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_finance.invoices</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_finance.payments</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_finance.payments</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_finance.payments</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_finance.payments</td>
+            <td>0.0070s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_finance.refunds</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_finance.refunds</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_finance.refunds</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_finance.refunds</td>
+            <td>0.0053s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_finance.ledger_entries</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_finance.ledger_entries</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_finance.ledger_entries</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_finance.ledger_entries</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_finance.exchange_rates</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_finance.exchange_rates</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_finance.exchange_rates</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_finance.exchange_rates</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_marketing.campaigns</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_marketing.campaigns</td>
+            <td>0.0050s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_marketing.campaigns</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_marketing.campaigns</td>
+            <td>0.0060s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_marketing.email_sends</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_marketing.email_sends</td>
+            <td>0.0080s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_marketing.email_sends</td>
+            <td>0.0090s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_marketing.email_sends</td>
+            <td>0.0080s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_marketing.ad_impressions</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_marketing.ad_impressions</td>
+            <td>0.0070s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_marketing.ad_impressions</td>
+            <td>0.0070s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_marketing.ad_impressions</td>
+            <td>0.0063s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_marketing.conversions</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_marketing.conversions</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_marketing.conversions</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_marketing.conversions</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>parquet_exists_marketing.attribution_touches</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>row_count_marketing.attribution_touches</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>columns_present_marketing.attribution_touches</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>not_empty_marketing.attribution_touches</td>
+            <td>0.0040s</td>
+            <td></td>
+        </tr>
+        <tr class="suite-header">
+            <td colspan="4"><strong>edge_cases</strong>
+            — 14/14 passed</td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>empty_sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>comments_only</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>type_alias_FLOAT4</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>type_alias_FLOAT8</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>type_alias_INT2</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>type_alias_INT4</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>type_alias_INT8</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>type_alias_BPCHAR</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>type_alias_TIMESTAMPTZ</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>nvarchar_to_string</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>multiple_rules_combined</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>nullable_columns_parquet</td>
+            <td>0.0090s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>long_sql_200_columns</td>
+            <td>0.0030s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>difficulty_bounded</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="suite-header">
+            <td colspan="4"><strong>manual_flags</strong>
+            — 15/15 passed</td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_stored_procedure</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_plpgsql_function</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_cursor_usage</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_raise_statement</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_for_loop</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_loop_construct</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_if_then</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_dynamic_sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_copy_command</td>
+            <td>0.0010s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_unload_command</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_external_schema</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>detects_create_library</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>no_false_positive_clean_sql</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>all_procs_manual_in_report</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+        <tr class="pass">
+            <td class="status pass">PASS</td>
+            <td>guidance_in_manual_items</td>
+            <td>0.0000s</td>
+            <td></td>
+        </tr>
+</tbody>
+</table>
+<p class="timestamp">Generated: 2026-02-25 14:05:53</p>
+</body>
+</html>

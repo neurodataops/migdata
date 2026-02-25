@@ -1,0 +1,6 @@
+{"timestamp": "2026-02-25T08:35:31.402890+00:00", "level": "INFO", "logger": "mock_redshift", "message": "[extract_catalog] started", "data": {"seed": 42}}
+{"timestamp": "2026-02-25T08:35:31.607390+00:00", "level": "INFO", "logger": "mock_redshift", "message": "[extract_catalog] completed", "data": {"tables": 25, "columns": 213, "constraints": 32, "procs": 3, "udfs": 2, "views": 3}}
+{"timestamp": "2026-02-25T08:35:31.607390+00:00", "level": "INFO", "logger": "mock_redshift", "message": "[extract_query_logs] started", "data": {"seed": 42}}
+{"timestamp": "2026-02-25T08:35:31.628392+00:00", "level": "INFO", "logger": "mock_redshift", "message": "[extract_query_logs] completed", "data": {"entries": 682}}
+{"timestamp": "2026-02-25T08:35:31.628392+00:00", "level": "INFO", "logger": "mock_redshift", "message": "[save] started"}
+{"timestamp": "2026-02-25T08:35:31.661403+00:00", "level": "INFO", "logger": "mock_redshift", "message": "[save] completed", "data": {"catalog_path": "C:\\dev\\data-migration\\mock_data\\source_catalog.json", "logs_path": "C:\\dev\\data-migration\\mock_data\\query_logs.json"}}
