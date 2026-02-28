@@ -4,3 +4,5 @@ plotly>=5.18
 databricks-sql-connector>=2.9
 streamlit>=1.30
 pandas>=2.0
+pyyaml>=6.0
+reportlab>=4.0
