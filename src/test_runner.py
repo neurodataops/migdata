@@ -38,9 +38,26 @@ TARGET_DIR = ARTIFACTS_DIR / "target_tables"
 TRANSPILED_DIR = ARTIFACTS_DIR / "transpiled_sql"
 TEST_RESULTS_DIR = PROJECT_DIR / "test_results"
 
-# Import transpiler for direct testing
+# Detect platform and import the correct transpiler
 sys.path.insert(0, str(PROJECT_DIR / "src"))
-from mock_converter import transpile_sql, MANUAL_PATTERNS  # noqa: E402
+
+def _detect_platform() -> str:
+    """Detect which platform was used by inspecting the source catalog."""
+    catalog_path = MOCK_DATA_DIR / "source_catalog.json"
+    if catalog_path.exists():
+        import json as _json
+        cat = _json.loads(catalog_path.read_text(encoding="utf-8"))
+        # Snowflake catalogs have 'account' key; Redshift catalogs have 'cluster'
+        if "account" in cat:
+            return "snowflake"
+    return "redshift"
+
+_PLATFORM = _detect_platform()
+
+if _PLATFORM == "snowflake":
+    from mock_snowflake_converter import transpile_sql, MANUAL_PATTERNS  # noqa: E402
+else:
+    from mock_converter import transpile_sql, MANUAL_PATTERNS  # noqa: E402
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -132,28 +149,46 @@ def generate_schema_tests() -> list[TestResult]:
                     "schema_conversion", f"file_exists_{obj['object_name']}", make_file_test()
                 ))
 
-    # Test: no Redshift DISTKEY/SORTKEY/ENCODE in transpiled output
+    # Test: no source-platform keywords remain in transpiled output
     for sql_file in TRANSPILED_DIR.glob("*.sql"):
         content = sql_file.read_text(encoding="utf-8")
 
-        def make_clean_test(c=content, f=sql_file.name):
-            def test():
-                body = "\n".join(
-                    l for l in c.splitlines() if not l.strip().startswith("--")
-                )
-                assert not re.search(r"\bDISTKEY\b", body, re.IGNORECASE), \
-                    f"DISTKEY still present in {f}"
-                assert not re.search(r"\bSORTKEY\b", body, re.IGNORECASE), \
-                    f"SORTKEY still present in {f}"
-                assert not re.search(r"\bENCODE\s+\w+", body, re.IGNORECASE), \
-                    f"ENCODE still present in {f}"
-                assert not re.search(r"\bDISSTYLE\b", body, re.IGNORECASE), \
-                    f"DISTSTYLE still present in {f}"
-            return test
+        if _PLATFORM == "snowflake":
+            def make_clean_test(c=content, f=sql_file.name):
+                def test():
+                    body = "\n".join(
+                        l for l in c.splitlines() if not l.strip().startswith("--")
+                    )
+                    assert not re.search(r"\bCLUSTER\s+BY\b", body, re.IGNORECASE), \
+                        f"CLUSTER BY still present in {f}"
+                    assert not re.search(r"\bAUTOINCREMENT\b", body, re.IGNORECASE), \
+                        f"AUTOINCREMENT still present in {f}"
+                    assert not re.search(r"\bTRANSIENT\s+TABLE\b", body, re.IGNORECASE), \
+                        f"TRANSIENT still present in {f}"
+                return test
 
-        results.append(_run_test(
-            "schema_conversion", f"no_redshift_keywords_{sql_file.name}", make_clean_test()
-        ))
+            results.append(_run_test(
+                "schema_conversion", f"no_snowflake_keywords_{sql_file.name}", make_clean_test()
+            ))
+        else:
+            def make_clean_test(c=content, f=sql_file.name):
+                def test():
+                    body = "\n".join(
+                        l for l in c.splitlines() if not l.strip().startswith("--")
+                    )
+                    assert not re.search(r"\bDISTKEY\b", body, re.IGNORECASE), \
+                        f"DISTKEY still present in {f}"
+                    assert not re.search(r"\bSORTKEY\b", body, re.IGNORECASE), \
+                        f"SORTKEY still present in {f}"
+                    assert not re.search(r"\bENCODE\s+\w+", body, re.IGNORECASE), \
+                        f"ENCODE still present in {f}"
+                    assert not re.search(r"\bDISSTYLE\b", body, re.IGNORECASE), \
+                        f"DISTSTYLE still present in {f}"
+                return test
+
+            results.append(_run_test(
+                "schema_conversion", f"no_redshift_keywords_{sql_file.name}", make_clean_test()
+            ))
 
     # Test: USING DELTA present in table DDL
     for sql_file in TRANSPILED_DIR.glob("*.sql"):
@@ -177,47 +212,90 @@ def generate_sql_translation_tests() -> list[TestResult]:
     """Test individual rewrite rules with known inputs."""
     results = []
 
-    cases = [
-        ("nvl_to_coalesce",
-         "SELECT NVL(a, b) FROM t",
-         "COALESCE("),
-        ("getdate_to_current_timestamp",
-         "SELECT GETDATE() AS now",
-         "CURRENT_TIMESTAMP()"),
-        ("len_to_length",
-         "SELECT LEN(name) FROM t",
-         "LENGTH("),
-        ("charindex_to_locate",
-         "SELECT CHARINDEX('@', email) FROM t",
-         "LOCATE("),
-        ("varchar_removal",
-         "CREATE TABLE t (name VARCHAR(256))",
-         "STRING"),
-        ("identity_rewrite",
-         "id INTEGER IDENTITY(1,1)",
-         "GENERATED BY DEFAULT AS IDENTITY"),
-        ("dateadd_rewrite",
-         "SELECT DATEADD(day, -30, GETDATE())",
-         "DATE_ADD"),
-        ("date_part_to_extract",
-         "SELECT DATE_PART('year', order_date) FROM t",
-         "EXTRACT(year FROM"),
-        ("random_to_rand",
-         "SELECT RANDOM() AS r",
-         "RAND()"),
-        ("numeric_to_decimal",
-         "col NUMERIC(12,2)",
-         "DECIMAL(12,2)"),
-        ("sysdate_rewrite",
-         "SELECT SYSDATE FROM dual",
-         "CURRENT_TIMESTAMP()"),
-        ("double_colon_cast",
-         "SELECT total::FLOAT FROM t",
-         "CAST(total AS FLOAT)"),
-        ("hashtext_to_hash",
-         "SELECT HASHTEXT(col) FROM t",
-         "HASH("),
-    ]
+    if _PLATFORM == "snowflake":
+        cases = [
+            ("nvl_to_coalesce",
+             "SELECT NVL(a, b) FROM t",
+             "COALESCE("),
+            ("iff_to_if",
+             "SELECT IFF(x > 0, 'yes', 'no') FROM t",
+             "IF("),
+            ("varchar_removal",
+             "CREATE TABLE t (name VARCHAR(256))",
+             "STRING"),
+            ("dateadd_rewrite",
+             "SELECT DATEADD(day, -30, CURRENT_TIMESTAMP())",
+             "DATE_ADD"),
+            ("double_colon_cast",
+             "SELECT total::FLOAT FROM t",
+             "CAST(total AS FLOAT)"),
+            ("number_to_bigint",
+             "col NUMBER(38,0) NOT NULL",
+             "BIGINT"),
+            ("number_to_decimal",
+             "col NUMBER(12,2)",
+             "DECIMAL(12,2)"),
+            ("timestamp_ntz",
+             "col TIMESTAMP_NTZ NOT NULL",
+             "TIMESTAMP"),
+            ("autoincrement",
+             "id NUMBER(38,0) AUTOINCREMENT",
+             "GENERATED BY DEFAULT AS IDENTITY"),
+            ("position_to_locate",
+             "SELECT POSITION('@' IN email) FROM t",
+             "LOCATE("),
+            ("parse_json",
+             "SELECT PARSE_JSON(col) FROM t",
+             "FROM_JSON("),
+            ("len_to_length",
+             "SELECT LEN(name) FROM t",
+             "LENGTH("),
+            ("regexp_substr",
+             "SELECT REGEXP_SUBSTR(col, '\\d+') FROM t",
+             "REGEXP_EXTRACT("),
+        ]
+    else:
+        cases = [
+            ("nvl_to_coalesce",
+             "SELECT NVL(a, b) FROM t",
+             "COALESCE("),
+            ("getdate_to_current_timestamp",
+             "SELECT GETDATE() AS now",
+             "CURRENT_TIMESTAMP()"),
+            ("len_to_length",
+             "SELECT LEN(name) FROM t",
+             "LENGTH("),
+            ("charindex_to_locate",
+             "SELECT CHARINDEX('@', email) FROM t",
+             "LOCATE("),
+            ("varchar_removal",
+             "CREATE TABLE t (name VARCHAR(256))",
+             "STRING"),
+            ("identity_rewrite",
+             "id INTEGER IDENTITY(1,1)",
+             "GENERATED BY DEFAULT AS IDENTITY"),
+            ("dateadd_rewrite",
+             "SELECT DATEADD(day, -30, GETDATE())",
+             "DATE_ADD"),
+            ("date_part_to_extract",
+             "SELECT DATE_PART('year', order_date) FROM t",
+             "EXTRACT(year FROM"),
+            ("random_to_rand",
+             "SELECT RANDOM() AS r",
+             "RAND()"),
+            ("numeric_to_decimal",
+             "col NUMERIC(12,2)",
+             "DECIMAL(12,2)"),
+            ("sysdate_rewrite",
+             "SELECT SYSDATE FROM dual",
+             "CURRENT_TIMESTAMP()"),
+            ("double_colon_cast",
+             "SELECT total::FLOAT FROM t",
+             "CAST(total AS FLOAT)"),
+            ("hashtext_to_hash",
+             "SELECT HASHTEXT(col) FROM t",
+             "HASH("),
+        ]
 
     for label, input_sql, expected_fragment in cases:
         def make_test(sql=input_sql, frag=expected_fragment, lbl=label):
@@ -347,11 +425,17 @@ def generate_edge_case_tests() -> list[TestResult]:
     results.append(_run_test("edge_cases", "comments_only", test_comments_only))
 
     # Test: all type aliases are converted
-    type_tests = [
-        ("FLOAT4", "FLOAT"), ("FLOAT8", "DOUBLE"),
-        ("INT2", "SMALLINT"), ("INT4", "INT"), ("INT8", "BIGINT"),
-        ("BPCHAR", "STRING"), ("TIMESTAMPTZ", "TIMESTAMP"),
-    ]
+    if _PLATFORM == "snowflake":
+        type_tests = [
+            ("TIMESTAMP_NTZ", "TIMESTAMP"), ("TIMESTAMP_LTZ", "TIMESTAMP"),
+            ("TIMESTAMP_TZ", "TIMESTAMP"), ("VARIANT", "STRING"),
+        ]
+    else:
+        type_tests = [
+            ("FLOAT4", "FLOAT"), ("FLOAT8", "DOUBLE"),
+            ("INT2", "SMALLINT"), ("INT4", "INT"), ("INT8", "BIGINT"),
+            ("BPCHAR", "STRING"), ("TIMESTAMPTZ", "TIMESTAMP"),
+        ]
     for src_type, tgt_type in type_tests:
         def make_type_test(s=src_type, t=tgt_type):
             def test():
@@ -361,22 +445,31 @@ def generate_edge_case_tests() -> list[TestResult]:
             return test
         results.append(_run_test("edge_cases", f"type_alias_{src_type}", make_type_test()))
 
-    # Test: NVARCHAR converted to STRING
-    def test_nvarchar():
-        r = transpile_sql("col NVARCHAR(500)", "nvarchar")
+    # Test: VARCHAR variant converted to STRING
+    def test_varchar_variant():
+        r = transpile_sql("col VARCHAR(500)", "varchar_variant")
         assert "STRING" in r["transpiled_sql"]
 
-    results.append(_run_test("edge_cases", "nvarchar_to_string", test_nvarchar))
+    results.append(_run_test("edge_cases", "varchar_variant_to_string", test_varchar_variant))
 
     # Test: multiple rules applied in single SQL
-    def test_multi_rule():
-        sql = "SELECT NVL(a, b), LEN(name), GETDATE() FROM t DISTSTYLE EVEN"
-        r = transpile_sql(sql, "multi")
-        assert "COALESCE(" in r["transpiled_sql"]
-        assert "LENGTH(" in r["transpiled_sql"]
-        assert "CURRENT_TIMESTAMP()" in r["transpiled_sql"]
-        assert "DISTSTYLE" not in r["transpiled_sql"]
-        assert len(r["applied_rules"]) >= 3
+    if _PLATFORM == "snowflake":
+        def test_multi_rule():
+            sql = "SELECT NVL(a, b), LEN(name), IFF(x > 0, 1, 0) FROM t"
+            r = transpile_sql(sql, "multi")
+            assert "COALESCE(" in r["transpiled_sql"]
+            assert "LENGTH(" in r["transpiled_sql"]
+            assert "IF(" in r["transpiled_sql"]
+            assert len(r["applied_rules"]) >= 3
+    else:
+        def test_multi_rule():
+            sql = "SELECT NVL(a, b), LEN(name), GETDATE() FROM t DISTSTYLE EVEN"
+            r = transpile_sql(sql, "multi")
+            assert "COALESCE(" in r["transpiled_sql"]
+            assert "LENGTH(" in r["transpiled_sql"]
+            assert "CURRENT_TIMESTAMP()" in r["transpiled_sql"]
+            assert "DISTSTYLE" not in r["transpiled_sql"]
+            assert len(r["applied_rules"]) >= 3
 
     results.append(_run_test("edge_cases", "multiple_rules_combined", test_multi_rule))
 
@@ -422,33 +515,61 @@ def generate_manual_flag_tests() -> list[TestResult]:
     """Verify that manual-rewrite patterns are correctly detected."""
     results = []
 
-    # Test each manual pattern
-    pattern_samples = [
-        ("stored_procedure",
-         "CREATE OR REPLACE PROCEDURE sp_test() AS $$ BEGIN NULL; END; $$ LANGUAGE plpgsql;"),
-        ("plpgsql_function",
-         "CREATE FUNCTION f() RETURNS void AS $$ BEGIN NULL; END; $$ LANGUAGE plpgsql;"),
-        ("cursor_usage",
-         "DECLARE my_cursor CURSOR FOR SELECT 1;"),
-        ("raise_statement",
-         "RAISE INFO 'processing row %', v_id;"),
-        ("for_loop",
-         "FOR rec IN SELECT * FROM t LOOP NULL; END LOOP;"),
-        ("loop_construct",
-         "LOOP EXIT WHEN done; END LOOP;"),
-        ("if_then",
-         "IF v_count > 0 THEN INSERT INTO t VALUES (1); END IF;"),
-        ("dynamic_sql",
-         "EXECUTE 'SELECT * FROM ' || table_name;"),
-        ("copy_command",
-         "COPY my_table FROM 's3://bucket/data/' IAM_ROLE 'arn:aws:iam::123:role/r';"),
-        ("unload_command",
-         "UNLOAD ('SELECT * FROM t') TO 's3://bucket/out/';"),
-        ("external_schema",
-         "CREATE EXTERNAL SCHEMA spectrum FROM DATA CATALOG;"),
-        ("create_library",
-         "CREATE LIBRARY my_lib LANGUAGE plpythonu FROM 's3://bucket/lib.zip';"),
-    ]
+    # Test each manual pattern (platform-specific)
+    if _PLATFORM == "snowflake":
+        pattern_samples = [
+            ("stored_procedure",
+             "CREATE OR REPLACE PROCEDURE sp_test() RETURNS VARCHAR LANGUAGE SQL AS $$ BEGIN RETURN 'ok'; END; $$;"),
+            ("javascript_procedure",
+             "CREATE PROCEDURE sp_js() RETURNS VARCHAR LANGUAGE JAVASCRIPT AS $$ return 'ok'; $$;"),
+            ("python_procedure",
+             "CREATE PROCEDURE sp_py() RETURNS VARCHAR LANGUAGE PYTHON AS $$ return 'ok' $$;"),
+            ("resultset_usage",
+             "DECLARE res RESULTSET; BEGIN res := (SELECT 1); END;"),
+            ("execute_immediate",
+             "EXECUTE IMMEDIATE 'SELECT 1';"),
+            ("javascript_api",
+             "var stmt = snowflake.createStatement({sqlText: 'SELECT 1'});"),
+            ("stream_object",
+             "CREATE OR REPLACE STREAM my_stream ON TABLE t;"),
+            ("task_object",
+             "CREATE OR REPLACE TASK my_task WAREHOUSE=WH AS SELECT 1;"),
+            ("stage_object",
+             "CREATE OR REPLACE STAGE my_stage URL='s3://bucket/path/';"),
+            ("file_format",
+             "CREATE OR REPLACE FILE FORMAT my_fmt TYPE='CSV';"),
+            ("copy_into",
+             "COPY INTO my_table FROM @my_stage;"),
+            ("qualify_clause",
+             "SELECT * FROM t QUALIFY ROW_NUMBER() OVER (ORDER BY id) = 1;"),
+        ]
+    else:
+        pattern_samples = [
+            ("stored_procedure",
+             "CREATE OR REPLACE PROCEDURE sp_test() AS $$ BEGIN NULL; END; $$ LANGUAGE plpgsql;"),
+            ("plpgsql_function",
+             "CREATE FUNCTION f() RETURNS void AS $$ BEGIN NULL; END; $$ LANGUAGE plpgsql;"),
+            ("cursor_usage",
+             "DECLARE my_cursor CURSOR FOR SELECT 1;"),
+            ("raise_statement",
+             "RAISE INFO 'processing row %', v_id;"),
+            ("for_loop",
+             "FOR rec IN SELECT * FROM t LOOP NULL; END LOOP;"),
+            ("loop_construct",
+             "LOOP EXIT WHEN done; END LOOP;"),
+            ("if_then",
+             "IF v_count > 0 THEN INSERT INTO t VALUES (1); END IF;"),
+            ("dynamic_sql",
+             "EXECUTE 'SELECT * FROM ' || table_name;"),
+            ("copy_command",
+             "COPY my_table FROM 's3://bucket/data/' IAM_ROLE 'arn:aws:iam::123:role/r';"),
+            ("unload_command",
+             "UNLOAD ('SELECT * FROM t') TO 's3://bucket/out/';"),
+            ("external_schema",
+             "CREATE EXTERNAL SCHEMA spectrum FROM DATA CATALOG;"),
+            ("create_library",
+             "CREATE LIBRARY my_lib LANGUAGE plpythonu FROM 's3://bucket/lib.zip';"),
+        ]
 
     for flag_name, sample_sql in pattern_samples:
         def make_test(sql=sample_sql, flag=flag_name):
@@ -570,27 +691,64 @@ def _to_html_report(all_results: list[TestResult]) -> str:
 <meta charset="UTF-8">
 <title>Migration Test Report</title>
 <style>
-    body {{ font-family: 'Segoe UI', system-ui, sans-serif; margin: 2rem; background: #f8f9fa; color: #333; }}
-    h1 {{ color: #1a1a2e; }}
-    .summary {{ display: flex; gap: 1.5rem; margin: 1.5rem 0; }}
-    .card {{ background: white; border-radius: 8px; padding: 1.2rem 1.8rem;
-             box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; min-width: 120px; }}
-    .card .value {{ font-size: 2rem; font-weight: 700; }}
-    .card .label {{ font-size: 0.85rem; color: #666; margin-top: 0.3rem; }}
-    .card.green .value {{ color: #27ae60; }}
-    .card.red .value {{ color: #e74c3c; }}
-    .card.blue .value {{ color: #2980b9; }}
-    table {{ width: 100%; border-collapse: collapse; background: white;
-             border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }}
-    th {{ background: #1a1a2e; color: white; padding: 0.8rem 1rem; text-align: left; }}
-    td {{ padding: 0.6rem 1rem; border-bottom: 1px solid #eee; }}
-    tr.suite-header td {{ background: #eef2f7; font-size: 0.95rem; }}
+    * {{ box-sizing: border-box; }}
+    body {{
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        margin: 0; padding: 2rem;
+        background: linear-gradient(135deg, #0f1117 0%, #1a1d2e 50%, #0f1117 100%);
+        color: #c4c9e0;
+        min-height: 100vh;
+    }}
+    h1 {{
+        color: #e2e8f0;
+        font-size: 1.8rem;
+        text-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
+        margin-bottom: 0.5rem;
+    }}
+    .summary {{
+        display: flex; gap: 1.2rem; margin: 1.5rem 0; flex-wrap: wrap;
+    }}
+    .card {{
+        background: linear-gradient(145deg, #1e2235, #252a40);
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 12px; padding: 1.2rem 1.8rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+        text-align: center; min-width: 130px;
+        transition: transform 0.2s ease;
+    }}
+    .card:hover {{ transform: translateY(-2px); box-shadow: 0 8px 25px rgba(124,58,237,0.15); }}
+    .card .value {{ font-size: 2rem; font-weight: 700; color: #e2e8f0; }}
+    .card .label {{ font-size: 0.8rem; color: #94a3b8; margin-top: 0.3rem;
+                    text-transform: uppercase; letter-spacing: 0.5px; }}
+    .card.green .value {{ color: #34d399; }}
+    .card.red .value {{ color: #f87171; }}
+    .card.blue .value {{ color: #818cf8; }}
+    table {{
+        width: 100%; border-collapse: collapse;
+        background: #1e2235;
+        border-radius: 12px; overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        border: 1px solid rgba(124, 58, 237, 0.15);
+    }}
+    th {{
+        background: linear-gradient(135deg, #7c3aed, #6d28d9);
+        color: white; padding: 0.9rem 1rem; text-align: left;
+        font-weight: 600; font-size: 0.85rem;
+        text-transform: uppercase; letter-spacing: 0.5px;
+    }}
+    td {{ padding: 0.6rem 1rem; border-bottom: 1px solid rgba(124,58,237,0.1); color: #c4c9e0; }}
+    tr.suite-header td {{
+        background: linear-gradient(135deg, #252a40, #2d3354);
+        font-size: 0.95rem; color: #e2e8f0;
+        border-bottom: 1px solid rgba(124,58,237,0.2);
+    }}
     tr.pass td {{ }}
-    tr.fail td {{ background: #fff5f5; }}
+    tr.fail td {{ background: rgba(248,113,113,0.08); }}
+    tr:hover td {{ background: rgba(124,58,237,0.05); }}
     .status {{ font-weight: 700; width: 50px; }}
-    .status.pass {{ color: #27ae60; }}
-    .status.fail {{ color: #e74c3c; }}
-    .timestamp {{ color: #999; font-size: 0.85rem; margin-top: 1rem; }}
+    .status.pass {{ color: #34d399; }}
+    .status.fail {{ color: #f87171; }}
+    .timestamp {{ color: #64748b; font-size: 0.85rem; margin-top: 1.5rem; }}
 </style>
 </head>
 <body>

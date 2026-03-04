@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-02-25T14:05:52.704130",
+  "generated_at": "2026-03-04T16:32:06.964662",
   "summary": {
     "tables_validated": 25,
     "tables_skipped": 0,
     "total_checks": 100,
-    "passed": 93,
-    "failed": 7,
-    "pass_rate": 93.0,
-    "avg_confidence": 0.8706
+    "passed": 97,
+    "failed": 3,
+    "pass_rate": 97.0,
+    "avg_confidence": 0.8968
   },
   "tables": [
     {
@@ -25,8 +25,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "ff121f448b26c8f6ee6e6c8c02e537a9",
-          "source_hash": "ff121f448b26c8f6ee6e6c8c02e537a9",
+          "target_hash": "b100bde5242a97d6b3acfef0ccd7024c",
+          "source_hash": "b100bde5242a97d6b3acfef0ccd7024c",
           "detail": "Hashes match"
         },
         {
@@ -54,16 +54,16 @@
         {
           "check": "row_count_match",
           "passed": true,
-          "source_count": 2000,
-          "target_count": 2000,
+          "source_count": 1721,
+          "target_count": 1721,
           "delta_pct": 0.0,
-          "detail": "Source=2000, Target=2000, Delta=0.00%"
+          "detail": "Source=1721, Target=1721, Delta=0.00%"
         },
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "a98c272a95466556462122eb3d39de9c",
-          "source_hash": "a98c272a95466556462122eb3d39de9c",
+          "target_hash": "0ec27df9178946a6b06f55921ce81171",
+          "source_hash": "0ec27df9178946a6b06f55921ce81171",
           "detail": "Hashes match"
         },
         {
@@ -98,134 +98,9 @@
         },
         {
           "check": "checksum_match",
-          "passed": false,
-          "target_hash": "0286bf820c61715670676793e7be6446",
-          "source_hash": "6446eb7e39767607651716c028fb6820",
-          "detail": "Hash mismatch detected (simulated)"
-        },
-        {
-          "check": "null_variance",
           "passed": true,
-          "violation_count": 0,
-          "violations": [],
-          "detail": "No null violations"
-        },
-        {
-          "check": "schema_drift",
-          "passed": true,
-          "drift_count": 0,
-          "drift_items": [],
-          "detail": "Schema matches"
-        }
-      ],
-      "confidence": 0.705,
-      "difficulty": 3
-    },
-    {
-      "table": "public.products",
-      "status": "validated",
-      "checks": [
-        {
-          "check": "row_count_match",
-          "passed": true,
-          "source_count": 2000,
-          "target_count": 2000,
-          "delta_pct": 0.0,
-          "detail": "Source=2000, Target=2000, Delta=0.00%"
-        },
-        {
-          "check": "checksum_match",
-          "passed": true,
-          "target_hash": "e84181f55fa2fb0abe4725682540b579",
-          "source_hash": "e84181f55fa2fb0abe4725682540b579",
-          "detail": "Hashes match"
-        },
-        {
-          "check": "null_variance",
-          "passed": true,
-          "violation_count": 0,
-          "violations": [],
-          "detail": "No null violations"
-        },
-        {
-          "check": "schema_drift",
-          "passed": false,
-          "drift_count": 1,
-          "drift_items": [
-            {
-              "column": "is_active",
-              "issue": "type_mismatch",
-              "expected": "BOOLEAN",
-              "actual": "STRING"
-            }
-          ],
-          "detail": "1 drift(s) detected"
-        }
-      ],
-      "confidence": 0.69,
-      "difficulty": 4
-    },
-    {
-      "table": "public.categories",
-      "status": "validated",
-      "checks": [
-        {
-          "check": "row_count_match",
-          "passed": true,
-          "source_count": 2000,
-          "target_count": 2000,
-          "delta_pct": 0.0,
-          "detail": "Source=2000, Target=2000, Delta=0.00%"
-        },
-        {
-          "check": "checksum_match",
-          "passed": true,
-          "target_hash": "13a601db18c1962cb811f7971a190c06",
-          "source_hash": "13a601db18c1962cb811f7971a190c06",
-          "detail": "Hashes match"
-        },
-        {
-          "check": "null_variance",
-          "passed": true,
-          "violation_count": 0,
-          "violations": [],
-          "detail": "No null violations"
-        },
-        {
-          "check": "schema_drift",
-          "passed": false,
-          "drift_count": 1,
-          "drift_items": [
-            {
-              "column": "description",
-              "issue": "type_mismatch",
-              "expected": "VARCHAR(512)",
-              "actual": "STRING"
-            }
-          ],
-          "detail": "1 drift(s) detected"
-        }
-      ],
-      "confidence": 0.69,
-      "difficulty": 4
-    },
-    {
-      "table": "analytics.page_views",
-      "status": "validated",
-      "checks": [
-        {
-          "check": "row_count_match",
-          "passed": true,
-          "source_count": 2000,
-          "target_count": 2000,
-          "delta_pct": 0.0,
-          "detail": "Source=2000, Target=2000, Delta=0.00%"
-        },
-        {
-          "check": "checksum_match",
-          "passed": true,
-          "target_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
-          "source_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "target_hash": "b42c57518890e5ea4f63e8e9189dc644",
+          "source_hash": "b42c57518890e5ea4f63e8e9189dc644",
           "detail": "Hashes match"
         },
         {
@@ -247,6 +122,117 @@
       "difficulty": 4
     },
     {
+      "table": "public.products",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "170edef80a31677b76e9747b02b21dc6",
+          "source_hash": "170edef80a31677b76e9747b02b21dc6",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "public.categories",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "e1d898aacc3d641d304413a843a3ba5a",
+          "source_hash": "e1d898aacc3d641d304413a843a3ba5a",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.94,
+      "difficulty": 4
+    },
+    {
+      "table": "analytics.page_views",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 2000,
+          "target_count": 2000,
+          "delta_pct": 0.0,
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "21cae6310bfbc80364d6b19c956d4e60",
+          "source_hash": "21cae6310bfbc80364d6b19c956d4e60",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.91,
+      "difficulty": 6
+    },
+    {
       "table": "analytics.sessions",
       "status": "validated",
       "checks": [
@@ -261,8 +247,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "d5a5a10993f8b7feb6176430706f152b",
-          "source_hash": "d5a5a10993f8b7feb6176430706f152b",
+          "target_hash": "594b308a1f4ac9b5ad7aab4c97e2afeb",
+          "source_hash": "594b308a1f4ac9b5ad7aab4c97e2afeb",
           "detail": "Hashes match"
         },
         {
@@ -290,17 +276,17 @@
         {
           "check": "row_count_match",
           "passed": true,
-          "source_count": 1923,
-          "target_count": 1923,
+          "source_count": 2000,
+          "target_count": 2000,
           "delta_pct": 0.0,
-          "detail": "Source=1923, Target=1923, Delta=0.00%"
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
         },
         {
           "check": "checksum_match",
-          "passed": false,
-          "target_hash": "c49c3aa6c22bf8efb008757c1fe1fd87",
-          "source_hash": "78df1ef1c757800bfe8fb22c6aa3c94c",
-          "detail": "Hash mismatch detected (simulated)"
+          "passed": true,
+          "target_hash": "63dfce3c1e692e5b20263c0f646cf8ea",
+          "source_hash": "63dfce3c1e692e5b20263c0f646cf8ea",
+          "detail": "Hashes match"
         },
         {
           "check": "null_variance",
@@ -317,8 +303,8 @@
           "detail": "Schema matches"
         }
       ],
-      "confidence": 0.69,
-      "difficulty": 4
+      "confidence": 0.91,
+      "difficulty": 6
     },
     {
       "table": "analytics.ab_test_results",
@@ -335,8 +321,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "cad039a70ae848257f59144a6c9cfe9b",
-          "source_hash": "cad039a70ae848257f59144a6c9cfe9b",
+          "target_hash": "f0d6197dcd21f163061c6f8729f0fed4",
+          "source_hash": "f0d6197dcd21f163061c6f8729f0fed4",
           "detail": "Hashes match"
         },
         {
@@ -354,8 +340,8 @@
           "detail": "Schema matches"
         }
       ],
-      "confidence": 0.94,
-      "difficulty": 4
+      "confidence": 0.91,
+      "difficulty": 6
     },
     {
       "table": "analytics.funnel_events",
@@ -372,8 +358,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
-          "source_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "target_hash": "21cae6310bfbc80364d6b19c956d4e60",
+          "source_hash": "21cae6310bfbc80364d6b19c956d4e60",
           "detail": "Hashes match"
         },
         {
@@ -391,8 +377,8 @@
           "detail": "Schema matches"
         }
       ],
-      "confidence": 0.94,
-      "difficulty": 4
+      "confidence": 0.91,
+      "difficulty": 6
     },
     {
       "table": "staging.stg_customers_raw",
@@ -401,16 +387,16 @@
         {
           "check": "row_count_match",
           "passed": true,
-          "source_count": 2000,
-          "target_count": 2000,
+          "source_count": 1199,
+          "target_count": 1199,
           "delta_pct": 0.0,
-          "detail": "Source=2000, Target=2000, Delta=0.00%"
+          "detail": "Source=1199, Target=1199, Delta=0.00%"
         },
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
-          "source_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "target_hash": "cb87b7c3093e28f0007a582a38ee8371",
+          "source_hash": "cb87b7c3093e28f0007a582a38ee8371",
           "detail": "Hashes match"
         },
         {
@@ -428,8 +414,8 @@
           "detail": "Schema matches"
         }
       ],
-      "confidence": 0.94,
-      "difficulty": 4
+      "confidence": 0.91,
+      "difficulty": 6
     },
     {
       "table": "staging.stg_orders_raw",
@@ -438,16 +424,16 @@
         {
           "check": "row_count_match",
           "passed": true,
-          "source_count": 122,
-          "target_count": 122,
+          "source_count": 2000,
+          "target_count": 2000,
           "delta_pct": 0.0,
-          "detail": "Source=122, Target=122, Delta=0.00%"
+          "detail": "Source=2000, Target=2000, Delta=0.00%"
         },
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
-          "source_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "target_hash": "cb87b7c3093e28f0007a582a38ee8371",
+          "source_hash": "cb87b7c3093e28f0007a582a38ee8371",
           "detail": "Hashes match"
         },
         {
@@ -465,11 +451,85 @@
           "detail": "Schema matches"
         }
       ],
-      "confidence": 0.94,
-      "difficulty": 4
+      "confidence": 0.91,
+      "difficulty": 6
     },
     {
       "table": "staging.stg_products_raw",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 940,
+          "target_count": 940,
+          "delta_pct": 0.0,
+          "detail": "Source=940, Target=940, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "cb87b7c3093e28f0007a582a38ee8371",
+          "source_hash": "cb87b7c3093e28f0007a582a38ee8371",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.91,
+      "difficulty": 6
+    },
+    {
+      "table": "staging.stg_transactions_raw",
+      "status": "validated",
+      "checks": [
+        {
+          "check": "row_count_match",
+          "passed": true,
+          "source_count": 1112,
+          "target_count": 1112,
+          "delta_pct": 0.0,
+          "detail": "Source=1112, Target=1112, Delta=0.00%"
+        },
+        {
+          "check": "checksum_match",
+          "passed": true,
+          "target_hash": "cb87b7c3093e28f0007a582a38ee8371",
+          "source_hash": "cb87b7c3093e28f0007a582a38ee8371",
+          "detail": "Hashes match"
+        },
+        {
+          "check": "null_variance",
+          "passed": true,
+          "violation_count": 0,
+          "violations": [],
+          "detail": "No null violations"
+        },
+        {
+          "check": "schema_drift",
+          "passed": true,
+          "drift_count": 0,
+          "drift_items": [],
+          "detail": "Schema matches"
+        }
+      ],
+      "confidence": 0.91,
+      "difficulty": 6
+    },
+    {
+      "table": "staging.stg_clickstream",
       "status": "validated",
       "checks": [
         {
@@ -483,52 +543,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
-          "source_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
-          "detail": "Hashes match"
-        },
-        {
-          "check": "null_variance",
-          "passed": true,
-          "violation_count": 0,
-          "violations": [],
-          "detail": "No null violations"
-        },
-        {
-          "check": "schema_drift",
-          "passed": false,
-          "drift_count": 1,
-          "drift_items": [
-            {
-              "column": "source_system",
-              "issue": "type_mismatch",
-              "expected": "VARCHAR(64)",
-              "actual": "STRING"
-            }
-          ],
-          "detail": "1 drift(s) detected"
-        }
-      ],
-      "confidence": 0.69,
-      "difficulty": 4
-    },
-    {
-      "table": "staging.stg_transactions_raw",
-      "status": "validated",
-      "checks": [
-        {
-          "check": "row_count_match",
-          "passed": true,
-          "source_count": 1653,
-          "target_count": 1653,
-          "delta_pct": 0.0,
-          "detail": "Source=1653, Target=1653, Delta=0.00%"
-        },
-        {
-          "check": "checksum_match",
-          "passed": true,
-          "target_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
-          "source_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
+          "target_hash": "cb87b7c3093e28f0007a582a38ee8371",
+          "source_hash": "cb87b7c3093e28f0007a582a38ee8371",
           "detail": "Hashes match"
         },
         {
@@ -546,45 +562,8 @@
           "detail": "Schema matches"
         }
       ],
-      "confidence": 0.94,
-      "difficulty": 4
-    },
-    {
-      "table": "staging.stg_clickstream",
-      "status": "validated",
-      "checks": [
-        {
-          "check": "row_count_match",
-          "passed": true,
-          "source_count": 1266,
-          "target_count": 1266,
-          "delta_pct": 0.0,
-          "detail": "Source=1266, Target=1266, Delta=0.00%"
-        },
-        {
-          "check": "checksum_match",
-          "passed": true,
-          "target_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
-          "source_hash": "82c4cf50a8ca60d0ddd181c55ff94007",
-          "detail": "Hashes match"
-        },
-        {
-          "check": "null_variance",
-          "passed": true,
-          "violation_count": 0,
-          "violations": [],
-          "detail": "No null violations"
-        },
-        {
-          "check": "schema_drift",
-          "passed": true,
-          "drift_count": 0,
-          "drift_items": [],
-          "detail": "Schema matches"
-        }
-      ],
-      "confidence": 0.94,
-      "difficulty": 4
+      "confidence": 0.91,
+      "difficulty": 6
     },
     {
       "table": "finance.invoices",
@@ -601,8 +580,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "3b403f7d7f6d18306086be77ad60e42e",
-          "source_hash": "3b403f7d7f6d18306086be77ad60e42e",
+          "target_hash": "f99119a2b24522181040894e736bb0cc",
+          "source_hash": "f99119a2b24522181040894e736bb0cc",
           "detail": "Hashes match"
         },
         {
@@ -614,13 +593,20 @@
         },
         {
           "check": "schema_drift",
-          "passed": true,
-          "drift_count": 0,
-          "drift_items": [],
-          "detail": "Schema matches"
+          "passed": false,
+          "drift_count": 1,
+          "drift_items": [
+            {
+              "column": "notes",
+              "issue": "type_mismatch",
+              "expected": "VARCHAR(1024)",
+              "actual": "STRING"
+            }
+          ],
+          "detail": "1 drift(s) detected"
         }
       ],
-      "confidence": 0.94,
+      "confidence": 0.69,
       "difficulty": 4
     },
     {
@@ -638,8 +624,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "0b9d294c46889a47ddec8321b6d225bd",
-          "source_hash": "0b9d294c46889a47ddec8321b6d225bd",
+          "target_hash": "b23b265eacf732bab125cb5fd18ef788",
+          "source_hash": "b23b265eacf732bab125cb5fd18ef788",
           "detail": "Hashes match"
         },
         {
@@ -675,8 +661,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "3b403f7d7f6d18306086be77ad60e42e",
-          "source_hash": "3b403f7d7f6d18306086be77ad60e42e",
+          "target_hash": "f99119a2b24522181040894e736bb0cc",
+          "source_hash": "f99119a2b24522181040894e736bb0cc",
           "detail": "Hashes match"
         },
         {
@@ -712,8 +698,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "3b403f7d7f6d18306086be77ad60e42e",
-          "source_hash": "3b403f7d7f6d18306086be77ad60e42e",
+          "target_hash": "f99119a2b24522181040894e736bb0cc",
+          "source_hash": "f99119a2b24522181040894e736bb0cc",
           "detail": "Hashes match"
         },
         {
@@ -748,10 +734,10 @@
         },
         {
           "check": "checksum_match",
-          "passed": false,
-          "target_hash": "13a601db18c1962cb811f7971a190c06",
-          "source_hash": "60c091a1797f118bc2691c81bd106a31",
-          "detail": "Hash mismatch detected (simulated)"
+          "passed": true,
+          "target_hash": "e1d898aacc3d641d304413a843a3ba5a",
+          "source_hash": "e1d898aacc3d641d304413a843a3ba5a",
+          "detail": "Hashes match"
         },
         {
           "check": "null_variance",
@@ -768,7 +754,7 @@
           "detail": "Schema matches"
         }
       ],
-      "confidence": 0.69,
+      "confidence": 0.94,
       "difficulty": 4
     },
     {
@@ -785,10 +771,10 @@
         },
         {
           "check": "checksum_match",
-          "passed": false,
-          "target_hash": "298aa4e840a9022f1e903f03a0d8b2bb",
-          "source_hash": "bb2b8d0a30f309e1f2209a048e4aa892",
-          "detail": "Hash mismatch detected (simulated)"
+          "passed": true,
+          "target_hash": "8c4a581066c7535d3efa3c8915e42bb1",
+          "source_hash": "8c4a581066c7535d3efa3c8915e42bb1",
+          "detail": "Hashes match"
         },
         {
           "check": "null_variance",
@@ -805,7 +791,7 @@
           "detail": "Schema matches"
         }
       ],
-      "confidence": 0.69,
+      "confidence": 0.94,
       "difficulty": 4
     },
     {
@@ -823,8 +809,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
-          "source_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "target_hash": "21cae6310bfbc80364d6b19c956d4e60",
+          "source_hash": "21cae6310bfbc80364d6b19c956d4e60",
           "detail": "Hashes match"
         },
         {
@@ -842,8 +828,8 @@
           "detail": "Schema matches"
         }
       ],
-      "confidence": 0.94,
-      "difficulty": 4
+      "confidence": 0.91,
+      "difficulty": 6
     },
     {
       "table": "marketing.ad_impressions",
@@ -860,8 +846,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
-          "source_hash": "8d8fb32768af843b251cf0ac57aa0ae2",
+          "target_hash": "21cae6310bfbc80364d6b19c956d4e60",
+          "source_hash": "21cae6310bfbc80364d6b19c956d4e60",
           "detail": "Hashes match"
         },
         {
@@ -873,14 +859,21 @@
         },
         {
           "check": "schema_drift",
-          "passed": true,
-          "drift_count": 0,
-          "drift_items": [],
-          "detail": "Schema matches"
+          "passed": false,
+          "drift_count": 1,
+          "drift_items": [
+            {
+              "column": "event_id",
+              "issue": "type_mismatch",
+              "expected": "NUMBER(38,0)",
+              "actual": "STRING"
+            }
+          ],
+          "detail": "1 drift(s) detected"
         }
       ],
-      "confidence": 0.94,
-      "difficulty": 4
+      "confidence": 0.66,
+      "difficulty": 6
     },
     {
       "table": "marketing.conversions",
@@ -897,8 +890,8 @@
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "3937f5045ada30007296f8eada4a22ec",
-          "source_hash": "3937f5045ada30007296f8eada4a22ec",
+          "target_hash": "a094c96e18da8faeaf546b1ecc835e85",
+          "source_hash": "a094c96e18da8faeaf546b1ecc835e85",
           "detail": "Hashes match"
         },
         {
@@ -910,13 +903,20 @@
         },
         {
           "check": "schema_drift",
-          "passed": true,
-          "drift_count": 0,
-          "drift_items": [],
-          "detail": "Schema matches"
+          "passed": false,
+          "drift_count": 1,
+          "drift_items": [
+            {
+              "column": "conversion_id",
+              "issue": "type_mismatch",
+              "expected": "NUMBER(38,0)",
+              "actual": "STRING"
+            }
+          ],
+          "detail": "1 drift(s) detected"
         }
       ],
-      "confidence": 0.94,
+      "confidence": 0.69,
       "difficulty": 4
     },
     {
@@ -926,16 +926,16 @@
         {
           "check": "row_count_match",
           "passed": true,
-          "source_count": 2000,
-          "target_count": 2000,
+          "source_count": 1439,
+          "target_count": 1439,
           "delta_pct": 0.0,
-          "detail": "Source=2000, Target=2000, Delta=0.00%"
+          "detail": "Source=1439, Target=1439, Delta=0.00%"
         },
         {
           "check": "checksum_match",
           "passed": true,
-          "target_hash": "f54ddb8a7c9dffca2d5dee6175b38f05",
-          "source_hash": "f54ddb8a7c9dffca2d5dee6175b38f05",
+          "target_hash": "4ab5344353122bf6c037e523c469c265",
+          "source_hash": "4ab5344353122bf6c037e523c469c265",
           "detail": "Hashes match"
         },
         {

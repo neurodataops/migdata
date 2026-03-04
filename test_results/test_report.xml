@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites tests="252" failures="0" time="0.462">
-  <testsuite name="schema_conversion" tests="106" failures="0" time="0.009">
+<testsuites tests="249" failures="0" time="0.729">
+  <testsuite name="schema_conversion" tests="106" failures="0" time="0.01">
     <testcase classname="schema_conversion" name="table_in_report_public.customers" time="0.0" />
     <testcase classname="schema_conversion" name="table_in_report_public.orders" time="0.0" />
     <testcase classname="schema_conversion" name="table_in_report_public.order_items" time="0.0" />
@@ -32,56 +32,56 @@
     <testcase classname="schema_conversion" name="file_exists_public.products" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_public.categories" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_analytics.page_views" time="0.0" />
-    <testcase classname="schema_conversion" name="file_exists_analytics.sessions" time="0.0" />
+    <testcase classname="schema_conversion" name="file_exists_analytics.sessions" time="0.001" />
     <testcase classname="schema_conversion" name="file_exists_analytics.user_segments" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_analytics.ab_test_results" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_analytics.funnel_events" time="0.0" />
-    <testcase classname="schema_conversion" name="file_exists_staging.stg_customers_raw" time="0.001" />
+    <testcase classname="schema_conversion" name="file_exists_staging.stg_customers_raw" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_staging.stg_orders_raw" time="0.0" />
-    <testcase classname="schema_conversion" name="file_exists_staging.stg_products_raw" time="0.0" />
+    <testcase classname="schema_conversion" name="file_exists_staging.stg_products_raw" time="0.001" />
     <testcase classname="schema_conversion" name="file_exists_staging.stg_transactions_raw" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_staging.stg_clickstream" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_finance.invoices" time="0.0" />
-    <testcase classname="schema_conversion" name="file_exists_finance.payments" time="0.001" />
+    <testcase classname="schema_conversion" name="file_exists_finance.payments" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_finance.refunds" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_finance.ledger_entries" time="0.0" />
-    <testcase classname="schema_conversion" name="file_exists_finance.exchange_rates" time="0.0" />
+    <testcase classname="schema_conversion" name="file_exists_finance.exchange_rates" time="0.001" />
     <testcase classname="schema_conversion" name="file_exists_marketing.campaigns" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_marketing.email_sends" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_marketing.ad_impressions" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_marketing.conversions" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_marketing.attribution_touches" time="0.0" />
     <testcase classname="schema_conversion" name="file_exists_public.v_active_customers" time="0.0" />
-    <testcase classname="schema_conversion" name="file_exists_public.v_order_summary" time="0.0" />
-    <testcase classname="schema_conversion" name="file_exists_marketing.v_campaign_performance" time="0.001" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_analytics_ab_test_results.sql" time="0.001" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_analytics_funnel_events.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_analytics_page_views.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_analytics_sessions.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_analytics_user_segments.sql" time="0.001" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_finance_exchange_rates.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_finance_invoices.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_finance_ledger_entries.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_finance_payments.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_finance_refunds.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_marketing_ad_impressions.sql" time="0.001" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_marketing_attribution_touches.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_marketing_campaigns.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_marketing_conversions.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_marketing_email_sends.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_marketing_v_campaign_performance.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_public_categories.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_public_customers.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_public_orders.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_public_order_items.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_public_products.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_public_v_active_customers.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_public_v_order_summary.sql" time="0.001" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_staging_stg_clickstream.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_staging_stg_customers_raw.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_staging_stg_orders_raw.sql" time="0.001" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_staging_stg_products_raw.sql" time="0.0" />
-    <testcase classname="schema_conversion" name="no_redshift_keywords_staging_stg_transactions_raw.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="file_exists_public.v_order_summary" time="0.001" />
+    <testcase classname="schema_conversion" name="file_exists_marketing.v_campaign_performance" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_analytics_ab_test_results.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_analytics_funnel_events.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_analytics_page_views.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_analytics_sessions.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_analytics_user_segments.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_finance_exchange_rates.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_finance_invoices.sql" time="0.001" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_finance_ledger_entries.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_finance_payments.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_finance_refunds.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_marketing_ad_impressions.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_marketing_attribution_touches.sql" time="0.001" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_marketing_campaigns.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_marketing_conversions.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_marketing_email_sends.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_marketing_v_campaign_performance.sql" time="0.001" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_public_categories.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_public_customers.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_public_orders.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_public_order_items.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_public_products.sql" time="0.001" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_public_v_active_customers.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_public_v_order_summary.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_staging_stg_clickstream.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_staging_stg_customers_raw.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_staging_stg_orders_raw.sql" time="0.0" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_staging_stg_products_raw.sql" time="0.001" />
+    <testcase classname="schema_conversion" name="no_snowflake_keywords_staging_stg_transactions_raw.sql" time="0.0" />
     <testcase classname="schema_conversion" name="using_delta_analytics_ab_test_results.sql" time="0.0" />
     <testcase classname="schema_conversion" name="using_delta_analytics_funnel_events.sql" time="0.0" />
     <testcase classname="schema_conversion" name="using_delta_analytics_page_views.sql" time="0.0" />
@@ -108,156 +108,153 @@
     <testcase classname="schema_conversion" name="using_delta_staging_stg_products_raw.sql" time="0.0" />
     <testcase classname="schema_conversion" name="using_delta_staging_stg_transactions_raw.sql" time="0.0" />
   </testsuite>
-  <testsuite name="sql_translation" tests="17" failures="0" time="0.005">
-    <testcase classname="sql_translation" name="rule_nvl_to_coalesce" time="0.0" />
-    <testcase classname="sql_translation" name="rule_getdate_to_current_timestamp" time="0.0" />
-    <testcase classname="sql_translation" name="rule_len_to_length" time="0.001" />
-    <testcase classname="sql_translation" name="rule_charindex_to_locate" time="0.0" />
+  <testsuite name="sql_translation" tests="17" failures="0" time="0.004">
+    <testcase classname="sql_translation" name="rule_nvl_to_coalesce" time="0.001" />
+    <testcase classname="sql_translation" name="rule_iff_to_if" time="0.0" />
     <testcase classname="sql_translation" name="rule_varchar_removal" time="0.0" />
-    <testcase classname="sql_translation" name="rule_identity_rewrite" time="0.0" />
-    <testcase classname="sql_translation" name="rule_dateadd_rewrite" time="0.0" />
-    <testcase classname="sql_translation" name="rule_date_part_to_extract" time="0.001" />
-    <testcase classname="sql_translation" name="rule_random_to_rand" time="0.0" />
-    <testcase classname="sql_translation" name="rule_numeric_to_decimal" time="0.0" />
-    <testcase classname="sql_translation" name="rule_sysdate_rewrite" time="0.0" />
+    <testcase classname="sql_translation" name="rule_dateadd_rewrite" time="0.001" />
     <testcase classname="sql_translation" name="rule_double_colon_cast" time="0.0" />
-    <testcase classname="sql_translation" name="rule_hashtext_to_hash" time="0.0" />
-    <testcase classname="sql_translation" name="auto_convert_simple" time="0.002" />
-    <testcase classname="sql_translation" name="warnings_on_listagg" time="0.0" />
-    <testcase classname="sql_translation" name="diff_generated" time="0.001" />
+    <testcase classname="sql_translation" name="rule_number_to_bigint" time="0.0" />
+    <testcase classname="sql_translation" name="rule_number_to_decimal" time="0.0" />
+    <testcase classname="sql_translation" name="rule_timestamp_ntz" time="0.0" />
+    <testcase classname="sql_translation" name="rule_autoincrement" time="0.0" />
+    <testcase classname="sql_translation" name="rule_position_to_locate" time="0.001" />
+    <testcase classname="sql_translation" name="rule_parse_json" time="0.0" />
+    <testcase classname="sql_translation" name="rule_len_to_length" time="0.0" />
+    <testcase classname="sql_translation" name="rule_regexp_substr" time="0.0" />
+    <testcase classname="sql_translation" name="auto_convert_simple" time="0.0" />
+    <testcase classname="sql_translation" name="warnings_on_listagg" time="0.001" />
+    <testcase classname="sql_translation" name="diff_generated" time="0.0" />
     <testcase classname="sql_translation" name="idempotent_output" time="0.0" />
   </testsuite>
-  <testsuite name="data_parity" tests="100" failures="0" time="0.432">
+  <testsuite name="data_parity" tests="100" failures="0" time="0.691">
     <testcase classname="data_parity" name="parquet_exists_public.customers" time="0.0" />
-    <testcase classname="data_parity" name="row_count_public.customers" time="0.006" />
-    <testcase classname="data_parity" name="columns_present_public.customers" time="0.0082" />
-    <testcase classname="data_parity" name="not_empty_public.customers" time="0.006" />
+    <testcase classname="data_parity" name="row_count_public.customers" time="0.0129" />
+    <testcase classname="data_parity" name="columns_present_public.customers" time="0.0099" />
+    <testcase classname="data_parity" name="not_empty_public.customers" time="0.01" />
     <testcase classname="data_parity" name="parquet_exists_public.orders" time="0.0" />
-    <testcase classname="data_parity" name="row_count_public.orders" time="0.006" />
-    <testcase classname="data_parity" name="columns_present_public.orders" time="0.005" />
-    <testcase classname="data_parity" name="not_empty_public.orders" time="0.004" />
+    <testcase classname="data_parity" name="row_count_public.orders" time="0.0104" />
+    <testcase classname="data_parity" name="columns_present_public.orders" time="0.0107" />
+    <testcase classname="data_parity" name="not_empty_public.orders" time="0.011" />
     <testcase classname="data_parity" name="parquet_exists_public.order_items" time="0.0" />
-    <testcase classname="data_parity" name="row_count_public.order_items" time="0.003" />
-    <testcase classname="data_parity" name="columns_present_public.order_items" time="0.004" />
-    <testcase classname="data_parity" name="not_empty_public.order_items" time="0.004" />
-    <testcase classname="data_parity" name="parquet_exists_public.products" time="0.0" />
-    <testcase classname="data_parity" name="row_count_public.products" time="0.005" />
-    <testcase classname="data_parity" name="columns_present_public.products" time="0.006" />
-    <testcase classname="data_parity" name="not_empty_public.products" time="0.007" />
+    <testcase classname="data_parity" name="row_count_public.order_items" time="0.01" />
+    <testcase classname="data_parity" name="columns_present_public.order_items" time="0.01" />
+    <testcase classname="data_parity" name="not_empty_public.order_items" time="0.009" />
+    <testcase classname="data_parity" name="parquet_exists_public.products" time="0.001" />
+    <testcase classname="data_parity" name="row_count_public.products" time="0.009" />
+    <testcase classname="data_parity" name="columns_present_public.products" time="0.01" />
+    <testcase classname="data_parity" name="not_empty_public.products" time="0.0101" />
     <testcase classname="data_parity" name="parquet_exists_public.categories" time="0.0" />
-    <testcase classname="data_parity" name="row_count_public.categories" time="0.006" />
-    <testcase classname="data_parity" name="columns_present_public.categories" time="0.005" />
-    <testcase classname="data_parity" name="not_empty_public.categories" time="0.006" />
+    <testcase classname="data_parity" name="row_count_public.categories" time="0.008" />
+    <testcase classname="data_parity" name="columns_present_public.categories" time="0.009" />
+    <testcase classname="data_parity" name="not_empty_public.categories" time="0.007" />
     <testcase classname="data_parity" name="parquet_exists_analytics.page_views" time="0.0" />
-    <testcase classname="data_parity" name="row_count_analytics.page_views" time="0.007" />
-    <testcase classname="data_parity" name="columns_present_analytics.page_views" time="0.006" />
-    <testcase classname="data_parity" name="not_empty_analytics.page_views" time="0.007" />
+    <testcase classname="data_parity" name="row_count_analytics.page_views" time="0.0095" />
+    <testcase classname="data_parity" name="columns_present_analytics.page_views" time="0.01" />
+    <testcase classname="data_parity" name="not_empty_analytics.page_views" time="0.0108" />
     <testcase classname="data_parity" name="parquet_exists_analytics.sessions" time="0.0" />
-    <testcase classname="data_parity" name="row_count_analytics.sessions" time="0.005" />
-    <testcase classname="data_parity" name="columns_present_analytics.sessions" time="0.0063" />
-    <testcase classname="data_parity" name="not_empty_analytics.sessions" time="0.006" />
+    <testcase classname="data_parity" name="row_count_analytics.sessions" time="0.009" />
+    <testcase classname="data_parity" name="columns_present_analytics.sessions" time="0.0087" />
+    <testcase classname="data_parity" name="not_empty_analytics.sessions" time="0.009" />
     <testcase classname="data_parity" name="parquet_exists_analytics.user_segments" time="0.0" />
-    <testcase classname="data_parity" name="row_count_analytics.user_segments" time="0.005" />
-    <testcase classname="data_parity" name="columns_present_analytics.user_segments" time="0.005" />
-    <testcase classname="data_parity" name="not_empty_analytics.user_segments" time="0.005" />
-    <testcase classname="data_parity" name="parquet_exists_analytics.ab_test_results" time="0.0" />
-    <testcase classname="data_parity" name="row_count_analytics.ab_test_results" time="0.006" />
-    <testcase classname="data_parity" name="columns_present_analytics.ab_test_results" time="0.005" />
-    <testcase classname="data_parity" name="not_empty_analytics.ab_test_results" time="0.006" />
-    <testcase classname="data_parity" name="parquet_exists_analytics.funnel_events" time="0.0" />
-    <testcase classname="data_parity" name="row_count_analytics.funnel_events" time="0.009" />
-    <testcase classname="data_parity" name="columns_present_analytics.funnel_events" time="0.007" />
-    <testcase classname="data_parity" name="not_empty_analytics.funnel_events" time="0.007" />
+    <testcase classname="data_parity" name="row_count_analytics.user_segments" time="0.008" />
+    <testcase classname="data_parity" name="columns_present_analytics.user_segments" time="0.01" />
+    <testcase classname="data_parity" name="not_empty_analytics.user_segments" time="0.009" />
+    <testcase classname="data_parity" name="parquet_exists_analytics.ab_test_results" time="0.001" />
+    <testcase classname="data_parity" name="row_count_analytics.ab_test_results" time="0.0077" />
+    <testcase classname="data_parity" name="columns_present_analytics.ab_test_results" time="0.0084" />
+    <testcase classname="data_parity" name="not_empty_analytics.ab_test_results" time="0.008" />
+    <testcase classname="data_parity" name="parquet_exists_analytics.funnel_events" time="0.001" />
+    <testcase classname="data_parity" name="row_count_analytics.funnel_events" time="0.0099" />
+    <testcase classname="data_parity" name="columns_present_analytics.funnel_events" time="0.01" />
+    <testcase classname="data_parity" name="not_empty_analytics.funnel_events" time="0.0102" />
     <testcase classname="data_parity" name="parquet_exists_staging.stg_customers_raw" time="0.0" />
-    <testcase classname="data_parity" name="row_count_staging.stg_customers_raw" time="0.007" />
-    <testcase classname="data_parity" name="columns_present_staging.stg_customers_raw" time="0.006" />
-    <testcase classname="data_parity" name="not_empty_staging.stg_customers_raw" time="0.006" />
-    <testcase classname="data_parity" name="parquet_exists_staging.stg_orders_raw" time="0.0" />
-    <testcase classname="data_parity" name="row_count_staging.stg_orders_raw" time="0.004" />
-    <testcase classname="data_parity" name="columns_present_staging.stg_orders_raw" time="0.004" />
-    <testcase classname="data_parity" name="not_empty_staging.stg_orders_raw" time="0.003" />
+    <testcase classname="data_parity" name="row_count_staging.stg_customers_raw" time="0.008" />
+    <testcase classname="data_parity" name="columns_present_staging.stg_customers_raw" time="0.0065" />
+    <testcase classname="data_parity" name="not_empty_staging.stg_customers_raw" time="0.007" />
+    <testcase classname="data_parity" name="parquet_exists_staging.stg_orders_raw" time="0.001" />
+    <testcase classname="data_parity" name="row_count_staging.stg_orders_raw" time="0.008" />
+    <testcase classname="data_parity" name="columns_present_staging.stg_orders_raw" time="0.009" />
+    <testcase classname="data_parity" name="not_empty_staging.stg_orders_raw" time="0.01" />
     <testcase classname="data_parity" name="parquet_exists_staging.stg_products_raw" time="0.0" />
-    <testcase classname="data_parity" name="row_count_staging.stg_products_raw" time="0.005" />
-    <testcase classname="data_parity" name="columns_present_staging.stg_products_raw" time="0.0103" />
-    <testcase classname="data_parity" name="not_empty_staging.stg_products_raw" time="0.006" />
-    <testcase classname="data_parity" name="parquet_exists_staging.stg_transactions_raw" time="0.0" />
-    <testcase classname="data_parity" name="row_count_staging.stg_transactions_raw" time="0.005" />
-    <testcase classname="data_parity" name="columns_present_staging.stg_transactions_raw" time="0.005" />
-    <testcase classname="data_parity" name="not_empty_staging.stg_transactions_raw" time="0.005" />
+    <testcase classname="data_parity" name="row_count_staging.stg_products_raw" time="0.007" />
+    <testcase classname="data_parity" name="columns_present_staging.stg_products_raw" time="0.0075" />
+    <testcase classname="data_parity" name="not_empty_staging.stg_products_raw" time="0.0061" />
+    <testcase classname="data_parity" name="parquet_exists_staging.stg_transactions_raw" time="0.001" />
+    <testcase classname="data_parity" name="row_count_staging.stg_transactions_raw" time="0.007" />
+    <testcase classname="data_parity" name="columns_present_staging.stg_transactions_raw" time="0.0064" />
+    <testcase classname="data_parity" name="not_empty_staging.stg_transactions_raw" time="0.007" />
     <testcase classname="data_parity" name="parquet_exists_staging.stg_clickstream" time="0.001" />
-    <testcase classname="data_parity" name="row_count_staging.stg_clickstream" time="0.006" />
-    <testcase classname="data_parity" name="columns_present_staging.stg_clickstream" time="0.006" />
-    <testcase classname="data_parity" name="not_empty_staging.stg_clickstream" time="0.006" />
+    <testcase classname="data_parity" name="row_count_staging.stg_clickstream" time="0.008" />
+    <testcase classname="data_parity" name="columns_present_staging.stg_clickstream" time="0.008" />
+    <testcase classname="data_parity" name="not_empty_staging.stg_clickstream" time="0.008" />
     <testcase classname="data_parity" name="parquet_exists_finance.invoices" time="0.0" />
-    <testcase classname="data_parity" name="row_count_finance.invoices" time="0.006" />
-    <testcase classname="data_parity" name="columns_present_finance.invoices" time="0.006" />
-    <testcase classname="data_parity" name="not_empty_finance.invoices" time="0.006" />
+    <testcase classname="data_parity" name="row_count_finance.invoices" time="0.0094" />
+    <testcase classname="data_parity" name="columns_present_finance.invoices" time="0.0106" />
+    <testcase classname="data_parity" name="not_empty_finance.invoices" time="0.012" />
     <testcase classname="data_parity" name="parquet_exists_finance.payments" time="0.0" />
-    <testcase classname="data_parity" name="row_count_finance.payments" time="0.005" />
-    <testcase classname="data_parity" name="columns_present_finance.payments" time="0.005" />
-    <testcase classname="data_parity" name="not_empty_finance.payments" time="0.007" />
-    <testcase classname="data_parity" name="parquet_exists_finance.refunds" time="0.0" />
-    <testcase classname="data_parity" name="row_count_finance.refunds" time="0.006" />
-    <testcase classname="data_parity" name="columns_present_finance.refunds" time="0.006" />
-    <testcase classname="data_parity" name="not_empty_finance.refunds" time="0.0053" />
-    <testcase classname="data_parity" name="parquet_exists_finance.ledger_entries" time="0.001" />
-    <testcase classname="data_parity" name="row_count_finance.ledger_entries" time="0.006" />
-    <testcase classname="data_parity" name="columns_present_finance.ledger_entries" time="0.006" />
-    <testcase classname="data_parity" name="not_empty_finance.ledger_entries" time="0.006" />
+    <testcase classname="data_parity" name="row_count_finance.payments" time="0.0081" />
+    <testcase classname="data_parity" name="columns_present_finance.payments" time="0.0101" />
+    <testcase classname="data_parity" name="not_empty_finance.payments" time="0.008" />
+    <testcase classname="data_parity" name="parquet_exists_finance.refunds" time="0.001" />
+    <testcase classname="data_parity" name="row_count_finance.refunds" time="0.0092" />
+    <testcase classname="data_parity" name="columns_present_finance.refunds" time="0.01" />
+    <testcase classname="data_parity" name="not_empty_finance.refunds" time="0.0093" />
+    <testcase classname="data_parity" name="parquet_exists_finance.ledger_entries" time="0.0" />
+    <testcase classname="data_parity" name="row_count_finance.ledger_entries" time="0.01" />
+    <testcase classname="data_parity" name="columns_present_finance.ledger_entries" time="0.01" />
+    <testcase classname="data_parity" name="not_empty_finance.ledger_entries" time="0.0112" />
     <testcase classname="data_parity" name="parquet_exists_finance.exchange_rates" time="0.0" />
-    <testcase classname="data_parity" name="row_count_finance.exchange_rates" time="0.006" />
-    <testcase classname="data_parity" name="columns_present_finance.exchange_rates" time="0.005" />
-    <testcase classname="data_parity" name="not_empty_finance.exchange_rates" time="0.005" />
+    <testcase classname="data_parity" name="row_count_finance.exchange_rates" time="0.0082" />
+    <testcase classname="data_parity" name="columns_present_finance.exchange_rates" time="0.009" />
+    <testcase classname="data_parity" name="not_empty_finance.exchange_rates" time="0.0084" />
     <testcase classname="data_parity" name="parquet_exists_marketing.campaigns" time="0.0" />
-    <testcase classname="data_parity" name="row_count_marketing.campaigns" time="0.005" />
-    <testcase classname="data_parity" name="columns_present_marketing.campaigns" time="0.006" />
-    <testcase classname="data_parity" name="not_empty_marketing.campaigns" time="0.006" />
+    <testcase classname="data_parity" name="row_count_marketing.campaigns" time="0.0099" />
+    <testcase classname="data_parity" name="columns_present_marketing.campaigns" time="0.0099" />
+    <testcase classname="data_parity" name="not_empty_marketing.campaigns" time="0.011" />
     <testcase classname="data_parity" name="parquet_exists_marketing.email_sends" time="0.0" />
-    <testcase classname="data_parity" name="row_count_marketing.email_sends" time="0.008" />
-    <testcase classname="data_parity" name="columns_present_marketing.email_sends" time="0.009" />
-    <testcase classname="data_parity" name="not_empty_marketing.email_sends" time="0.008" />
+    <testcase classname="data_parity" name="row_count_marketing.email_sends" time="0.01" />
+    <testcase classname="data_parity" name="columns_present_marketing.email_sends" time="0.01" />
+    <testcase classname="data_parity" name="not_empty_marketing.email_sends" time="0.0108" />
     <testcase classname="data_parity" name="parquet_exists_marketing.ad_impressions" time="0.0" />
-    <testcase classname="data_parity" name="row_count_marketing.ad_impressions" time="0.007" />
-    <testcase classname="data_parity" name="columns_present_marketing.ad_impressions" time="0.007" />
-    <testcase classname="data_parity" name="not_empty_marketing.ad_impressions" time="0.0063" />
+    <testcase classname="data_parity" name="row_count_marketing.ad_impressions" time="0.01" />
+    <testcase classname="data_parity" name="columns_present_marketing.ad_impressions" time="0.0105" />
+    <testcase classname="data_parity" name="not_empty_marketing.ad_impressions" time="0.011" />
     <testcase classname="data_parity" name="parquet_exists_marketing.conversions" time="0.0" />
-    <testcase classname="data_parity" name="row_count_marketing.conversions" time="0.004" />
-    <testcase classname="data_parity" name="columns_present_marketing.conversions" time="0.004" />
-    <testcase classname="data_parity" name="not_empty_marketing.conversions" time="0.004" />
+    <testcase classname="data_parity" name="row_count_marketing.conversions" time="0.0085" />
+    <testcase classname="data_parity" name="columns_present_marketing.conversions" time="0.0084" />
+    <testcase classname="data_parity" name="not_empty_marketing.conversions" time="0.0084" />
     <testcase classname="data_parity" name="parquet_exists_marketing.attribution_touches" time="0.0" />
-    <testcase classname="data_parity" name="row_count_marketing.attribution_touches" time="0.004" />
-    <testcase classname="data_parity" name="columns_present_marketing.attribution_touches" time="0.004" />
-    <testcase classname="data_parity" name="not_empty_marketing.attribution_touches" time="0.004" />
+    <testcase classname="data_parity" name="row_count_marketing.attribution_touches" time="0.008" />
+    <testcase classname="data_parity" name="columns_present_marketing.attribution_touches" time="0.0075" />
+    <testcase classname="data_parity" name="not_empty_marketing.attribution_touches" time="0.0079" />
   </testsuite>
-  <testsuite name="edge_cases" tests="14" failures="0" time="0.014">
-    <testcase classname="edge_cases" name="empty_sql" time="0.0" />
-    <testcase classname="edge_cases" name="comments_only" time="0.001" />
-    <testcase classname="edge_cases" name="type_alias_FLOAT4" time="0.0" />
-    <testcase classname="edge_cases" name="type_alias_FLOAT8" time="0.0" />
-    <testcase classname="edge_cases" name="type_alias_INT2" time="0.0" />
-    <testcase classname="edge_cases" name="type_alias_INT4" time="0.0" />
-    <testcase classname="edge_cases" name="type_alias_INT8" time="0.0" />
-    <testcase classname="edge_cases" name="type_alias_BPCHAR" time="0.001" />
-    <testcase classname="edge_cases" name="type_alias_TIMESTAMPTZ" time="0.0" />
-    <testcase classname="edge_cases" name="nvarchar_to_string" time="0.0" />
+  <testsuite name="edge_cases" tests="11" failures="0" time="0.019">
+    <testcase classname="edge_cases" name="empty_sql" time="0.001" />
+    <testcase classname="edge_cases" name="comments_only" time="0.0" />
+    <testcase classname="edge_cases" name="type_alias_TIMESTAMP_NTZ" time="0.0" />
+    <testcase classname="edge_cases" name="type_alias_TIMESTAMP_LTZ" time="0.0" />
+    <testcase classname="edge_cases" name="type_alias_TIMESTAMP_TZ" time="0.001" />
+    <testcase classname="edge_cases" name="type_alias_VARIANT" time="0.0" />
+    <testcase classname="edge_cases" name="varchar_variant_to_string" time="0.0" />
     <testcase classname="edge_cases" name="multiple_rules_combined" time="0.0" />
-    <testcase classname="edge_cases" name="nullable_columns_parquet" time="0.009" />
-    <testcase classname="edge_cases" name="long_sql_200_columns" time="0.003" />
+    <testcase classname="edge_cases" name="nullable_columns_parquet" time="0.011" />
+    <testcase classname="edge_cases" name="long_sql_200_columns" time="0.006" />
     <testcase classname="edge_cases" name="difficulty_bounded" time="0.0" />
   </testsuite>
-  <testsuite name="manual_flags" tests="15" failures="0" time="0.002">
-    <testcase classname="manual_flags" name="detects_stored_procedure" time="0.0" />
-    <testcase classname="manual_flags" name="detects_plpgsql_function" time="0.0" />
-    <testcase classname="manual_flags" name="detects_cursor_usage" time="0.0" />
-    <testcase classname="manual_flags" name="detects_raise_statement" time="0.0" />
-    <testcase classname="manual_flags" name="detects_for_loop" time="0.001" />
-    <testcase classname="manual_flags" name="detects_loop_construct" time="0.0" />
-    <testcase classname="manual_flags" name="detects_if_then" time="0.0" />
-    <testcase classname="manual_flags" name="detects_dynamic_sql" time="0.0" />
-    <testcase classname="manual_flags" name="detects_copy_command" time="0.001" />
-    <testcase classname="manual_flags" name="detects_unload_command" time="0.0" />
-    <testcase classname="manual_flags" name="detects_external_schema" time="0.0" />
-    <testcase classname="manual_flags" name="detects_create_library" time="0.0" />
+  <testsuite name="manual_flags" tests="15" failures="0" time="0.005">
+    <testcase classname="manual_flags" name="detects_stored_procedure" time="0.001" />
+    <testcase classname="manual_flags" name="detects_javascript_procedure" time="0.001" />
+    <testcase classname="manual_flags" name="detects_python_procedure" time="0.0" />
+    <testcase classname="manual_flags" name="detects_resultset_usage" time="0.001" />
+    <testcase classname="manual_flags" name="detects_execute_immediate" time="0.0" />
+    <testcase classname="manual_flags" name="detects_javascript_api" time="0.0" />
+    <testcase classname="manual_flags" name="detects_stream_object" time="0.0" />
+    <testcase classname="manual_flags" name="detects_task_object" time="0.001" />
+    <testcase classname="manual_flags" name="detects_stage_object" time="0.0" />
+    <testcase classname="manual_flags" name="detects_file_format" time="0.0" />
+    <testcase classname="manual_flags" name="detects_copy_into" time="0.0" />
+    <testcase classname="manual_flags" name="detects_qualify_clause" time="0.001" />
     <testcase classname="manual_flags" name="no_false_positive_clean_sql" time="0.0" />
     <testcase classname="manual_flags" name="all_procs_manual_in_report" time="0.0" />
     <testcase classname="manual_flags" name="guidance_in_manual_items" time="0.0" />

@@ -1,21 +1,23 @@
 -- Object     : public.order_items
 -- Type       : TABLE
 -- Class      : AUTO_CONVERT
--- Difficulty : 3/10
--- Rules      : remove_diststyle, remove_encode, append_using_delta
+-- Difficulty : 4/10
+-- Rules      : remove_cluster_by, remove_data_retention, number_to_bigint, number_to_decimal, timestamp_ntz, append_using_delta
 -- Warnings   : 0
--- SHA-256    : 5c89137358b64eed930461c9d51630218bb5259e67feae29c05cb3801d717ca4
--- Generated  : 2026-02-25T14:05:31.702693
+-- SHA-256    : 2037533f00edd43275f8f46c754149f60868d921dcb87c0d399c05f9a8aef49f
+-- Generated  : 2026-03-04T16:31:48.059065
 -- ---
 
 CREATE TABLE public.order_items (
- item_id INTEGER NOT NULL ,
- order_id INTEGER NOT NULL ,
- product_id INTEGER NOT NULL ,
- quantity INTEGER NOT NULL ,
- unit_price DECIMAL(10,2) NOT NULL ,
- discount_pct DECIMAL(5,2) ,
- line_total DECIMAL(12,2) NOT NULL ,
- created_at TIMESTAMP NOT NULL 
-) 
+ item_id BIGINT NOT NULL,
+ order_id BIGINT NOT NULL,
+ product_id BIGINT NOT NULL,
+ quantity BIGINT NOT NULL,
+ unit_price DECIMAL(10,2) NOT NULL,
+ discount_pct DECIMAL(5,2),
+ line_total DECIMAL(12,2) NOT NULL,
+ created_at TIMESTAMP NOT NULL
+)
+
+
 USING DELTA;

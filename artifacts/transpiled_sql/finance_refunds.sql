@@ -2,22 +2,24 @@
 -- Type       : TABLE
 -- Class      : AUTO_CONVERT
 -- Difficulty : 4/10
--- Rules      : remove_diststyle, remove_encode, varchar_to_string, append_using_delta
+-- Rules      : remove_cluster_by, remove_data_retention, number_to_bigint, number_to_decimal, timestamp_ntz, varchar_to_string, append_using_delta
 -- Warnings   : 0
--- SHA-256    : 5601995905b71ff6adf44b97a0291ead3239994a92e99185af1df85fd3199f9a
--- Generated  : 2026-02-25T14:05:31.736698
+-- SHA-256    : 73caad46ed2d9c5358502dcb2e9459cd0f65ece7e674ddf29da34f16d42b2f34
+-- Generated  : 2026-03-04T16:31:48.114494
 -- ---
 
 CREATE TABLE finance.refunds (
- id INTEGER NOT NULL ,
- reference_number STRING NOT NULL ,
- amount DECIMAL(14,2) NOT NULL ,
- currency_code STRING NOT NULL ,
- transaction_date DATE NOT NULL ,
- status STRING NOT NULL ,
- customer_id INTEGER ,
- notes STRING ,
- created_at TIMESTAMP NOT NULL ,
- updated_at TIMESTAMP 
-) 
+ id BIGINT NOT NULL,
+ reference_number STRING NOT NULL,
+ amount DECIMAL(14,2) NOT NULL,
+ currency_code STRING NOT NULL,
+ transaction_date DATE NOT NULL,
+ status STRING NOT NULL,
+ customer_id BIGINT,
+ notes STRING,
+ created_at TIMESTAMP NOT NULL,
+ updated_at TIMESTAMP
+)
+
+
 USING DELTA;

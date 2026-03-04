@@ -1,8 +1,9 @@
 """
 app.py — Mock Migration Simulator Dashboard (Streamlit)
 =======================================================
-Rich Streamlit UI for demonstrating the full Redshift → Databricks
+Rich Streamlit UI for demonstrating the full Source → Databricks
 migration lifecycle using locally generated mock data.
+Supports both Redshift and Snowflake as source platforms.
 
 Run with:
     streamlit run app.py
@@ -45,6 +46,15 @@ TEST_RESULTS_DIR = PROJECT_DIR / "test_results"
 CONFIG_DIR = PROJECT_DIR / "config"
 LOGS_DIR = ARTIFACTS_DIR / "logs"
 
+# Detect source platform from config
+sys.path.insert(0, str(PROJECT_DIR / "src"))
+from config import clear_config_cache, get_source_platform, get_target_platform  # noqa: E402
+
+SOURCE_PLATFORM = get_source_platform()
+PLATFORM_LABEL = "Snowflake" if SOURCE_PLATFORM == "snowflake" else "Redshift"
+TARGET_PLATFORM = get_target_platform()
+TARGET_LABEL = TARGET_PLATFORM.title()  # "Databricks", "Snowflake", etc.
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # Helpers
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -76,10 +86,10 @@ def status_chip(status: str) -> str:
 
 def confidence_color(score: float) -> str:
     if score >= 0.8:
-        return "green"
+        return "#34d399"
     elif score >= 0.6:
-        return "orange"
-    return "red"
+        return "#fbbf24"
+    return "#f87171"
 
 
 def load_executive_message():
@@ -249,7 +259,7 @@ fk_candidates = load_json(ARTIFACTS_DIR / "fk_candidates.json") or {}
 workload_summary = load_json(ARTIFACTS_DIR / "workload_summary.json") or {}
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# Type mapping for schema explorer (Redshift → Databricks)
+# Type mapping for schema explorer (Source → Databricks)
 # ═══════════════════════════════════════════════════════════════════════════════
 
 REDSHIFT_TO_DATABRICKS_TYPE = {
@@ -270,19 +280,43 @@ REDSHIFT_TO_DATABRICKS_TYPE = {
     "super": "STRING", "varbyte": "BINARY", "bytea": "BINARY",
 }
 
+SNOWFLAKE_TO_DATABRICKS_TYPE = {
+    "boolean": "BOOLEAN",
+    "number": "DECIMAL", "numeric": "DECIMAL", "decimal": "DECIMAL",
+    "int": "INT", "integer": "INT",
+    "bigint": "BIGINT", "smallint": "SMALLINT", "tinyint": "TINYINT",
+    "float": "DOUBLE", "float4": "FLOAT", "float8": "DOUBLE",
+    "double": "DOUBLE", "double precision": "DOUBLE", "real": "FLOAT",
+    "varchar": "STRING", "char": "STRING", "character": "STRING",
+    "string": "STRING", "text": "STRING",
+    "binary": "BINARY", "varbinary": "BINARY",
+    "date": "DATE",
+    "timestamp": "TIMESTAMP", "timestamp_ntz": "TIMESTAMP",
+    "timestamp_ltz": "TIMESTAMP", "timestamp_tz": "TIMESTAMP",
+    "time": "STRING",
+    "variant": "STRING", "object": "STRING", "array": "ARRAY<STRING>",
+    "geography": "STRING", "geometry": "STRING",
+}
 
-def map_redshift_type(redshift_type: str) -> str:
-    """Map a Redshift data type to Databricks equivalent."""
-    base = re.sub(r"\(.*\)", "", redshift_type.lower()).strip()
-    mapped = REDSHIFT_TO_DATABRICKS_TYPE.get(base)
+
+def map_source_type(source_type: str) -> str:
+    f"""Map a source data type to {TARGET_LABEL} equivalent based on platform."""
+    base = re.sub(r"\(.*\)", "", source_type.lower()).strip()
+    type_map = SNOWFLAKE_TO_DATABRICKS_TYPE if SOURCE_PLATFORM == "snowflake" else REDSHIFT_TO_DATABRICKS_TYPE
+    mapped = type_map.get(base)
     if mapped:
         # Preserve precision for DECIMAL
-        if mapped == "DECIMAL" and "(" in redshift_type:
-            precision = re.search(r"\(([^)]+)\)", redshift_type)
+        if mapped == "DECIMAL" and "(" in source_type:
+            precision = re.search(r"\(([^)]+)\)", source_type)
             if precision:
                 return f"DECIMAL({precision.group(1)})"
+        # NUMBER(38,0) -> BIGINT special case for Snowflake
+        if SOURCE_PLATFORM == "snowflake" and base == "number":
+            precision = re.search(r"\((\d+)\s*,\s*0\s*\)", source_type)
+            if precision and int(precision.group(1)) == 38:
+                return "BIGINT"
         return mapped
-    return redshift_type.upper()
+    return source_type.upper()
 
 
 def extract_table_refs_from_sql(sql_text: str) -> set:
@@ -300,19 +334,619 @@ def extract_table_refs_from_sql(sql_text: str) -> set:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 st.set_page_config(
-    page_title="Migration Simulator",
+    page_title="MigData",
     page_icon="🔄",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 # ═══════════════════════════════════════════════════════════════════════════════
+# Dark Theme CSS Injection
+# ═══════════════════════════════════════════════════════════════════════════════
+
+st.markdown("""
+<style>
+    /* ── Global Overrides ────────────────────────────────────────────── */
+    .stApp {
+        background: linear-gradient(135deg, #0f1117 0%, #1a1d2e 50%, #0f1117 100%);
+    }
+
+    /* Sidebar */
+    section[data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #161926 0%, #1e2235 100%);
+        border-right: 1px solid rgba(124, 58, 237, 0.3);
+    }
+    section[data-testid="stSidebar"] .stMarkdown p,
+    section[data-testid="stSidebar"] .stMarkdown span {
+        color: #c4c9e0;
+    }
+
+    /* Headers */
+    h1, h2, h3 {
+        color: #e2e8f0 !important;
+        text-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
+    }
+
+    /* Metric cards */
+    [data-testid="stMetric"] {
+        background: linear-gradient(145deg, #1e2235, #252a40);
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    [data-testid="stMetric"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(124, 58, 237, 0.15),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    [data-testid="stMetricLabel"] {
+        color: #94a3b8 !important;
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 0.75rem !important;
+        letter-spacing: 0.5px;
+    }
+    [data-testid="stMetricValue"] {
+        color: #e2e8f0 !important;
+        font-weight: 700;
+    }
+
+    /* Tabs */
+    .stTabs [data-baseweb="tab-list"] {
+        background: #1a1d2e;
+        border-radius: 10px;
+        padding: 4px;
+        gap: 2px;
+        border: 1px solid rgba(124, 58, 237, 0.15);
+    }
+    .stTabs [data-baseweb="tab"] {
+        color: #94a3b8;
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+    }
+    .stTabs [aria-selected="true"] {
+        background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
+        color: white !important;
+        border-radius: 8px;
+        font-weight: 600;
+        box-shadow: 0 2px 10px rgba(124, 58, 237, 0.3);
+    }
+
+    /* Expander */
+    .streamlit-expanderHeader {
+        background: #1e2235 !important;
+        border: 1px solid rgba(124, 58, 237, 0.15) !important;
+        border-radius: 8px !important;
+        color: #e2e8f0 !important;
+    }
+    .streamlit-expanderContent {
+        background: #1a1d2e !important;
+        border: 1px solid rgba(124, 58, 237, 0.1) !important;
+        border-top: none !important;
+    }
+
+    /* Buttons */
+    .stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
+        border: none !important;
+        box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3) !important;
+        transition: all 0.3s ease !important;
+    }
+    .stButton > button[kind="primary"]:hover {
+        box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5) !important;
+        transform: translateY(-1px) !important;
+    }
+    .stButton > button {
+        border: 1px solid rgba(124, 58, 237, 0.3) !important;
+        color: #e2e8f0 !important;
+        background: #1e2235 !important;
+        border-radius: 8px !important;
+    }
+
+    /* DataFrames */
+    .stDataFrame {
+        border: 1px solid rgba(124, 58, 237, 0.15);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    /* Selectbox / Multiselect */
+    .stSelectbox, .stMultiSelect {
+        color: #e2e8f0;
+    }
+
+    /* Divider */
+    hr {
+        border-color: rgba(124, 58, 237, 0.15) !important;
+    }
+
+    /* Code blocks */
+    .stCodeBlock {
+        border: 1px solid rgba(124, 58, 237, 0.15) !important;
+        border-radius: 8px !important;
+    }
+
+    /* Text input */
+    .stTextInput > div > div > input {
+        background: #1e2235 !important;
+        color: #e2e8f0 !important;
+        border: 1px solid rgba(124, 58, 237, 0.2) !important;
+        border-radius: 8px !important;
+    }
+
+    /* Progress bar */
+    .stProgress > div > div > div > div {
+        background: linear-gradient(90deg, #7c3aed, #a855f7) !important;
+    }
+
+    /* Slider */
+    .stSlider > div > div > div > div {
+        background: #7c3aed !important;
+    }
+
+    /* Info/Warning/Error/Success boxes */
+    .stAlert {
+        border-radius: 8px !important;
+        border-left-width: 4px !important;
+    }
+
+    /* Download button */
+    .stDownloadButton > button {
+        background: #1e2235 !important;
+        border: 1px solid rgba(124, 58, 237, 0.3) !important;
+        color: #e2e8f0 !important;
+        border-radius: 8px !important;
+    }
+
+    /* Caption text */
+    .stCaption, .stMarkdown small {
+        color: #64748b !important;
+    }
+
+    /* Radio buttons */
+    .stRadio > div {
+        background: #1a1d2e;
+        border-radius: 8px;
+        padding: 0.5rem;
+        border: 1px solid rgba(124, 58, 237, 0.1);
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# User Management Helpers
+# ═══════════════════════════════════════════════════════════════════════════════
+
+USERS_FILE = CONFIG_DIR / "users.json"
+
+
+def _load_users() -> list[dict]:
+    if USERS_FILE.exists():
+        data = json.loads(USERS_FILE.read_text(encoding="utf-8"))
+        return data.get("users", [])
+    return []
+
+
+def _save_users(users: list[dict]):
+    USERS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    USERS_FILE.write_text(json.dumps({"users": users}, indent=2), encoding="utf-8")
+
+
+def _authenticate(username: str, password: str) -> bool:
+    for u in _load_users():
+        if u["username"] == username and u["password"] == password:
+            return True
+    return False
+
+
+def _register_user(username: str, password: str) -> tuple[bool, str]:
+    users = _load_users()
+    if any(u["username"] == username for u in users):
+        return False, "Username already exists."
+    users.append({
+        "username": username,
+        "password": password,
+        "created_at": datetime.now().isoformat(),
+    })
+    _save_users(users)
+    return True, "Registration successful! You can now log in."
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Session State Defaults
+# ═══════════════════════════════════════════════════════════════════════════════
+
+for _key, _default in [
+    ("page", "login"),
+    ("logged_in_user", None),
+    ("show_register", False),
+    ("source_connected", False),
+    ("target_connected", False),
+    ("use_mock", False),
+]:
+    if _key not in st.session_state:
+        st.session_state[_key] = _default
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Login Page
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def render_login_page():
+    _spacer_l, col_center, _spacer_r = st.columns([1, 2, 1])
+    with col_center:
+        st.markdown("<div style='text-align:center;'>", unsafe_allow_html=True)
+        st.markdown("## Welcome to MigData")
+        st.markdown("#### Data Migration Intelligence Platform")
+        st.markdown("</div>", unsafe_allow_html=True)
+
+        st.markdown("")
+
+        # Platform logo badges
+        st.markdown("""
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:28px;">
+            <span style="background:#1e2235;border:1px solid rgba(124,58,237,0.25);border-radius:10px;padding:8px 16px;font-size:0.9rem;">❄️ Snowflake</span>
+            <span style="background:#1e2235;border:1px solid rgba(124,58,237,0.25);border-radius:10px;padding:8px 16px;font-size:0.9rem;">🔴 Redshift</span>
+            <span style="background:#1e2235;border:1px solid rgba(124,58,237,0.25);border-radius:10px;padding:8px 16px;font-size:0.9rem;">🧱 Databricks</span>
+            <span style="background:#1e2235;border:1px solid rgba(124,58,237,0.25);border-radius:10px;padding:8px 16px;font-size:0.9rem;">🟠 Teradata</span>
+            <span style="background:#1e2235;border:1px solid rgba(124,58,237,0.25);border-radius:10px;padding:8px 16px;font-size:0.9rem;">🔷 Synapse</span>
+        </div>
+        """, unsafe_allow_html=True)
+
+        if not st.session_state["show_register"]:
+            # ── Login Form ──
+            with st.form("login_form"):
+                username = st.text_input("Username")
+                password = st.text_input("Password", type="password")
+                submitted = st.form_submit_button("Log In", use_container_width=True, type="primary")
+                if submitted:
+                    if _authenticate(username, password):
+                        st.session_state["logged_in_user"] = username
+                        st.session_state["page"] = "connection"
+                        st.rerun()
+                    else:
+                        st.error("Invalid username or password.")
+            if st.button("Don't have an account? Register", use_container_width=True):
+                st.session_state["show_register"] = True
+                st.rerun()
+        else:
+            # ── Register Form ──
+            with st.form("register_form"):
+                new_user = st.text_input("Username")
+                new_pass = st.text_input("Password", type="password")
+                confirm_pass = st.text_input("Confirm Password", type="password")
+                reg_submitted = st.form_submit_button("Register", use_container_width=True, type="primary")
+                if reg_submitted:
+                    if not new_user or not new_pass:
+                        st.error("Username and password are required.")
+                    elif len(new_pass) < 6:
+                        st.error("Password must be at least 6 characters.")
+                    elif new_pass != confirm_pass:
+                        st.error("Passwords do not match.")
+                    else:
+                        ok, msg = _register_user(new_user, new_pass)
+                        if ok:
+                            st.success(msg)
+                            st.session_state["show_register"] = False
+                            time.sleep(1)
+                            st.rerun()
+                        else:
+                            st.error(msg)
+            if st.button("Back to Login", use_container_width=True):
+                st.session_state["show_register"] = False
+                st.rerun()
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Connection Page
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def _test_connection_error_hint(err_msg: str) -> str:
+    """Parse exception message and return a user-friendly hint."""
+    low = err_msg.lower()
+    if "timeout" in low or "could not connect" in low or "connection refused" in low:
+        return "Check Host and Port."
+    if "password authentication failed" in low or "incorrect username or password" in low:
+        return "Check User and Password."
+    if "database" in low and ("not found" in low or "does not exist" in low):
+        return "Check Database name."
+    if "account" in low and ("not found" in low or "could not be" in low):
+        return "Check Account identifier (format: org-account)."
+    if "warehouse" in low and ("not found" in low or "does not exist" in low or "suspended" in low):
+        return "Check Warehouse name / ensure it is running."
+    return ""
+
+
+def render_connection_page():
+    st.header("MigData — Connect")
+    st.caption(f"Logged in as: **{st.session_state['logged_in_user']}**")
+    st.divider()
+
+    use_mock = st.checkbox("Use Mock Data (skip real connections)", value=st.session_state.get("use_mock", False))
+    st.session_state["use_mock"] = use_mock
+
+    st.markdown("")
+
+    col_src, col_tgt = st.columns(2)
+
+    # ── Source Column ─────────────────────────────────────────────────────
+    with col_src:
+        st.subheader("Source")
+        st.markdown("""
+        <div style="display:flex; gap:10px; margin-bottom:12px;">
+            <span style="background:#1e2235;border:1px solid rgba(124,58,237,0.25);border-radius:8px;padding:6px 14px;font-size:0.85rem;">🔴 Redshift</span>
+            <span style="background:#1e2235;border:1px solid rgba(124,58,237,0.25);border-radius:8px;padding:6px 14px;font-size:0.85rem;">❄️ Snowflake</span>
+        </div>
+        """, unsafe_allow_html=True)
+
+        source_platform = st.radio("Source Platform", ["Redshift", "Snowflake"], horizontal=True, key="conn_source_platform")
+
+        if not use_mock:
+            if source_platform == "Redshift":
+                rs_host = st.text_input("Host", key="rs_host", placeholder="my-cluster.abc123.us-east-1.redshift.amazonaws.com")
+                rs_port = st.text_input("Port", value="5439", key="rs_port")
+                rs_db = st.text_input("Database", key="rs_db")
+                rs_user = st.text_input("User", key="rs_user")
+                rs_pass = st.text_input("Password", type="password", key="rs_pass")
+            else:
+                sf_account = st.text_input("Account", key="sf_account", placeholder="org-account")
+                sf_warehouse = st.text_input("Warehouse", key="sf_warehouse", placeholder="COMPUTE_WH")
+                sf_db = st.text_input("Database", key="sf_db")
+                sf_role = st.text_input("Role", key="sf_role", placeholder="SYSADMIN")
+                sf_user = st.text_input("User", key="sf_user")
+                sf_pass = st.text_input("Password", type="password", key="sf_pass")
+
+        if st.button("Test Source Connection", key="test_src", use_container_width=True, type="primary"):
+            if use_mock:
+                with st.spinner("Connecting (Mock)..."):
+                    time.sleep(2)
+                st.success("Connected (Mock)")
+                st.session_state["source_connected"] = True
+            else:
+                try:
+                    with st.spinner("Testing connection..."):
+                        if source_platform == "Redshift":
+                            import psycopg2
+                            conn = psycopg2.connect(
+                                host=rs_host, port=int(rs_port), dbname=rs_db,
+                                user=rs_user, password=rs_pass, connect_timeout=15,
+                            )
+                            conn.close()
+                        else:
+                            import snowflake.connector
+                            conn = snowflake.connector.connect(
+                                account=sf_account, user=sf_user, password=sf_pass,
+                                warehouse=sf_warehouse, database=sf_db, role=sf_role,
+                                login_timeout=15,
+                            )
+                            cur = conn.cursor()
+                            cur.execute("SELECT CURRENT_VERSION()")
+                            cur.close()
+                            conn.close()
+                    st.success(f"Connected to {source_platform}!")
+                    st.session_state["source_connected"] = True
+                except Exception as e:
+                    hint = _test_connection_error_hint(str(e))
+                    msg = f"Connection failed: {e}"
+                    if hint:
+                        msg += f"\n\n**Hint:** {hint}"
+                    st.error(msg)
+                    st.session_state["source_connected"] = False
+
+        if st.session_state.get("source_connected"):
+            st.success("Source: Connected")
+
+    # ── Target Column ─────────────────────────────────────────────────────
+    with col_tgt:
+        st.subheader("Target")
+        st.markdown("""
+        <div style="display:flex; gap:10px; margin-bottom:12px;">
+            <span style="background:#1e2235;border:1px solid rgba(124,58,237,0.25);border-radius:8px;padding:6px 14px;font-size:0.85rem;">🧱 Databricks</span>
+        </div>
+        """, unsafe_allow_html=True)
+
+        target_platform = st.radio("Target Platform", ["Databricks"], horizontal=True, key="conn_target_platform")
+
+        skip_target = st.checkbox("Skip target connection", value=True, key="skip_target")
+
+        if not skip_target and not use_mock:
+            db_host = st.text_input("Host", key="db_host", placeholder="my-workspace.cloud.databricks.com")
+            db_token = st.text_input("Access Token", type="password", key="db_token")
+            db_http_path = st.text_input("HTTP Path", key="db_http_path", placeholder="/sql/1.0/warehouses/abc123")
+
+        if not skip_target:
+            if st.button("Test Target Connection", key="test_tgt", use_container_width=True, type="primary"):
+                if use_mock:
+                    with st.spinner("Connecting (Mock)..."):
+                        time.sleep(2)
+                    st.success("Connected (Mock)")
+                    st.session_state["target_connected"] = True
+                else:
+                    try:
+                        with st.spinner("Testing connection..."):
+                            from databricks import sql as dbsql
+                            conn = dbsql.connect(
+                                server_hostname=db_host,
+                                http_path=db_http_path,
+                                access_token=db_token,
+                            )
+                            conn.close()
+                        st.success("Connected to Databricks!")
+                        st.session_state["target_connected"] = True
+                    except Exception as e:
+                        hint = _test_connection_error_hint(str(e))
+                        msg = f"Connection failed: {e}"
+                        if hint:
+                            msg += f"\n\n**Hint:** {hint}"
+                        st.error(msg)
+                        st.session_state["target_connected"] = False
+
+            if st.session_state.get("target_connected"):
+                st.success("Target: Connected")
+        else:
+            st.session_state["target_connected"] = True
+
+    # ── Bottom: Proceed ───────────────────────────────────────────────────
+    st.divider()
+
+    save_conn = st.checkbox("Save connection details for next time", key="save_conn")
+
+    can_proceed = st.session_state.get("source_connected") or use_mock
+    if st.button("Proceed to Dashboard →", disabled=not can_proceed, use_container_width=True, type="primary"):
+        # Write adapter config
+        config_path = PROJECT_DIR / "config.yaml"
+        config_text = config_path.read_text(encoding="utf-8")
+
+        if use_mock:
+            new_adapter = "mock_snowflake" if source_platform == "Snowflake" else "mock_redshift"
+        else:
+            new_adapter = source_platform.lower()
+
+        config_text = re.sub(
+            r'(adapter:\s*)"[^"]*"',
+            f'\\1"{new_adapter}"',
+            config_text,
+            count=1,
+        )
+        config_path.write_text(config_text, encoding="utf-8")
+        clear_config_cache()
+
+        if not use_mock and save_conn:
+            # Save connection details to config.yaml
+            cfg = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+            if source_platform == "Snowflake":
+                cfg.setdefault("source", {})["snowflake"] = {
+                    "account": sf_account,
+                    "warehouse": sf_warehouse,
+                    "database": sf_db,
+                    "user": sf_user,
+                    "password": sf_pass,
+                    "role": sf_role,
+                }
+            elif source_platform == "Redshift":
+                cfg.setdefault("source", {})["redshift"] = {
+                    "host": rs_host,
+                    "port": int(rs_port),
+                    "database": rs_db,
+                    "user": rs_user,
+                    "password": rs_pass,
+                }
+            config_path.write_text(yaml.dump(cfg, default_flow_style=False, sort_keys=False), encoding="utf-8")
+            clear_config_cache()
+
+        if not use_mock:
+            # Set env vars for current session so adapters can pick them up
+            if source_platform == "Snowflake":
+                os.environ["SNOWFLAKE_ACCOUNT"] = sf_account
+                os.environ["SNOWFLAKE_WAREHOUSE"] = sf_warehouse
+                os.environ["SNOWFLAKE_DB"] = sf_db
+                os.environ["SNOWFLAKE_USER"] = sf_user
+                os.environ["SNOWFLAKE_PASSWORD"] = sf_pass
+                os.environ["SNOWFLAKE_ROLE"] = sf_role
+            elif source_platform == "Redshift":
+                os.environ["REDSHIFT_HOST"] = rs_host
+                os.environ["REDSHIFT_PORT"] = rs_port
+                os.environ["REDSHIFT_DB"] = rs_db
+                os.environ["REDSHIFT_USER"] = rs_user
+                os.environ["REDSHIFT_PASSWORD"] = rs_pass
+
+        st.session_state["page"] = "dashboard"
+        st.session_state["run_pipeline"] = True
+        st.rerun()
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Page Router
+# ═══════════════════════════════════════════════════════════════════════════════
+
+if st.session_state["page"] == "login":
+    render_login_page()
+    st.stop()
+
+if st.session_state["page"] == "connection":
+    render_connection_page()
+    st.stop()
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Dashboard (page == "dashboard") — existing code continues below
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ═══════════════════════════════════════════════════════════════════════════════
 # Sidebar
 # ═══════════════════════════════════════════════════════════════════════════════
 
 with st.sidebar:
-    st.title("🔄 Migration Simulator")
-    st.caption("Redshift → Databricks Demo")
+    st.title("🔄 MigData")
+    st.caption(f"{PLATFORM_LABEL} → {TARGET_LABEL} Demo")
+    st.divider()
+
+    # Platform selector
+    _current_adapter = "mock_snowflake" if SOURCE_PLATFORM == "snowflake" else "mock_redshift"
+    _platform_options = ["Redshift", "Snowflake"]
+    _platform_index = 1 if SOURCE_PLATFORM == "snowflake" else 0
+
+    selected_platform = st.radio(
+        "Source platform",
+        _platform_options,
+        index=_platform_index,
+        horizontal=True,
+        help="Choose source warehouse platform. Switching will re-run the full pipeline.",
+    )
+
+    _new_adapter = "mock_snowflake" if selected_platform == "Snowflake" else "mock_redshift"
+    if _new_adapter != _current_adapter:
+        config_path = PROJECT_DIR / "config.yaml"
+        config_text = config_path.read_text(encoding="utf-8")
+        config_text = re.sub(
+            r'(adapter:\s*)"[^"]*"',
+            f'\\1"{_new_adapter}"',
+            config_text,
+            count=1,
+        )
+        config_path.write_text(config_text, encoding="utf-8")
+        clear_config_cache()
+        st.session_state["run_pipeline"] = True
+        st.rerun()
+
+    st.divider()
+
+    # Target selector
+    _target_options = ["Databricks"]
+    _target_index = _target_options.index(TARGET_LABEL) if TARGET_LABEL in _target_options else 0
+
+    selected_target = st.radio(
+        "Target platform",
+        _target_options,
+        index=_target_index,
+        horizontal=True,
+        help="Choose target warehouse platform. Switching will re-run the full pipeline.",
+    )
+
+    # Validate source ≠ target
+    if selected_platform == selected_target:
+        st.error("Source and target platforms cannot be the same.")
+        st.stop()
+
+    # Handle target change
+    _new_target = selected_target.lower()
+    if _new_target != TARGET_PLATFORM:
+        config_path = PROJECT_DIR / "config.yaml"
+        config_text = config_path.read_text(encoding="utf-8")
+        config_text = re.sub(
+            r'(platform:\s*)"[^"]*"',
+            f'\\1"{_new_target}"',
+            config_text,
+            count=1,
+        )
+        config_path.write_text(config_text, encoding="utf-8")
+        clear_config_cache()
+        st.session_state["run_pipeline"] = True
+        st.rerun()
+
     st.divider()
 
     # Schema filter
@@ -353,6 +987,16 @@ with st.sidebar:
     st.write(f"{'✅' if test_exists else '⬜'} Tests executed")
     st.write(f"{'✅' if fk_cand_exists else '⬜'} FK candidates profiled")
 
+    # ── Logged-in user + Logout ───────────────────────────────────────────
+    st.divider()
+    _user = st.session_state.get("logged_in_user", "")
+    st.caption(f"Logged in as: **{_user}**")
+    if st.button("Logout", use_container_width=True):
+        for k in ["page", "logged_in_user", "source_connected", "target_connected", "use_mock", "show_register"]:
+            st.session_state.pop(k, None)
+        st.session_state["page"] = "login"
+        st.rerun()
+
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Handle full pipeline run
@@ -362,9 +1006,11 @@ if st.session_state.get("run_pipeline"):
     st.session_state["run_pipeline"] = False
     st.header("▶ Running Full Demo Pipeline")
 
+    _source_script = "src/mock_snowflake.py" if SOURCE_PLATFORM == "snowflake" else "src/mock_redshift.py"
+    _conv_script = "src/mock_snowflake_converter.py" if SOURCE_PLATFORM == "snowflake" else "src/mock_converter.py"
     steps = [
-        ("src/mock_redshift.py", "Step 1: Generate mock source catalog"),
-        ("src/mock_converter.py", "Step 2: Convert SQL (Redshift → Spark)"),
+        (_source_script, f"Step 1: Generate mock {PLATFORM_LABEL} source catalog"),
+        (_conv_script, f"Step 2: Convert SQL ({PLATFORM_LABEL} → Spark)"),
         ("src/mock_loader.py", "Step 3: Load data (Parquet)"),
         ("src/mock_validator.py", "Step 4: Run validation checks"),
         ("src/test_runner.py", "Step 5: Execute test suite"),
@@ -460,7 +1106,7 @@ with tab_executive:
                     "Flagged for Review"],
             values=[exec_auto, exec_manual, max(exec_flagged, 0)],
             hole=0.6,
-            marker_colors=["#27ae60", "#e74c3c", "#f39c12"],
+            marker_colors=["#34d399", "#f87171", "#fbbf24"],
             textinfo="label+percent",
             textposition="outside",
             pull=[0.02, 0.06, 0.04],
@@ -470,7 +1116,9 @@ with tab_executive:
             showlegend=False,
             height=380,
             margin=dict(t=50, b=20, l=10, r=10),
-            font=dict(size=11),
+            font=dict(size=11, color="#c4c9e0"),
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
         )
         st.plotly_chart(fig_donut, use_container_width=True)
 
@@ -487,7 +1135,7 @@ with tab_executive:
             y=list(type_counts.keys()),
             x=list(type_counts.values()),
             orientation="h",
-            marker_color="#3498db",
+            marker_color="#818cf8",
             text=list(type_counts.values()),
             textposition="auto",
         )])
@@ -496,14 +1144,17 @@ with tab_executive:
             xaxis_title="Count",
             height=380,
             margin=dict(t=50, b=20, l=10, r=10),
+            font=dict(color="#c4c9e0"),
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
         )
         st.plotly_chart(fig_bar, use_container_width=True)
 
     with ch3:
         gauge_color = (
-            "#27ae60" if exec_avg_conf >= 0.8
-            else "#f39c12" if exec_avg_conf >= 0.6
-            else "#e74c3c"
+            "#34d399" if exec_avg_conf >= 0.8
+            else "#fbbf24" if exec_avg_conf >= 0.6
+            else "#f87171"
         )
         fig_gauge = go.Figure(go.Indicator(
             mode="gauge+number",
@@ -514,12 +1165,12 @@ with tab_executive:
                 "axis": {"range": [0, 100], "tickwidth": 1},
                 "bar": {"color": gauge_color, "thickness": 0.7},
                 "steps": [
-                    {"range": [0, 60], "color": "#fadbd8"},
-                    {"range": [60, 80], "color": "#fef9e7"},
-                    {"range": [80, 100], "color": "#d5f5e3"},
+                    {"range": [0, 60], "color": "#3b1a1a"},
+                    {"range": [60, 80], "color": "#3b3520"},
+                    {"range": [80, 100], "color": "#1a3b2a"},
                 ],
                 "threshold": {
-                    "line": {"color": "#2c3e50", "width": 3},
+                    "line": {"color": "#a855f7", "width": 3},
                     "thickness": 0.8,
                     "value": round(exec_avg_conf * 100, 1),
                 },
@@ -528,6 +1179,9 @@ with tab_executive:
         fig_gauge.update_layout(
             height=380,
             margin=dict(t=50, b=20, l=30, r=30),
+            font=dict(color="#c4c9e0"),
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
         )
         st.plotly_chart(fig_gauge, use_container_width=True)
 
@@ -565,9 +1219,11 @@ with tab_executive:
         f"{remaining_text}"
     )
     st.markdown(
-        f'<div style="background:#f8f9fa; border-left:4px solid #3498db; '
-        f'padding:1.2rem 1.5rem; border-radius:4px; font-size:1.05rem; '
-        f'line-height:1.7;">{exec_narrative}</div>',
+        f'<div style="background:linear-gradient(135deg, #1e2235, #252a40); '
+        f'border-left:4px solid #7c3aed; '
+        f'padding:1.2rem 1.5rem; border-radius:8px; font-size:1.05rem; '
+        f'line-height:1.7; color:#c4c9e0; '
+        f'box-shadow:0 4px 15px rgba(0,0,0,0.2);">{exec_narrative}</div>',
         unsafe_allow_html=True,
     )
 
@@ -648,38 +1304,39 @@ with tab_executive:
 
     if exec_risk_items:
         severity_colors = {
-            "High": "#e74c3c", "Medium": "#f39c12", "Low": "#27ae60",
+            "High": "#ef4444", "Medium": "#f59e0b", "Low": "#10b981",
         }
         risk_html = (
             '<table style="width:100%; border-collapse:collapse; '
-            'font-size:0.95rem;">'
-            '<tr style="background:#2c3e50; color:white;">'
-            '<th style="padding:10px 12px; text-align:left;">Category</th>'
-            '<th style="padding:10px 12px; text-align:center;">Count</th>'
-            '<th style="padding:10px 12px; text-align:left;">Business Impact</th>'
-            '<th style="padding:10px 12px; text-align:left;">Action Required</th>'
-            '<th style="padding:10px 12px; text-align:center;">Priority</th>'
+            'font-size:0.95rem; border-radius:8px; overflow:hidden; '
+            'box-shadow:0 4px 15px rgba(0,0,0,0.3);">'
+            '<tr style="background:linear-gradient(135deg, #7c3aed, #6d28d9); color:white;">'
+            '<th style="padding:12px 14px; text-align:left;">Category</th>'
+            '<th style="padding:12px 14px; text-align:center;">Count</th>'
+            '<th style="padding:12px 14px; text-align:left;">Business Impact</th>'
+            '<th style="padding:12px 14px; text-align:left;">Action Required</th>'
+            '<th style="padding:12px 14px; text-align:center;">Priority</th>'
             '</tr>'
         )
         for i, item in enumerate(exec_risk_items):
-            bg = "#f8f9fa" if i % 2 == 0 else "#ffffff"
-            sev_color = severity_colors.get(item["severity"], "#999")
+            bg = "#1e2235" if i % 2 == 0 else "#252a40"
+            sev_color = severity_colors.get(item["severity"], "#64748b")
             risk_html += (
-                f'<tr style="background:{bg};">'
-                f'<td style="padding:8px 12px; border-bottom:1px solid '
-                f'#dee2e6;">{item["category"]}</td>'
-                f'<td style="padding:8px 12px; border-bottom:1px solid '
-                f'#dee2e6; text-align:center; font-weight:bold;">'
+                f'<tr style="background:{bg}; color:#c4c9e0;">'
+                f'<td style="padding:10px 14px; border-bottom:1px solid '
+                f'rgba(124,58,237,0.15);">{item["category"]}</td>'
+                f'<td style="padding:10px 14px; border-bottom:1px solid '
+                f'rgba(124,58,237,0.15); text-align:center; font-weight:bold; color:#e2e8f0;">'
                 f'{item["count"]}</td>'
-                f'<td style="padding:8px 12px; border-bottom:1px solid '
-                f'#dee2e6;">{item["impact"]}</td>'
-                f'<td style="padding:8px 12px; border-bottom:1px solid '
-                f'#dee2e6;">{item["action"]}</td>'
-                f'<td style="padding:8px 12px; border-bottom:1px solid '
-                f'#dee2e6; text-align:center;">'
+                f'<td style="padding:10px 14px; border-bottom:1px solid '
+                f'rgba(124,58,237,0.15);">{item["impact"]}</td>'
+                f'<td style="padding:10px 14px; border-bottom:1px solid '
+                f'rgba(124,58,237,0.15);">{item["action"]}</td>'
+                f'<td style="padding:10px 14px; border-bottom:1px solid '
+                f'rgba(124,58,237,0.15); text-align:center;">'
                 f'<span style="background:{sev_color}; color:white; '
-                f'padding:3px 10px; border-radius:12px; '
-                f'font-size:0.85rem;">{item["severity"]}</span></td>'
+                f'padding:4px 12px; border-radius:12px; '
+                f'font-size:0.85rem; font-weight:500;">{item["severity"]}</span></td>'
                 '</tr>'
             )
         risk_html += '</table>'
@@ -722,16 +1379,16 @@ with tab_executive:
         x=exec_burndown_dates, y=exec_cumulative,
         name="Completed",
         fill="tozeroy",
-        fillcolor="rgba(39,174,96,0.2)",
-        line=dict(color="#27ae60", width=3),
+        fillcolor="rgba(52,211,153,0.15)",
+        line=dict(color="#34d399", width=3),
         mode="lines+markers",
     ))
     fig_burndown.add_trace(go.Scatter(
         x=exec_burndown_dates, y=exec_remaining,
         name="Remaining",
         fill="tozeroy",
-        fillcolor="rgba(231,76,60,0.1)",
-        line=dict(color="#e74c3c", width=2, dash="dash"),
+        fillcolor="rgba(248,113,113,0.1)",
+        line=dict(color="#f87171", width=2, dash="dash"),
         mode="lines",
     ))
     fig_burndown.update_layout(
@@ -745,6 +1402,10 @@ with tab_executive:
             xanchor="center", x=0.5,
         ),
         hovermode="x unified",
+        template="plotly_dark",
+        font=dict(color="#c4c9e0"),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
     )
     st.plotly_chart(fig_burndown, use_container_width=True)
     st.caption(
@@ -811,10 +1472,12 @@ with tab_executive:
     for key, item in biz_items.items():
         text = exec_message.get(key, item["default"])
         st.markdown(
-            f'<div style="background:#f8f9fa; border-left:4px solid #2c3e50; '
-            f'padding:1rem 1.2rem; margin-bottom:0.8rem; border-radius:4px;">'
-            f'<strong>{item["icon"]} {item["title"]}</strong><br/>'
-            f'<span style="color:#555;">{text}</span></div>',
+            f'<div style="background:linear-gradient(135deg, #1e2235, #252a40); '
+            f'border-left:4px solid #7c3aed; '
+            f'padding:1rem 1.2rem; margin-bottom:0.8rem; border-radius:8px; '
+            f'box-shadow:0 2px 10px rgba(0,0,0,0.2);">'
+            f'<strong style="color:#e2e8f0;">{item["icon"]} {item["title"]}</strong><br/>'
+            f'<span style="color:#94a3b8;">{text}</span></div>',
             unsafe_allow_html=True,
         )
 
@@ -977,14 +1640,15 @@ with tab_overview:
             fig = go.Figure()
             fig.add_trace(go.Bar(
                 x=daily_counts["date"], y=daily_counts["queries"],
-                name="Daily queries", marker_color="steelblue", opacity=0.7,
+                name="Daily queries", marker_color="#818cf8", opacity=0.7,
             ))
             fig.add_trace(go.Scatter(
                 x=daily_counts["date"], y=daily_counts["rolling_7d"],
-                name="7-day avg", line=dict(color="firebrick", width=2),
+                name="7-day avg", line=dict(color="#f87171", width=2),
             ))
             fig.update_layout(height=350, margin=dict(t=10, b=10),
-                              template="plotly_white", showlegend=True)
+                              template="plotly_dark", showlegend=True,
+                              paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No query logs. Run the pipeline first.")
@@ -999,13 +1663,15 @@ with tab_overview:
                 values=list(class_data.values()),
                 color=list(class_data.keys()),
                 color_discrete_map={
-                    "AUTO_CONVERT": "#2ecc71",
-                    "CONVERT_WITH_WARNINGS": "#f39c12",
-                    "MANUAL_REWRITE_REQUIRED": "#e74c3c",
+                    "AUTO_CONVERT": "#34d399",
+                    "CONVERT_WITH_WARNINGS": "#fbbf24",
+                    "MANUAL_REWRITE_REQUIRED": "#f87171",
                 },
                 hole=0.4,
             )
-            fig.update_layout(height=350, margin=dict(t=10, b=10))
+            fig.update_layout(height=350, margin=dict(t=10, b=10),
+                              template="plotly_dark",
+                              paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No conversion data yet.")
@@ -1017,12 +1683,13 @@ with tab_overview:
         if not conf_df.empty and "confidence" in conf_df.columns:
             fig = px.histogram(
                 conf_df, x="confidence", nbins=20,
-                color_discrete_sequence=["steelblue"],
+                color_discrete_sequence=["#818cf8"],
                 labels={"confidence": "Confidence Score"},
             )
-            fig.add_vline(x=conf_threshold, line_dash="dash", line_color="red",
+            fig.add_vline(x=conf_threshold, line_dash="dash", line_color="#f87171",
                           annotation_text=f"Threshold ({conf_threshold})")
-            fig.update_layout(height=250, margin=dict(t=10, b=10), template="plotly_white")
+            fig.update_layout(height=250, margin=dict(t=10, b=10), template="plotly_dark",
+                              paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig, use_container_width=True)
 
     # Table sizes
@@ -1038,7 +1705,8 @@ with tab_overview:
             x="fqn", y="size_mb", color="schema",
             labels={"fqn": "Table", "size_mb": "Size (MB)"},
         )
-        fig.update_layout(height=300, margin=dict(t=10, b=10), template="plotly_white")
+        fig.update_layout(height=300, margin=dict(t=10, b=10), template="plotly_dark",
+                          paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig, use_container_width=True)
 
 
@@ -1147,31 +1815,44 @@ with tab_schema:
             table_constrs = [c for c in constraints_data if c["schema"] == parts[0] and c["table"] == parts[1]]
 
             if table_info:
-                # Table properties
+                # Table properties (platform-conditional)
                 st.subheader(f"Table: {selected_table}")
-                p1, p2, p3, p4, p5 = st.columns(5)
-                p1.metric("Rows", f"{int(table_info.get('rows_estimate', 0)):,}")
-                p2.metric("Size (MB)", f"{float(table_info.get('size_mb', 0)):,.1f}")
-                p3.metric("Dist Style", table_info.get("diststyle", "N/A"))
-                p4.metric("Encoded", table_info.get("encoded", "N/A"))
-                p5.metric("% Used", f"{table_info.get('pct_used', 0):.1f}%")
+                if SOURCE_PLATFORM == "snowflake":
+                    p1, p2, p3, p4, p5 = st.columns(5)
+                    p1.metric("Rows", f"{int(table_info.get('rows_estimate', 0)):,}")
+                    p2.metric("Size (MB)", f"{float(table_info.get('size_mb', 0)):,.1f}")
+                    cluster_by = table_info.get("cluster_by")
+                    p3.metric("Cluster By", ", ".join(cluster_by) if cluster_by else "None")
+                    p4.metric("Auto Clustering", "Yes" if table_info.get("auto_clustering") else "No")
+                    p5.metric("Retention (days)", table_info.get("retention_time", "N/A"))
+                else:
+                    p1, p2, p3, p4, p5 = st.columns(5)
+                    p1.metric("Rows", f"{int(table_info.get('rows_estimate', 0)):,}")
+                    p2.metric("Size (MB)", f"{float(table_info.get('size_mb', 0)):,.1f}")
+                    p3.metric("Dist Style", table_info.get("diststyle", "N/A"))
+                    p4.metric("Encoded", table_info.get("encoded", "N/A"))
+                    p5.metric("% Used", f"{table_info.get('pct_used', 0):.1f}%")
 
             # Column details with type mapping
             if table_cols:
                 st.subheader("Columns & Type Mapping")
                 col_rows = []
                 for c in sorted(table_cols, key=lambda x: x.get("ordinal_position", 0)):
-                    rs_type = c.get("data_type", "")
-                    db_type = map_redshift_type(rs_type)
-                    col_rows.append({
+                    src_type = c.get("data_type", "")
+                    db_type = map_source_type(src_type)
+                    row = {
                         "#": c.get("ordinal_position", ""),
                         "Column": c.get("column", ""),
-                        "Redshift Type": rs_type,
-                        "Databricks Type": db_type,
+                        f"{PLATFORM_LABEL} Type": src_type,
+                        f"{TARGET_LABEL} Type": db_type,
                         "Nullable": c.get("nullable", ""),
-                        "Encoding": (c.get("encoding") or "").upper(),
-                        "Dist Key": "Yes" if c.get("distkey") else "",
-                    })
+                    }
+                    if SOURCE_PLATFORM == "snowflake":
+                        row["Autoincrement"] = "Yes" if c.get("autoincrement") else ""
+                    else:
+                        row["Encoding"] = (c.get("encoding") or "").upper()
+                        row["Dist Key"] = "Yes" if c.get("distkey") else ""
+                    col_rows.append(row)
                 col_df = pd.DataFrame(col_rows)
                 st.dataframe(col_df, use_container_width=True, hide_index=True)
 
@@ -1204,12 +1885,12 @@ with tab_schema:
 
             # Generate Databricks CREATE TABLE DDL preview
             if table_cols and table_info:
-                with st.expander("Databricks DDL Preview"):
+                with st.expander(f"{TARGET_LABEL} DDL Preview"):
                     ddl_lines = [f"CREATE TABLE IF NOT EXISTS {selected_table} ("]
                     col_ddl = []
                     for c in sorted(table_cols, key=lambda x: x.get("ordinal_position", 0)):
-                        rs_type = c.get("data_type", "")
-                        db_type = map_redshift_type(rs_type)
+                        src_type = c.get("data_type", "")
+                        db_type = map_source_type(src_type)
                         nullable = "" if c.get("nullable") == "YES" else " NOT NULL"
                         col_ddl.append(f"    {c['column']} {db_type}{nullable}")
                     ddl_lines.append(",\n".join(col_ddl))
@@ -1346,12 +2027,12 @@ with tab_relationships:
                 if dec_x:
                     traces.append(go.Scatter(
                         x=dec_x, y=dec_y, mode="lines", name="Declared FK",
-                        line=dict(width=2, color="#2c3e50"), hoverinfo="none",
+                        line=dict(width=2, color="#a78bfa"), hoverinfo="none",
                     ))
                 if inf_x:
                     traces.append(go.Scatter(
                         x=inf_x, y=inf_y, mode="lines", name="Inferred FK",
-                        line=dict(width=1.5, color="#e67e22", dash="dash"), hoverinfo="none",
+                        line=dict(width=1.5, color="#f59e0b", dash="dash"), hoverinfo="none",
                     ))
 
                 schema_colors = {s: px.colors.qualitative.Set2[i % 8]
@@ -1380,7 +2061,7 @@ with tab_relationships:
                     textposition="top center", textfont=dict(size=9),
                     hovertext=node_text, name="Tables",
                     marker=dict(size=node_size, color=node_color,
-                                line=dict(width=1, color="white")),
+                                line=dict(width=1.5, color="#1a1d2e")),
                 ))
 
                 fig = go.Figure(data=traces)
@@ -1389,10 +2070,12 @@ with tab_relationships:
                     margin=dict(t=10, b=10, l=10, r=10),
                     xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
                     yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-                    template="plotly_white",
+                    template="plotly_dark",
+                    paper_bgcolor="rgba(0,0,0,0)",
+                    plot_bgcolor="rgba(0,0,0,0)",
                 )
                 st.plotly_chart(fig, use_container_width=True)
-                st.caption("Solid lines = declared FKs | Dashed orange = inferred FKs | Node color = schema")
+                st.caption("Solid lines = declared FKs | Dashed amber = inferred FKs | Node color = schema")
 
             except ImportError:
                 st.warning("Install `networkx` for the graph: `pip install networkx`")
@@ -1473,9 +2156,9 @@ with tab_metadata:
                         # Automation assessment
                         lang = (u.get("language") or "").lower()
                         if lang == "sql":
-                            st.success("SQL UDF — can likely be auto-converted to Databricks SQL UDF.")
+                            st.success(f"SQL UDF — can likely be auto-converted to {TARGET_LABEL} SQL UDF.")
                         elif lang in ("plpythonu", "plpython3u"):
-                            st.warning("Python UDF — rewrite as Databricks Python UDF.")
+                            st.warning(f"Python UDF — rewrite as {TARGET_LABEL} Python UDF.")
                         else:
                             st.info(f"Language '{lang}' — review for manual conversion.")
 
@@ -1667,9 +2350,9 @@ with tab_lineage:
 
                     # Edge traces by type
                     edge_styles = {
-                        "FK": ("solid", "#2c3e50", 1.5, "FK Relationship"),
-                        "VIEW_DEP": ("dash", "#27ae60", 1.5, "View Dependency"),
-                        "PROC_DEP": ("dot", "#8e44ad", 1.5, "Proc Dependency"),
+                        "FK": ("solid", "#a78bfa", 1.5, "FK Relationship"),
+                        "VIEW_DEP": ("dash", "#34d399", 1.5, "View Dependency"),
+                        "PROC_DEP": ("dot", "#c084fc", 1.5, "Proc Dependency"),
                     }
 
                     traces = []
@@ -1690,7 +2373,7 @@ with tab_lineage:
 
                     # Node traces by type
                     type_shapes = {"table": "circle", "view": "diamond", "proc": "square", "external": "triangle-up"}
-                    type_colors = {"table": "#3498db", "view": "#2ecc71", "proc": "#9b59b6", "external": "#95a5a6"}
+                    type_colors = {"table": "#60a5fa", "view": "#34d399", "proc": "#c084fc", "external": "#64748b"}
 
                     for ntype in ["table", "view", "proc", "external"]:
                         nodes = [n for n in G.nodes() if G.nodes[n].get("node_type") == ntype]
@@ -1715,7 +2398,7 @@ with tab_lineage:
                             marker=dict(
                                 size=sizes, color=type_colors[ntype],
                                 symbol=type_shapes[ntype],
-                                line=dict(width=1, color="white"),
+                                line=dict(width=1.5, color="#1a1d2e"),
                             ),
                         ))
 
@@ -1725,7 +2408,9 @@ with tab_lineage:
                         margin=dict(t=10, b=10, l=10, r=10),
                         xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
                         yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
-                        template="plotly_white",
+                        template="plotly_dark",
+                        paper_bgcolor="rgba(0,0,0,0)",
+                        plot_bgcolor="rgba(0,0,0,0)",
                         legend=dict(orientation="h", yanchor="bottom", y=1.02),
                     )
                     st.plotly_chart(fig, use_container_width=True)
@@ -1754,8 +2439,9 @@ with tab_lineage:
                     )
                     fig.update_layout(
                         height=max(300, len(access_rows[:25]) * 28),
-                        margin=dict(t=10, b=10), template="plotly_white",
+                        margin=dict(t=10, b=10), template="plotly_dark",
                         yaxis=dict(categoryorder="total ascending"),
+                        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                     )
                     st.plotly_chart(fig, use_container_width=True)
 
@@ -1772,10 +2458,12 @@ with tab_lineage:
                     if co_matrix.sum().sum() > 0:
                         fig = px.imshow(
                             co_matrix, text_auto=True, aspect="auto",
-                            color_continuous_scale="Blues",
+                            color_continuous_scale="Purples",
                             labels=dict(color="Co-occurrence Count"),
                         )
-                        fig.update_layout(height=500, margin=dict(t=10, b=10))
+                        fig.update_layout(height=500, margin=dict(t=10, b=10),
+                                          template="plotly_dark",
+                                          paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
                         st.plotly_chart(fig, use_container_width=True)
 
         else:  # Table Dependencies
@@ -1903,17 +2591,26 @@ with tab_diff:
                     col_lines = []
                     for c in sorted(table_cols, key=lambda x: x["ordinal_position"]):
                         nullable = "" if c.get("nullable") == "YES" else " NOT NULL"
-                        enc = f" ENCODE {c.get('encoding', 'raw').upper()}" if c.get("encoding") else ""
-                        col_lines.append(f"    {c['column']} {c['data_type']}{nullable}{enc}")
-                    diststyle = f" DISTSTYLE {table_info['diststyle']}" if table_info else ""
-                    source_sql = f"CREATE TABLE {selected_obj} (\n" + ",\n".join(col_lines) + f"\n){diststyle};"
+                        if SOURCE_PLATFORM == "snowflake":
+                            auto = " AUTOINCREMENT" if c.get("autoincrement") else ""
+                            col_lines.append(f"    {c['column']} {c['data_type']}{nullable}{auto}")
+                        else:
+                            enc = f" ENCODE {c.get('encoding', 'raw').upper()}" if c.get("encoding") else ""
+                            col_lines.append(f"    {c['column']} {c['data_type']}{nullable}{enc}")
+                    if SOURCE_PLATFORM == "snowflake":
+                        cluster_by = table_info.get("cluster_by") if table_info else None
+                        suffix = f"\nCLUSTER BY ({', '.join(cluster_by)})" if cluster_by else ""
+                        source_sql = f"CREATE TABLE {selected_obj} (\n" + ",\n".join(col_lines) + f"\n){suffix};"
+                    else:
+                        diststyle = f" DISTSTYLE {table_info['diststyle']}" if table_info else ""
+                        source_sql = f"CREATE TABLE {selected_obj} (\n" + ",\n".join(col_lines) + f"\n){diststyle};"
 
             with col_source:
-                st.subheader("Source (Redshift)")
+                st.subheader(f"Source ({PLATFORM_LABEL})")
                 st.code(source_sql if source_sql else "-- Source SQL not available", language="sql")
 
             with col_target:
-                st.subheader("Target (Databricks)")
+                st.subheader(f"Target ({TARGET_LABEL})")
                 # Load transpiled file
                 transpiled_path = TRANSPILED_DIR / f"{parts[0]}_{parts[1]}.sql" if len(parts) == 2 else None
                 if transpiled_path and transpiled_path.exists():
@@ -2029,16 +2726,17 @@ with tab_validation:
                 fig = px.bar(
                     conf_df, x="confidence", y="table", orientation="h",
                     color="confidence",
-                    color_continuous_scale=["#e74c3c", "#f39c12", "#2ecc71"],
+                    color_continuous_scale=["#f87171", "#fbbf24", "#34d399"],
                     range_color=[0, 1],
                     labels={"confidence": "Score", "table": "Table"},
                 )
                 fig.add_vline(x=conf_threshold, line_dash="dash",
-                              line_color="red", annotation_text="Threshold")
+                              line_color="#f87171", annotation_text="Threshold")
                 fig.update_layout(
                     height=max(300, len(conf_df) * 25),
                     margin=dict(t=10, b=10),
-                    template="plotly_white",
+                    template="plotly_dark",
+                    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                 )
                 st.plotly_chart(fig, use_container_width=True)
 
@@ -2065,7 +2763,7 @@ with tab_manual:
             "category": "Stored Procedures",
             "count": len(procs),
             "items": [f"{p['schema']}.{p['name']}" for p in procs],
-            "guidance": "Rewrite as Databricks notebooks or workflows. "
+            "guidance": f"Rewrite as {TARGET_LABEL} notebooks or workflows. "
                         "PL/pgSQL control flow (IF/THEN, LOOP, CURSOR, RAISE) has no Spark SQL equivalent.",
         })
 

@@ -1,6 +1,6 @@
 {
-  "completed_at": "2026-02-25T14:05:53.755559",
-  "elapsed_seconds": 23.07,
+  "completed_at": "2026-03-04T16:32:08.282096",
+  "elapsed_seconds": 21.09,
   "seed": 42,
   "steps": {
     "source": {
@@ -11,15 +11,16 @@
     "conversion": {
       "total_objects": 33,
       "classifications": {
-        "AUTO_CONVERT": 30,
+        "AUTO_CONVERT": 19,
+        "CONVERT_WITH_WARNINGS": 11,
         "MANUAL_REWRITE_REQUIRED": 3
       },
-      "total_warnings": 0,
+      "total_warnings": 12,
       "manual_rewrite_count": 3
     },
     "load": {
       "tables_loaded": 25,
-      "total_rows": 46833,
+      "total_rows": 46280,
       "total_parquet_files": 25,
       "tables_with_mismatches": 3
     },
@@ -27,14 +28,14 @@
       "tables_validated": 25,
       "tables_skipped": 0,
       "total_checks": 100,
-      "passed": 93,
-      "failed": 7,
-      "pass_rate": 93.0,
-      "avg_confidence": 0.8706
+      "passed": 97,
+      "failed": 3,
+      "pass_rate": 97.0,
+      "avg_confidence": 0.8968
     },
     "tests": {
-      "total": 252,
-      "passed": 252,
+      "total": 249,
+      "passed": 249,
       "failed": 0
     }
   },

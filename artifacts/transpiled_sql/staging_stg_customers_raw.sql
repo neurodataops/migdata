@@ -1,20 +1,21 @@
 -- Object     : staging.stg_customers_raw
 -- Type       : TABLE
--- Class      : AUTO_CONVERT
--- Difficulty : 4/10
--- Rules      : remove_diststyle, remove_encode, varchar_to_string, append_using_delta
--- Warnings   : 0
--- SHA-256    : 0d2c454eee58543ad71790cb6b975e29e2f442f130489627b4dcf70787250f88
--- Generated  : 2026-02-25T14:05:31.720700
+-- Class      : CONVERT_WITH_WARNINGS
+-- Difficulty : 6/10
+-- Rules      : remove_transient, remove_data_retention, number_to_bigint, variant_to_string, timestamp_ntz, varchar_to_string, append_using_delta
+-- Warnings   : 1
+-- SHA-256    : e060c996a34a0db00a589869b10fa6ce88906ca1dd926e31ad7415ca700749e3
+-- Generated  : 2026-03-04T16:31:48.089084
 -- ---
 
 CREATE TABLE staging.stg_customers_raw (
- row_id BIGINT NOT NULL ,
- raw_payload STRING ,
- source_system STRING ,
- ingested_at TIMESTAMP NOT NULL ,
- file_name STRING ,
- batch_id STRING ,
- is_processed BOOLEAN NOT NULL 
-) 
+ row_id BIGINT NOT NULL,
+ raw_payload STRING,
+ source_system STRING,
+ ingested_at TIMESTAMP NOT NULL,
+ file_name STRING,
+ batch_id STRING,
+ is_processed BOOLEAN NOT NULL
+)
+
 USING DELTA;

@@ -1,11 +1,11 @@
 # ============================================================
-# Migration Simulator Configuration
+# MigData Configuration
 # ============================================================
 # Switch adapters from "mock" to real implementations when ready.
 # All paths are relative to project root.
 
 project:
-  name: "Redshift to Databricks Migration"
+  name: "MigData"
   seed: 42
 
 # --- Directory paths (relative to project root) ---
@@ -20,7 +20,7 @@ paths:
 
 # --- Source system adapter ---
 source:
-  adapter: "mock"        # "mock" | "redshift"
+  adapter: "mock_snowflake"  # "mock_redshift" | "mock_snowflake" | "mock" (legacy, = redshift) | "redshift" | "snowflake"
   # Uncomment for real Redshift:
   # redshift:
   #   host: "${REDSHIFT_HOST}"
@@ -28,6 +28,18 @@ source:
   #   database: "${REDSHIFT_DB}"
   #   user: "${REDSHIFT_USER}"
   #   password: "${REDSHIFT_PASSWORD}"
+  # Uncomment for real Snowflake:
+  snowflake:
+    account: "${SNOWFLAKE_ACCOUNT}"
+    warehouse: "${SNOWFLAKE_WAREHOUSE}"
+    database: "${SNOWFLAKE_DB}"
+    user: "${SNOWFLAKE_USER}"
+    password: "${SNOWFLAKE_PASSWORD}"
+    role: "${SNOWFLAKE_ROLE}"
+
+# --- Target platform ---
+target:
+  platform: "databricks"  # "databricks" (more targets coming)
 
 # --- Conversion engine ---
 conversion:

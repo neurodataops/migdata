@@ -18,6 +18,12 @@ DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config.yaml"
 _cached_config: dict | None = None
 
 
+def clear_config_cache() -> None:
+    """Reset the cached config so the next load_config() reads from disk."""
+    global _cached_config
+    _cached_config = None
+
+
 def _interpolate_env(value: str) -> str:
     """Replace ${VAR} with environment variable values."""
     def replacer(match):
@@ -113,6 +119,26 @@ def get_validation_weights(config: dict = None) -> dict:
 def get_confidence_threshold(config: dict = None) -> float:
     cfg = config or load_config()
     return cfg.get("validation", {}).get("confidence_threshold", 0.6)
+
+
+def get_source_platform(config: dict = None) -> str:
+    """Return the source platform name based on the configured adapter.
+
+    Returns 'snowflake' if the adapter string contains 'snowflake',
+    otherwise returns 'redshift'. The legacy value 'mock' maps to 'redshift'.
+    """
+    adapter = get_source_adapter(config).lower()
+    if "snowflake" in adapter:
+        return "snowflake"
+    return "redshift"
+
+
+def get_target_platform(config: dict = None) -> str:
+    """Return the target platform name from config.
+    Defaults to 'databricks' if not specified.
+    """
+    cfg = config or load_config()
+    return cfg.get("target", {}).get("platform", "databricks")
 
 
 def get_log_level(config: dict = None) -> str:

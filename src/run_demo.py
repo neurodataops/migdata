@@ -28,6 +28,7 @@ from src.config import (
     load_config, get_path, get_seed,
     get_source_adapter, get_conversion_engine,
     get_loader_engine, get_validation_engine,
+    get_source_platform, get_target_platform,
 )
 from src.logger import get_logger
 
@@ -38,9 +39,15 @@ log = get_logger("run_demo", "run_demo.log")
 def _resolve_source_adapter():
     """Factory: return a SourceAdapter based on config."""
     adapter_type = get_source_adapter()
-    if adapter_type == "mock":
+    if adapter_type in ("mock", "mock_redshift"):
         from src.mock_redshift import MockSourceAdapter
         return MockSourceAdapter()
+    if adapter_type == "mock_snowflake":
+        from src.mock_snowflake import MockSourceAdapter
+        return MockSourceAdapter()
+    if adapter_type == "snowflake":
+        from src.snowflake_adapter import SnowflakeSourceAdapter
+        return SnowflakeSourceAdapter()
     raise ValueError(f"Unknown source adapter: {adapter_type}. "
                      f"Implement a SourceAdapter subclass and register it here.")
 
@@ -49,6 +56,10 @@ def _resolve_conversion_engine():
     """Factory: return a ConversionEngine based on config."""
     engine_type = get_conversion_engine()
     if engine_type == "mock":
+        platform = get_source_platform()
+        if platform == "snowflake":
+            from src.mock_snowflake_converter import MockConversionEngine
+            return MockConversionEngine()
         from src.mock_converter import MockConversionEngine
         return MockConversionEngine()
     raise ValueError(f"Unknown conversion engine: {engine_type}. "
@@ -81,17 +92,23 @@ def run_pipeline(launch_ui: bool = True):
     seed = get_seed(config)
     start_time = time.time()
 
+    platform = get_source_platform(config)
+    platform_label = "Snowflake" if platform == "snowflake" else "Redshift"
+    target_label = get_target_platform(config).title()
+
     log.step("pipeline", "started", seed=seed,
+             platform=platform,
              source=get_source_adapter(config),
              conversion=get_conversion_engine(config),
              loader=get_loader_engine(config),
              validation=get_validation_engine(config))
 
     print("=" * 60)
-    print("  Redshift -> Databricks Migration Simulator")
+    print(f"  {platform_label} -> {target_label} MigData")
     print("=" * 60)
     print(f"  Config   : config.yaml")
     print(f"  Seed     : {seed}")
+    print(f"  Platform : {platform_label}")
     print(f"  Adapters : source={get_source_adapter(config)}, "
           f"conversion={get_conversion_engine(config)}, "
           f"loader={get_loader_engine(config)}, "
@@ -118,7 +135,7 @@ def run_pipeline(launch_ui: bool = True):
 
     # ── Step 2: Run conversion ─────────────────────────────────
     print("-" * 60)
-    print("STEP 2 — Convert SQL (Redshift -> Spark)")
+    print(f"STEP 2 — Convert SQL ({platform_label} -> {target_label})")
     print("-" * 60)
     log.step("step_2_conversion", "started")
 

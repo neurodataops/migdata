@@ -2,7 +2,7 @@
 -- Type       : VIEW
 -- Class      : AUTO_CONVERT
 -- Difficulty : 1/10
--- Generated  : 2026-02-25T14:05:31.755697
+-- Generated  : 2026-03-04T16:31:48.139772
 -- ---
 
 CREATE OR REPLACE VIEW public.v_active_customers AS

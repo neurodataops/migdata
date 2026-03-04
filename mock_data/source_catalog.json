@@ -1,257 +1,286 @@
 {
-  "extracted_at": "2026-02-25T14:05:31.607390",
-  "cluster": "mock-redshift-cluster.us-east-1.redshift.amazonaws.com",
-  "database": "analytics_dw",
+  "extracted_at": "2026-03-04T16:31:47.965535",
+  "account": "mock-snowflake-account.us-east-1.snowflakecomputing.com",
+  "warehouse": "COMPUTE_WH",
+  "database": "ANALYTICS_DW",
   "tables": [
     {
       "schema": "public",
       "table": "customers",
-      "diststyle": "ALL",
-      "sortkey1": null,
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 7,
+      "transient": false,
       "size_mb": 229.07,
-      "rows_estimate": 934912,
-      "encoded": "Y",
-      "pct_used": 3.36
+      "rows_estimate": 934912
     },
     {
       "schema": "public",
       "table": "orders",
-      "diststyle": "AUTO",
-      "sortkey1": null,
-      "size_mb": 4367.17,
-      "rows_estimate": 4572300,
-      "encoded": "N",
-      "pct_used": 12.14
+      "cluster_by": [
+        "customer_id"
+      ],
+      "auto_clustering": false,
+      "retention_time": 1,
+      "transient": false,
+      "size_mb": 1220.65,
+      "rows_estimate": 860791
     },
     {
       "schema": "public",
       "table": "order_items",
-      "diststyle": "ALL",
-      "sortkey1": null,
-      "size_mb": 1192.62,
-      "rows_estimate": 3188061,
-      "encoded": "N",
-      "pct_used": 12.11
+      "cluster_by": [
+        "quantity"
+      ],
+      "auto_clustering": false,
+      "retention_time": 7,
+      "transient": false,
+      "size_mb": 1135.52,
+      "rows_estimate": 1835068
     },
     {
       "schema": "public",
       "table": "products",
-      "diststyle": "KEY",
-      "sortkey1": null,
-      "size_mb": 3044.18,
-      "rows_estimate": 1912749,
-      "encoded": "Y",
-      "pct_used": 13.0
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 7,
+      "transient": false,
+      "size_mb": 3868.43,
+      "rows_estimate": 2334632
     },
     {
       "schema": "public",
       "table": "categories",
-      "diststyle": "ALL",
-      "sortkey1": null,
-      "size_mb": 1415.71,
-      "rows_estimate": 1371719,
-      "encoded": "Y",
-      "pct_used": 10.27
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 14,
+      "transient": false,
+      "size_mb": 1999.14,
+      "rows_estimate": 2855228
     },
     {
       "schema": "analytics",
       "table": "page_views",
-      "diststyle": "ALL",
-      "sortkey1": null,
-      "size_mb": 3264.82,
-      "rows_estimate": 1770852,
-      "encoded": "Y",
-      "pct_used": 9.84
+      "cluster_by": [
+        "properties"
+      ],
+      "auto_clustering": false,
+      "retention_time": 1,
+      "transient": false,
+      "size_mb": 1192.62,
+      "rows_estimate": 3188061
     },
     {
       "schema": "analytics",
       "table": "sessions",
-      "diststyle": "EVEN",
-      "sortkey1": null,
-      "size_mb": 3672.73,
-      "rows_estimate": 1840795,
-      "encoded": "N",
-      "pct_used": 1.37
+      "cluster_by": [
+        "user_id"
+      ],
+      "auto_clustering": false,
+      "retention_time": 90,
+      "transient": false,
+      "size_mb": 1910.76,
+      "rows_estimate": 4499207
     },
     {
       "schema": "analytics",
       "table": "user_segments",
-      "diststyle": "ALL",
-      "sortkey1": null,
-      "size_mb": 1372.75,
-      "rows_estimate": 961929,
-      "encoded": "N",
-      "pct_used": 1.68
+      "cluster_by": [
+        "segment_id"
+      ],
+      "auto_clustering": true,
+      "retention_time": 14,
+      "transient": false,
+      "size_mb": 3760.6,
+      "rows_estimate": 3034614
     },
     {
       "schema": "analytics",
       "table": "ab_test_results",
-      "diststyle": "EVEN",
-      "sortkey1": null,
-      "size_mb": 5521.04,
-      "rows_estimate": 4259584,
-      "encoded": "N",
-      "pct_used": 11.44
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 30,
+      "transient": false,
+      "size_mb": 3438.03,
+      "rows_estimate": 1953791
     },
     {
       "schema": "analytics",
       "table": "funnel_events",
-      "diststyle": "KEY",
-      "sortkey1": null,
-      "size_mb": 3599.25,
-      "rows_estimate": 2021577,
-      "encoded": "Y",
-      "pct_used": 10.98
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 14,
+      "transient": false,
+      "size_mb": 1508.61,
+      "rows_estimate": 3061434
     },
     {
       "schema": "staging",
       "table": "stg_customers_raw",
-      "diststyle": "ALL",
-      "sortkey1": null,
-      "size_mb": 6666.75,
-      "rows_estimate": 3347989,
-      "encoded": "N",
-      "pct_used": 13.5
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 7,
+      "transient": true,
+      "size_mb": 777.82,
+      "rows_estimate": 599967
     },
     {
       "schema": "staging",
       "table": "stg_orders_raw",
-      "diststyle": "KEY",
-      "sortkey1": null,
-      "size_mb": 20.1,
-      "rows_estimate": 61321,
-      "encoded": "Y",
-      "pct_used": 1.02
+      "cluster_by": [
+        "batch_id"
+      ],
+      "auto_clustering": true,
+      "retention_time": 14,
+      "transient": true,
+      "size_mb": 2183.99,
+      "rows_estimate": 3184102
     },
     {
       "schema": "staging",
       "table": "stg_products_raw",
-      "diststyle": "EVEN",
-      "sortkey1": null,
-      "size_mb": 5927.65,
-      "rows_estimate": 4791256,
-      "encoded": "N",
-      "pct_used": 12.11
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 14,
+      "transient": true,
+      "size_mb": 287.92,
+      "rows_estimate": 470241
     },
     {
       "schema": "staging",
       "table": "stg_transactions_raw",
-      "diststyle": "ALL",
-      "sortkey1": null,
-      "size_mb": 255.5,
-      "rows_estimate": 826588,
-      "encoded": "Y",
-      "pct_used": 3.74
+      "cluster_by": [
+        "batch_id"
+      ],
+      "auto_clustering": false,
+      "retention_time": 7,
+      "transient": true,
+      "size_mb": 322.48,
+      "rows_estimate": 556230
     },
     {
       "schema": "staging",
       "table": "stg_clickstream",
-      "diststyle": "KEY",
-      "sortkey1": null,
-      "size_mb": 631.88,
-      "rows_estimate": 633374,
-      "encoded": "Y",
-      "pct_used": 9.79
+      "cluster_by": [
+        "raw_payload"
+      ],
+      "auto_clustering": false,
+      "retention_time": 7,
+      "transient": true,
+      "size_mb": 5950.51,
+      "rows_estimate": 3319800
     },
     {
       "schema": "finance",
       "table": "invoices",
-      "diststyle": "EVEN",
-      "sortkey1": null,
-      "size_mb": 6139.4,
-      "rows_estimate": 3365169,
-      "encoded": "N",
-      "pct_used": 0.04
+      "cluster_by": [
+        "customer_id"
+      ],
+      "auto_clustering": false,
+      "retention_time": 14,
+      "transient": false,
+      "size_mb": 5511.56,
+      "rows_estimate": 4710097
     },
     {
       "schema": "finance",
       "table": "payments",
-      "diststyle": "KEY",
-      "sortkey1": null,
-      "size_mb": 7407.49,
-      "rows_estimate": 4859516,
-      "encoded": "N",
-      "pct_used": 0.87
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 1,
+      "transient": false,
+      "size_mb": 1297.47,
+      "rows_estimate": 1161410
     },
     {
       "schema": "finance",
       "table": "refunds",
-      "diststyle": "EVEN",
-      "sortkey1": null,
-      "size_mb": 1907.53,
-      "rows_estimate": 1006681,
-      "encoded": "Y",
-      "pct_used": 9.29
+      "cluster_by": [
+        "customer_id"
+      ],
+      "auto_clustering": true,
+      "retention_time": 30,
+      "transient": false,
+      "size_mb": 1705.79,
+      "rows_estimate": 1283125
     },
     {
       "schema": "finance",
       "table": "ledger_entries",
-      "diststyle": "KEY",
-      "sortkey1": null,
-      "size_mb": 2950.71,
-      "rows_estimate": 3836477,
-      "encoded": "Y",
-      "pct_used": 6.88
+      "cluster_by": [
+        "id"
+      ],
+      "auto_clustering": true,
+      "retention_time": 90,
+      "transient": false,
+      "size_mb": 4525.83,
+      "rows_estimate": 3927287
     },
     {
       "schema": "finance",
       "table": "exchange_rates",
-      "diststyle": "ALL",
-      "sortkey1": null,
-      "size_mb": 6253.21,
-      "rows_estimate": 3676758,
-      "encoded": "Y",
-      "pct_used": 10.02
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 30,
+      "transient": false,
+      "size_mb": 1144.11,
+      "rows_estimate": 2854598
     },
     {
       "schema": "marketing",
       "table": "campaigns",
-      "diststyle": "ALL",
-      "sortkey1": null,
-      "size_mb": 2227.15,
-      "rows_estimate": 4641776,
-      "encoded": "Y",
-      "pct_used": 10.77
+      "cluster_by": [
+        "created_by"
+      ],
+      "auto_clustering": true,
+      "retention_time": 14,
+      "transient": false,
+      "size_mb": 4309.08,
+      "rows_estimate": 2210467
     },
     {
       "schema": "marketing",
       "table": "email_sends",
-      "diststyle": "ALL",
-      "sortkey1": null,
-      "size_mb": 4444.97,
-      "rows_estimate": 2799075,
-      "encoded": "Y",
-      "pct_used": 11.12
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 7,
+      "transient": false,
+      "size_mb": 5521.04,
+      "rows_estimate": 4259584
     },
     {
       "schema": "marketing",
       "table": "ad_impressions",
-      "diststyle": "KEY",
-      "sortkey1": null,
-      "size_mb": 2215.31,
-      "rows_estimate": 2586858,
-      "encoded": "N",
-      "pct_used": 3.16
+      "cluster_by": [
+        "device_type"
+      ],
+      "auto_clustering": true,
+      "retention_time": 1,
+      "transient": false,
+      "size_mb": 8247.0,
+      "rows_estimate": 4449929
     },
     {
       "schema": "marketing",
       "table": "conversions",
-      "diststyle": "AUTO",
-      "sortkey1": null,
-      "size_mb": 4483.24,
-      "rows_estimate": 2787573,
-      "encoded": "Y",
-      "pct_used": 4.01
+      "cluster_by": null,
+      "auto_clustering": false,
+      "retention_time": 90,
+      "transient": false,
+      "size_mb": 1628.4,
+      "rows_estimate": 2580615
     },
     {
       "schema": "marketing",
       "table": "attribution_touches",
-      "diststyle": "EVEN",
-      "sortkey1": null,
-      "size_mb": 4294.92,
-      "rows_estimate": 2561126,
-      "encoded": "Y",
-      "pct_used": 0.36
+      "cluster_by": [
+        "campaign_id"
+      ],
+      "auto_clustering": true,
+      "retention_time": 30,
+      "transient": false,
+      "size_mb": 1091.81,
+      "rows_estimate": 719513
     }
   ],
   "columns": [
@@ -260,11 +289,9 @@
       "table": "customers",
       "column": "customer_id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": "customer_id",
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -273,9 +300,7 @@
       "ordinal_position": 2,
       "data_type": "VARCHAR(128)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -284,9 +309,7 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(128)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -295,9 +318,7 @@
       "ordinal_position": 4,
       "data_type": "VARCHAR(256)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -306,31 +327,25 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(32)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "customers",
       "column": "created_at",
       "ordinal_position": 6,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "customers",
       "column": "updated_at",
       "ordinal_position": 7,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -339,20 +354,16 @@
       "ordinal_position": 8,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "customers",
       "column": "lifetime_value",
       "ordinal_position": 9,
-      "data_type": "DECIMAL(12,2)",
+      "data_type": "NUMBER(12,2)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -361,31 +372,25 @@
       "ordinal_position": 10,
       "data_type": "VARCHAR(32)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "orders",
       "column": "order_id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": "order_id",
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "orders",
       "column": "customer_id",
       "ordinal_position": 2,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -394,9 +399,7 @@
       "ordinal_position": 3,
       "data_type": "DATE",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -405,42 +408,34 @@
       "ordinal_position": 4,
       "data_type": "VARCHAR(32)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "orders",
       "column": "total_amount",
       "ordinal_position": 5,
-      "data_type": "DECIMAL(14,2)",
+      "data_type": "NUMBER(14,2)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "orders",
       "column": "discount_amount",
       "ordinal_position": 6,
-      "data_type": "DECIMAL(10,2)",
+      "data_type": "NUMBER(10,2)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "orders",
       "column": "shipping_cost",
       "ordinal_position": 7,
-      "data_type": "DECIMAL(8,2)",
+      "data_type": "NUMBER(8,2)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -449,130 +444,106 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(3)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "orders",
       "column": "created_at",
       "ordinal_position": 9,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "orders",
       "column": "warehouse_id",
       "ordinal_position": 10,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "order_items",
       "column": "item_id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": "item_id",
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "order_items",
       "column": "order_id",
       "ordinal_position": 2,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "order_items",
       "column": "product_id",
       "ordinal_position": 3,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "order_items",
       "column": "quantity",
       "ordinal_position": 4,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "order_items",
       "column": "unit_price",
       "ordinal_position": 5,
-      "data_type": "DECIMAL(10,2)",
+      "data_type": "NUMBER(10,2)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "order_items",
       "column": "discount_pct",
       "ordinal_position": 6,
-      "data_type": "DECIMAL(5,2)",
+      "data_type": "NUMBER(5,2)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "order_items",
       "column": "line_total",
       "ordinal_position": 7,
-      "data_type": "DECIMAL(12,2)",
+      "data_type": "NUMBER(12,2)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "order_items",
       "column": "created_at",
       "ordinal_position": 8,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "products",
       "column": "product_id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "public",
@@ -581,20 +552,16 @@
       "ordinal_position": 2,
       "data_type": "VARCHAR(256)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "products",
       "column": "category_id",
       "ordinal_position": 3,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -603,42 +570,34 @@
       "ordinal_position": 4,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "products",
       "column": "price",
       "ordinal_position": 5,
-      "data_type": "DECIMAL(10,2)",
+      "data_type": "NUMBER(10,2)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "products",
       "column": "cost",
       "ordinal_position": 6,
-      "data_type": "DECIMAL(10,2)",
+      "data_type": "NUMBER(10,2)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "products",
       "column": "weight_kg",
       "ordinal_position": 7,
-      "data_type": "DECIMAL(6,2)",
+      "data_type": "NUMBER(6,2)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -647,42 +606,34 @@
       "ordinal_position": 8,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "products",
       "column": "created_at",
       "ordinal_position": 9,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "products",
       "column": "updated_at",
       "ordinal_position": 10,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "categories",
       "column": "id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -691,9 +642,7 @@
       "ordinal_position": 2,
       "data_type": "VARCHAR(32)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -702,9 +651,7 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(128)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -713,9 +660,7 @@
       "ordinal_position": 4,
       "data_type": "VARCHAR(512)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
@@ -724,42 +669,34 @@
       "ordinal_position": 5,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "public",
       "table": "categories",
       "column": "sort_order",
       "ordinal_position": 6,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "page_views",
       "column": "event_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": "event_id",
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "analytics",
       "table": "page_views",
       "column": "user_id",
       "ordinal_position": 2,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -768,20 +705,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "page_views",
       "column": "event_timestamp",
       "ordinal_position": 4,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -790,9 +723,7 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(128)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -801,9 +732,7 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -812,9 +741,7 @@
       "ordinal_position": 7,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -823,9 +750,7 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(32)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -834,20 +759,16 @@
       "ordinal_position": 9,
       "data_type": "VARCHAR(2)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "page_views",
       "column": "properties",
       "ordinal_position": 10,
-      "data_type": "VARCHAR(4096)",
+      "data_type": "VARIANT",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -856,64 +777,52 @@
       "ordinal_position": 1,
       "data_type": "VARCHAR(128)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": "session_id",
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "sessions",
       "column": "user_id",
       "ordinal_position": 2,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "sessions",
       "column": "start_time",
       "ordinal_position": 3,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "sessions",
       "column": "end_time",
       "ordinal_position": 4,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "sessions",
       "column": "duration_seconds",
       "ordinal_position": 5,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "sessions",
       "column": "page_count",
       "ordinal_position": 6,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -922,9 +831,7 @@
       "ordinal_position": 7,
       "data_type": "VARCHAR(32)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -933,9 +840,7 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -944,9 +849,7 @@
       "ordinal_position": 9,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -955,20 +858,16 @@
       "ordinal_position": 10,
       "data_type": "VARCHAR(2)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "user_segments",
       "column": "segment_id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "analytics",
@@ -977,42 +876,34 @@
       "ordinal_position": 2,
       "data_type": "VARCHAR(128)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "user_segments",
       "column": "criteria_json",
       "ordinal_position": 3,
-      "data_type": "VARCHAR(4096)",
+      "data_type": "VARIANT",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "user_segments",
       "column": "user_count",
       "ordinal_position": 4,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "user_segments",
       "column": "created_at",
       "ordinal_position": 5,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -1021,20 +912,16 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "ab_test_results",
       "column": "test_id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": "test_id",
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "analytics",
@@ -1043,9 +930,7 @@
       "ordinal_position": 2,
       "data_type": "VARCHAR(128)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -1054,20 +939,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(32)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "ab_test_results",
       "column": "user_id",
       "ordinal_position": 4,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -1076,64 +957,52 @@
       "ordinal_position": 5,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "ab_test_results",
       "column": "revenue",
       "ordinal_position": 6,
-      "data_type": "DECIMAL(10,2)",
+      "data_type": "NUMBER(10,2)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "ab_test_results",
       "column": "assigned_at",
       "ordinal_position": 7,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "ab_test_results",
       "column": "converted_at",
       "ordinal_position": 8,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "funnel_events",
       "column": "event_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": "event_id",
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "analytics",
       "table": "funnel_events",
       "column": "user_id",
       "ordinal_position": 2,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -1142,20 +1011,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "funnel_events",
       "column": "event_timestamp",
       "ordinal_position": 4,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -1164,9 +1029,7 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(128)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -1175,9 +1038,7 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -1186,9 +1047,7 @@
       "ordinal_position": 7,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -1197,9 +1056,7 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(32)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
@@ -1208,42 +1065,34 @@
       "ordinal_position": 9,
       "data_type": "VARCHAR(2)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "analytics",
       "table": "funnel_events",
       "column": "properties",
       "ordinal_position": 10,
-      "data_type": "VARCHAR(4096)",
+      "data_type": "VARIANT",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_customers_raw",
       "column": "row_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_customers_raw",
       "column": "raw_payload",
       "ordinal_position": 2,
-      "data_type": "VARCHAR(65535)",
+      "data_type": "VARIANT",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1252,20 +1101,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_customers_raw",
       "column": "ingested_at",
       "ordinal_position": 4,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1274,9 +1119,7 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(256)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1285,9 +1128,7 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1296,31 +1137,25 @@
       "ordinal_position": 7,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_orders_raw",
       "column": "row_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": "row_id",
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "staging",
       "table": "stg_orders_raw",
       "column": "raw_payload",
       "ordinal_position": 2,
-      "data_type": "VARCHAR(65535)",
+      "data_type": "VARIANT",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1329,20 +1164,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_orders_raw",
       "column": "ingested_at",
       "ordinal_position": 4,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1351,9 +1182,7 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(256)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1362,9 +1191,7 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1373,31 +1200,25 @@
       "ordinal_position": 7,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_products_raw",
       "column": "row_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_products_raw",
       "column": "raw_payload",
       "ordinal_position": 2,
-      "data_type": "VARCHAR(65535)",
+      "data_type": "VARIANT",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1406,20 +1227,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_products_raw",
       "column": "ingested_at",
       "ordinal_position": 4,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1428,9 +1245,7 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(256)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1439,9 +1254,7 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1450,31 +1263,25 @@
       "ordinal_position": 7,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_transactions_raw",
       "column": "row_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": "row_id",
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "staging",
       "table": "stg_transactions_raw",
       "column": "raw_payload",
       "ordinal_position": 2,
-      "data_type": "VARCHAR(65535)",
+      "data_type": "VARIANT",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1483,20 +1290,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_transactions_raw",
       "column": "ingested_at",
       "ordinal_position": 4,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1505,9 +1308,7 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(256)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1516,9 +1317,7 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1527,31 +1326,25 @@
       "ordinal_position": 7,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_clickstream",
       "column": "row_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": "row_id",
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_clickstream",
       "column": "raw_payload",
       "ordinal_position": 2,
-      "data_type": "VARCHAR(65535)",
+      "data_type": "VARIANT",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1560,20 +1353,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
       "table": "stg_clickstream",
       "column": "ingested_at",
       "ordinal_position": 4,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1582,9 +1371,7 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(256)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1593,9 +1380,7 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "staging",
@@ -1604,20 +1389,16 @@
       "ordinal_position": 7,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "invoices",
       "column": "id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1626,20 +1407,16 @@
       "ordinal_position": 2,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "invoices",
       "column": "amount",
       "ordinal_position": 3,
-      "data_type": "DECIMAL(14,2)",
+      "data_type": "NUMBER(14,2)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1648,9 +1425,7 @@
       "ordinal_position": 4,
       "data_type": "VARCHAR(3)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1659,9 +1434,7 @@
       "ordinal_position": 5,
       "data_type": "DATE",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1670,20 +1443,16 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(32)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "invoices",
       "column": "customer_id",
       "ordinal_position": 7,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1692,53 +1461,43 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "invoices",
       "column": "created_at",
       "ordinal_position": 9,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "invoices",
       "column": "updated_at",
       "ordinal_position": 10,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "payments",
       "column": "payment_id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": "payment_id",
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "finance",
       "table": "payments",
       "column": "invoice_id",
       "ordinal_position": 2,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1747,20 +1506,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(32)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "payments",
       "column": "amount",
       "ordinal_position": 4,
-      "data_type": "DECIMAL(14,2)",
+      "data_type": "NUMBER(14,2)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1769,9 +1524,7 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(3)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1780,9 +1533,7 @@
       "ordinal_position": 6,
       "data_type": "DATE",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1791,9 +1542,7 @@
       "ordinal_position": 7,
       "data_type": "VARCHAR(32)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1802,31 +1551,25 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(128)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "payments",
       "column": "created_at",
       "ordinal_position": 9,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "refunds",
       "column": "id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": "id",
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1835,20 +1578,16 @@
       "ordinal_position": 2,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "refunds",
       "column": "amount",
       "ordinal_position": 3,
-      "data_type": "DECIMAL(14,2)",
+      "data_type": "NUMBER(14,2)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1857,9 +1596,7 @@
       "ordinal_position": 4,
       "data_type": "VARCHAR(3)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1868,9 +1605,7 @@
       "ordinal_position": 5,
       "data_type": "DATE",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1879,20 +1614,16 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(32)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "refunds",
       "column": "customer_id",
       "ordinal_position": 7,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1901,42 +1632,34 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "refunds",
       "column": "created_at",
       "ordinal_position": 9,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "refunds",
       "column": "updated_at",
       "ordinal_position": 10,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "ledger_entries",
       "column": "id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "finance",
@@ -1945,20 +1668,16 @@
       "ordinal_position": 2,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "ledger_entries",
       "column": "amount",
       "ordinal_position": 3,
-      "data_type": "DECIMAL(14,2)",
+      "data_type": "NUMBER(14,2)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1967,9 +1686,7 @@
       "ordinal_position": 4,
       "data_type": "VARCHAR(3)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1978,9 +1695,7 @@
       "ordinal_position": 5,
       "data_type": "DATE",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -1989,20 +1704,16 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(32)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "ledger_entries",
       "column": "customer_id",
       "ordinal_position": 7,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -2011,42 +1722,34 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "ledger_entries",
       "column": "created_at",
       "ordinal_position": 9,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "ledger_entries",
       "column": "updated_at",
       "ordinal_position": 10,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "exchange_rates",
       "column": "id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": "id",
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -2055,9 +1758,7 @@
       "ordinal_position": 2,
       "data_type": "VARCHAR(32)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -2066,9 +1767,7 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(128)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -2077,9 +1776,7 @@
       "ordinal_position": 4,
       "data_type": "VARCHAR(512)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
@@ -2088,31 +1785,25 @@
       "ordinal_position": 5,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "finance",
       "table": "exchange_rates",
       "column": "sort_order",
       "ordinal_position": 6,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "campaigns",
       "column": "campaign_id",
       "ordinal_position": 1,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": "campaign_id",
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "marketing",
@@ -2121,9 +1812,7 @@
       "ordinal_position": 2,
       "data_type": "VARCHAR(256)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2132,9 +1821,7 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2143,9 +1830,7 @@
       "ordinal_position": 4,
       "data_type": "DATE",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2154,31 +1839,25 @@
       "ordinal_position": 5,
       "data_type": "DATE",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "campaigns",
       "column": "budget",
       "ordinal_position": 6,
-      "data_type": "DECIMAL(12,2)",
+      "data_type": "NUMBER(12,2)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "campaigns",
       "column": "spend",
       "ordinal_position": 7,
-      "data_type": "DECIMAL(12,2)",
+      "data_type": "NUMBER(12,2)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2187,9 +1866,7 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(32)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2198,42 +1875,34 @@
       "ordinal_position": 9,
       "data_type": "VARCHAR(64)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "campaigns",
       "column": "created_at",
       "ordinal_position": 10,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "email_sends",
       "column": "event_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": "event_id",
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "marketing",
       "table": "email_sends",
       "column": "user_id",
       "ordinal_position": 2,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2242,20 +1911,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "email_sends",
       "column": "event_timestamp",
       "ordinal_position": 4,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2264,9 +1929,7 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(128)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2275,9 +1938,7 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2286,9 +1947,7 @@
       "ordinal_position": 7,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2297,9 +1956,7 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(32)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2308,42 +1965,34 @@
       "ordinal_position": 9,
       "data_type": "VARCHAR(2)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "email_sends",
       "column": "properties",
       "ordinal_position": 10,
-      "data_type": "VARCHAR(4096)",
+      "data_type": "VARIANT",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "ad_impressions",
       "column": "event_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": "event_id",
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "marketing",
       "table": "ad_impressions",
       "column": "user_id",
       "ordinal_position": 2,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2352,20 +2001,16 @@
       "ordinal_position": 3,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "ad_impressions",
       "column": "event_timestamp",
       "ordinal_position": 4,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2374,9 +2019,7 @@
       "ordinal_position": 5,
       "data_type": "VARCHAR(128)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2385,9 +2028,7 @@
       "ordinal_position": 6,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2396,9 +2037,7 @@
       "ordinal_position": 7,
       "data_type": "VARCHAR(1024)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2407,9 +2046,7 @@
       "ordinal_position": 8,
       "data_type": "VARCHAR(32)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2418,53 +2055,43 @@
       "ordinal_position": 9,
       "data_type": "VARCHAR(2)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "ad_impressions",
       "column": "properties",
       "ordinal_position": 10,
-      "data_type": "VARCHAR(4096)",
+      "data_type": "VARIANT",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "conversions",
       "column": "conversion_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "marketing",
       "table": "conversions",
       "column": "user_id",
       "ordinal_position": 2,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "conversions",
       "column": "campaign_id",
       "ordinal_position": 3,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "YES",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2473,31 +2100,25 @@
       "ordinal_position": 4,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "conversions",
       "column": "revenue",
       "ordinal_position": 5,
-      "data_type": "DECIMAL(12,2)",
+      "data_type": "NUMBER(12,2)",
       "nullable": "YES",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "conversions",
       "column": "converted_at",
       "ordinal_position": 6,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2506,42 +2127,34 @@
       "ordinal_position": 7,
       "data_type": "VARCHAR(32)",
       "nullable": "YES",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "attribution_touches",
       "column": "touch_id",
       "ordinal_position": 1,
-      "data_type": "BIGINT",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "zstd",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": true
     },
     {
       "schema": "marketing",
       "table": "attribution_touches",
       "column": "user_id",
       "ordinal_position": 2,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "attribution_touches",
       "column": "campaign_id",
       "ordinal_position": 3,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2550,31 +2163,25 @@
       "ordinal_position": 4,
       "data_type": "VARCHAR(64)",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "attribution_touches",
       "column": "touch_timestamp",
       "ordinal_position": 5,
-      "data_type": "TIMESTAMP",
+      "data_type": "TIMESTAMP_NTZ",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "attribution_touches",
       "column": "touch_position",
       "ordinal_position": 6,
-      "data_type": "INTEGER",
+      "data_type": "NUMBER(38,0)",
       "nullable": "NO",
-      "encoding": "bytedict",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
@@ -2583,20 +2190,16 @@
       "ordinal_position": 7,
       "data_type": "BOOLEAN",
       "nullable": "NO",
-      "encoding": "raw",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     },
     {
       "schema": "marketing",
       "table": "attribution_touches",
       "column": "credit",
       "ordinal_position": 8,
-      "data_type": "DECIMAL(5,4)",
+      "data_type": "NUMBER(5,4)",
       "nullable": "YES",
-      "encoding": "lzo",
-      "distkey": null,
-      "sortkey_position": 0
+      "autoincrement": false
     }
   ],
   "constraints": [
@@ -2925,26 +2528,26 @@
     {
       "schema": "analytics",
       "name": "sp_refresh_user_segments",
-      "language": "plpgsql",
+      "language": "sql",
       "arg_types": "various",
-      "return_type": "void",
-      "source": "CREATE OR REPLACE PROCEDURE analytics.sp_refresh_user_segments()\nAS $$\nDECLARE\n    v_count INT;\nBEGIN\n    DELETE FROM analytics.user_segments WHERE created_at < DATEADD(day, -90, GETDATE());\n\n    INSERT INTO analytics.user_segments (segment_name, criteria_json, user_count, created_at)\n    SELECT 'high_value', '{\"ltv_min\": 1000}',\n           COUNT(*), GETDATE()\n    FROM public.customers\n    WHERE lifetime_value >= 1000;\n\n    GET DIAGNOSTICS v_count = ROW_COUNT;\n    RAISE INFO 'Refreshed segments: % rows', v_count;\nEND;\n$$ LANGUAGE plpgsql;"
+      "return_type": "VARCHAR",
+      "source": "CREATE OR REPLACE PROCEDURE analytics.sp_refresh_user_segments()\nRETURNS VARCHAR\nLANGUAGE SQL\nEXECUTE AS CALLER\nAS\n$$\nDECLARE\n    v_count INTEGER;\n    res RESULTSET;\nBEGIN\n    DELETE FROM analytics.user_segments WHERE created_at < DATEADD(day, -90, CURRENT_TIMESTAMP());\n\n    INSERT INTO analytics.user_segments (segment_name, criteria_json, user_count, created_at)\n    SELECT 'high_value', PARSE_JSON('{\"ltv_min\": 1000}'),\n           COUNT(*), CURRENT_TIMESTAMP()\n    FROM public.customers\n    WHERE lifetime_value >= 1000;\n\n    v_count := SQLROWCOUNT;\n    RETURN 'Refreshed segments: ' || v_count::VARCHAR || ' rows';\nEND;\n$$;"
     },
     {
       "schema": "finance",
       "name": "sp_daily_revenue_snapshot",
-      "language": "plpgsql",
+      "language": "sql",
       "arg_types": "various",
-      "return_type": "void",
-      "source": "CREATE OR REPLACE PROCEDURE finance.sp_daily_revenue_snapshot(p_date DATE)\nAS $$\nBEGIN\n    INSERT INTO finance.ledger_entries (reference_number, amount, currency_code,\n                                        transaction_date, status, created_at)\n    SELECT 'SNAP-' || TO_CHAR(p_date, 'YYYYMMDD'),\n           SUM(total_amount), 'USD', p_date, 'posted', GETDATE()\n    FROM public.orders\n    WHERE order_date = p_date AND status = 'completed';\n\n    IF NOT FOUND THEN\n        RAISE WARNING 'No completed orders for %', p_date;\n    END IF;\nEND;\n$$ LANGUAGE plpgsql;"
+      "return_type": "VARCHAR",
+      "source": "CREATE OR REPLACE PROCEDURE finance.sp_daily_revenue_snapshot(p_date DATE)\nRETURNS VARCHAR\nLANGUAGE SQL\nAS\n$$\nDECLARE\n    res RESULTSET;\nBEGIN\n    INSERT INTO finance.ledger_entries (reference_number, amount, currency_code,\n                                        transaction_date, status, created_at)\n    SELECT 'SNAP-' || TO_CHAR(p_date, 'YYYYMMDD'),\n           SUM(total_amount), 'USD', p_date, 'posted', CURRENT_TIMESTAMP()\n    FROM public.orders\n    WHERE order_date = p_date AND status = 'completed';\n\n    IF (SQLROWCOUNT = 0) THEN\n        RETURN 'No completed orders for ' || p_date::VARCHAR;\n    END IF;\n    RETURN 'Snapshot created';\nEND;\n$$;"
     },
     {
       "schema": "marketing",
       "name": "sp_campaign_roi_report",
-      "language": "plpgsql",
+      "language": "javascript",
       "arg_types": "various",
-      "return_type": "void",
-      "source": "CREATE OR REPLACE PROCEDURE marketing.sp_campaign_roi_report(\n    p_start_date DATE, p_end_date DATE\n)\nAS $$\nDECLARE\n    rec RECORD;\n    v_cursor CURSOR FOR\n        SELECT c.campaign_id, c.campaign_name, c.spend,\n               COALESCE(SUM(cv.revenue), 0) AS total_revenue\n        FROM marketing.campaigns c\n        LEFT JOIN marketing.conversions cv ON c.campaign_id = cv.campaign_id\n            AND cv.converted_at BETWEEN p_start_date AND p_end_date\n        WHERE c.start_date <= p_end_date\n        GROUP BY c.campaign_id, c.campaign_name, c.spend;\nBEGIN\n    FOR rec IN v_cursor LOOP\n        RAISE INFO 'Campaign: %, Spend: %, Revenue: %, ROI: %',\n            rec.campaign_name, rec.spend, rec.total_revenue,\n            CASE WHEN rec.spend > 0\n                 THEN ROUND((rec.total_revenue - rec.spend) / rec.spend * 100, 2)\n                 ELSE 0 END;\n    END LOOP;\nEND;\n$$ LANGUAGE plpgsql;"
+      "return_type": "VARCHAR",
+      "source": "CREATE OR REPLACE PROCEDURE marketing.sp_campaign_roi_report(\n    P_START_DATE DATE, P_END_DATE DATE\n)\nRETURNS VARCHAR\nLANGUAGE JAVASCRIPT\nEXECUTE AS CALLER\nAS\n$$\n    var sql_text = `\n        SELECT c.campaign_id, c.campaign_name, c.spend,\n               COALESCE(SUM(cv.revenue), 0) AS total_revenue\n        FROM marketing.campaigns c\n        LEFT JOIN marketing.conversions cv ON c.campaign_id = cv.campaign_id\n            AND cv.converted_at BETWEEN '` + P_START_DATE + `' AND '` + P_END_DATE + `'\n        WHERE c.start_date <= '` + P_END_DATE + `'\n        GROUP BY c.campaign_id, c.campaign_name, c.spend\n    `;\n    var stmt = snowflake.createStatement({sqlText: sql_text});\n    var rs = stmt.execute();\n    var result = '';\n    while (rs.next()) {\n        var name = rs.getColumnValue('CAMPAIGN_NAME');\n        var spend = rs.getColumnValue('SPEND');\n        var rev = rs.getColumnValue('TOTAL_REVENUE');\n        var roi = spend > 0 ? ((rev - spend) / spend * 100).toFixed(2) : 0;\n        result += 'Campaign: ' + name + ', Spend: ' + spend + ', Revenue: ' + rev + ', ROI: ' + roi + '%\\n';\n    }\n    return result;\n$$;"
     }
   ],
   "udfs": [
@@ -2954,7 +2557,7 @@
       "language": "sql",
       "arg_types": "VARCHAR",
       "return_type": "VARCHAR",
-      "source": "CREATE OR REPLACE FUNCTION public.f_mask_email(p_email VARCHAR)\nRETURNS VARCHAR\nSTABLE\nAS $$\n    SELECT CASE\n        WHEN CHARINDEX('@', p_email) > 0\n        THEN LEFT(p_email, 1) || '***' || SUBSTRING(p_email, CHARINDEX('@', p_email), LEN(p_email))\n        ELSE '***'\n    END\n$$ LANGUAGE sql;"
+      "source": "CREATE OR REPLACE FUNCTION public.f_mask_email(p_email VARCHAR)\nRETURNS VARCHAR\nAS\n$$\n    SELECT CASE\n        WHEN POSITION('@' IN p_email) > 0\n        THEN LEFT(p_email, 1) || '***' || SUBSTR(p_email, POSITION('@' IN p_email), LEN(p_email))\n        ELSE '***'\n    END\n$$;"
     },
     {
       "schema": "finance",
@@ -2962,7 +2565,7 @@
       "language": "sql",
       "arg_types": "VARCHAR",
       "return_type": "VARCHAR",
-      "source": "CREATE OR REPLACE FUNCTION finance.f_fiscal_quarter(p_date DATE)\nRETURNS VARCHAR\nSTABLE\nAS $$\n    SELECT 'FY' || EXTRACT(YEAR FROM DATEADD(month, 3, p_date))\n           || '-Q' || CEILING(EXTRACT(MONTH FROM DATEADD(month, 3, p_date)) / 3.0)\n$$ LANGUAGE sql;"
+      "source": "CREATE OR REPLACE FUNCTION finance.f_fiscal_quarter(p_date DATE)\nRETURNS VARCHAR\nAS\n$$\n    SELECT 'FY' || EXTRACT(YEAR FROM DATEADD(month, 3, p_date))\n           || '-Q' || CEIL(EXTRACT(MONTH FROM DATEADD(month, 3, p_date)) / 3.0)\n$$;"
     }
   ],
   "views": [
@@ -2979,7 +2582,7 @@
     {
       "schema": "marketing",
       "view_name": "v_campaign_performance",
-      "definition": "CREATE OR REPLACE VIEW marketing.v_campaign_performance AS\nSELECT c.campaign_id, c.campaign_name, c.channel, c.budget, c.spend,\n       COUNT(DISTINCT cv.conversion_id) AS conversions,\n       COALESCE(SUM(cv.revenue), 0) AS total_revenue,\n       CASE WHEN c.spend > 0\n            THEN ROUND((COALESCE(SUM(cv.revenue), 0) - c.spend) / c.spend * 100, 2)\n            ELSE 0 END AS roi_pct\nFROM marketing.campaigns c\nLEFT JOIN marketing.conversions cv ON c.campaign_id = cv.campaign_id\nGROUP BY c.campaign_id, c.campaign_name, c.channel, c.budget, c.spend;"
+      "definition": "CREATE OR REPLACE VIEW marketing.v_campaign_performance AS\nSELECT c.campaign_id, c.campaign_name, c.channel, c.budget, c.spend,\n       COUNT(DISTINCT cv.conversion_id) AS conversions,\n       COALESCE(SUM(cv.revenue), 0) AS total_revenue,\n       IFF(c.spend > 0,\n           ROUND((COALESCE(SUM(cv.revenue), 0) - c.spend) / c.spend * 100, 2),\n           0) AS roi_pct\nFROM marketing.campaigns c\nLEFT JOIN marketing.conversions cv ON c.campaign_id = cv.campaign_id\nGROUP BY c.campaign_id, c.campaign_name, c.channel, c.budget, c.spend;"
     }
   ],
   "materialized_views": []

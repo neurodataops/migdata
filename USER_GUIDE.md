@@ -1,19 +1,21 @@
-# User Guide — Redshift to Databricks Migration Simulator
+# User Guide — MigData (Any Source to Any Target)
 
 ## Table of Contents
 
 1. [Prerequisites](#1-prerequisites)
 2. [Installation](#2-installation)
 3. [Quick Start](#3-quick-start)
-4. [Running the Full Pipeline](#4-running-the-full-pipeline)
-5. [Running Individual Steps](#5-running-individual-steps)
-6. [Launching the Dashboard](#6-launching-the-dashboard)
-7. [Dashboard Tabs Reference](#7-dashboard-tabs-reference)
-8. [Standalone Tools](#8-standalone-tools)
-9. [Configuration](#9-configuration)
-10. [Output Artifacts](#10-output-artifacts)
-11. [Switching from Mock to Real Systems](#11-switching-from-mock-to-real-systems)
-12. [Troubleshooting](#12-troubleshooting)
+4. [Logging In & Connecting](#4-logging-in--connecting)
+5. [Choosing Source and Target Platform](#5-choosing-source-and-target-platform)
+6. [Running the Full Pipeline](#6-running-the-full-pipeline)
+7. [Running Individual Steps](#7-running-individual-steps)
+8. [Launching the Dashboard](#8-launching-the-dashboard)
+9. [Dashboard Tabs Reference](#9-dashboard-tabs-reference)
+10. [Standalone Tools](#10-standalone-tools)
+11. [Configuration](#11-configuration)
+12. [Output Artifacts](#12-output-artifacts)
+13. [Connecting Real Systems](#13-connecting-real-systems)
+14. [Troubleshooting](#14-troubleshooting)
 
 ---
 
@@ -75,11 +77,11 @@ python -m src.run_demo
 ```
 
 This will:
-1. Generate a synthetic Redshift catalog (5 schemas, 25 tables, 213 columns)
-2. Transpile all SQL from Redshift to Spark SQL (33 objects)
+1. Generate a synthetic source catalog (5 schemas, 25 tables, ~213 columns)
+2. Transpile all SQL from source dialect to Spark SQL (33 objects)
 3. Generate Parquet files with realistic synthetic data (~47K rows)
 4. Run 100 validation checks across 25 tables
-5. Execute 252 automated tests
+5. Execute automated tests (schema, SQL translation, data parity, edge cases, manual flags)
 6. Launch the Streamlit dashboard at **http://localhost:8501**
 
 To run without launching the UI:
@@ -90,7 +92,96 @@ python -m src.run_demo --no-ui
 
 ---
 
-## 4. Running the Full Pipeline
+## 4. Logging In & Connecting
+
+MigData includes a login page and a connection page that appear before the dashboard.
+
+### Step 1: Launch
+
+```bash
+streamlit run app.py
+```
+
+### Step 2: Login
+
+- Default credentials: **admin** / **admin@123**
+- Enter your username and password, then click **Log In**
+
+### Step 3: Self-registration
+
+- Click **"Don't have an account? Register"** on the login page
+- Fill in username, password (min 6 characters), and confirm password
+- Click **Register**, then log in with your new credentials
+- User accounts are stored in `config/users.json` and persist across sessions
+
+### Step 4: Connection page
+
+After logging in you are taken to the connection page:
+
+1. **Mock mode** — Check "Use Mock Data" to skip real connections. Click "Test Source Connection" to simulate a 2-second connection, then "Proceed to Dashboard"
+2. **Real connections** — Select your source platform (Redshift / Snowflake), fill in connection fields, and click "Test Source Connection". A green success message confirms the connection. Optionally test the target (Databricks) or skip it
+3. Click **"Proceed to Dashboard →"** to enter the main dashboard. The pipeline runs automatically on first entry
+
+### Logout
+
+In the dashboard sidebar, scroll to the bottom and click **Logout** to return to the login page.
+
+---
+
+## 5. Choosing Source and Target Platform
+
+The simulator supports multiple source and target platforms. You can switch platforms in two ways:
+
+### Option A — Dashboard sidebar (recommended)
+
+The sidebar has **Source platform** and **Target platform** radio buttons. Selecting a different value automatically updates `config.yaml` and re-runs the pipeline — no restart needed.
+
+### Option B — Edit `config.yaml`
+
+#### Source platforms
+
+**Redshift (default):**
+
+```yaml
+source:
+  adapter: "mock_redshift"    # or "mock" (legacy alias)
+```
+
+Uses `mock_redshift.py` (Redshift-style catalog with DISTKEY, SORTKEY, ENCODE, PL/pgSQL stored procs) and `mock_converter.py` (30 Redshift-to-Spark rewrite rules).
+
+**Snowflake:**
+
+```yaml
+source:
+  adapter: "mock_snowflake"
+```
+
+Uses `mock_snowflake.py` (Snowflake-style catalog with CLUSTER BY, VARIANT, TIMESTAMP_NTZ, JavaScript stored procs) and `mock_snowflake_converter.py` (30 Snowflake-to-Spark rewrite rules).
+
+#### Target platforms
+
+**Databricks (default):**
+
+```yaml
+target:
+  platform: "databricks"     # "databricks" (more targets coming)
+```
+
+After changing the source or target, re-run the pipeline to regenerate all artifacts:
+
+```bash
+python -m src.run_demo --no-ui
+```
+
+The dashboard, test runner, and pipeline all adapt automatically to the configured platforms. All UI labels update dynamically (e.g. "Redshift → Databricks Demo" or "Snowflake → Databricks Demo").
+
+### Source ≠ target validation
+
+The dashboard enforces that source and target cannot be the same platform. If a future platform appears in both lists, selecting the same for source and target shows an error and blocks the app.
+
+---
+
+## 6. Running the Full Pipeline
 
 ### From the command line
 
@@ -99,21 +190,22 @@ cd C:\dev\data-migration
 python -m src.run_demo
 ```
 
-Expected output:
+Expected output (Redshift example):
 
 ```
 ============================================================
-  Redshift -> Databricks Migration Simulator
+  Redshift -> Databricks MigData
 ============================================================
   Config   : config.yaml
   Seed     : 42
-  Adapters : source=mock, conversion=mock, loader=mock, validation=mock
+  Platform : Redshift
+  Adapters : source=mock_redshift, conversion=mock, loader=mock, validation=mock
 ============================================================
 
 STEP 1 -- Generate Source Metadata
   Tables: 25, Columns: 213, Queries: 682
 
-STEP 2 -- Convert SQL (Redshift -> Spark)
+STEP 2 -- Convert SQL (Redshift -> Databricks)
   AUTO: 30, WARNINGS: 0, MANUAL: 3
 
 STEP 3 -- Load Data (Parquet)
@@ -136,14 +228,28 @@ Click the **Run Full Demo Pipeline** button in the sidebar. The dashboard runs a
 
 ---
 
-## 5. Running Individual Steps
+## 7. Running Individual Steps
 
 Each pipeline step can run independently. Run them in order if starting from scratch.
 
+**Redshift path:**
+
 | Step | Command | What It Does |
 |------|---------|-------------|
-| 1 | `python -m src.mock_redshift` | Generate synthetic source catalog and query logs |
+| 1 | `python -m src.mock_redshift` | Generate synthetic Redshift catalog and query logs |
 | 2 | `python -m src.mock_converter` | Transpile Redshift SQL to Spark SQL |
+
+**Snowflake path:**
+
+| Step | Command | What It Does |
+|------|---------|-------------|
+| 1 | `python -m src.mock_snowflake` | Generate synthetic Snowflake catalog and query logs |
+| 2 | `python -m src.mock_snowflake_converter` | Transpile Snowflake SQL to Spark SQL |
+
+**Shared steps (after Step 1 and 2):**
+
+| Step | Command | What It Does |
+|------|---------|-------------|
 | 3 | `python -m src.mock_loader` | Generate Parquet files with synthetic data |
 | 4 | `python -m src.mock_validator` | Run validation checks (row count, checksum, etc.) |
 | 5 | `python -m src.test_runner` | Execute the full test suite |
@@ -154,11 +260,12 @@ Each pipeline step can run independently. Run them in order if starting from scr
 
 ```bash
 python -m src.mock_redshift --seed 123
+python -m src.mock_snowflake --seed 123
 ```
 
 ---
 
-## 6. Launching the Dashboard
+## 8. Launching the Dashboard
 
 After running the pipeline (or at least Step 1), launch the Streamlit dashboard:
 
@@ -170,6 +277,8 @@ The dashboard opens at **http://localhost:8501** in your default browser.
 
 ### Sidebar Controls
 
+- **Source platform** — Radio button to select the source warehouse (Redshift / Snowflake). Switching rewrites `config.yaml` and re-runs the pipeline
+- **Target platform** — Radio button to select the target warehouse (Databricks). Switching rewrites `config.yaml` and re-runs the pipeline. Source and target cannot be the same
 - **Schema filter** — Filter all tabs by one or more source schemas (public, analytics, staging, finance, marketing)
 - **Confidence threshold** — Adjust the threshold slider (default 0.6) to flag objects for manual review
 - **Run Full Demo Pipeline** — One-click button to regenerate all data
@@ -177,7 +286,7 @@ The dashboard opens at **http://localhost:8501** in your default browser.
 
 ---
 
-## 7. Dashboard Tabs Reference
+## 9. Dashboard Tabs Reference
 
 The dashboard has **9 tabs** organized by workflow:
 
@@ -202,10 +311,10 @@ Searchable, filterable table of all migration objects:
 Detailed schema and column browser:
 - **Schema summary** — Table count, total rows, total size per schema
 - **Table selector** — Pick any table to inspect
-- **Table properties** — Row count, size, dist style, encoding, % used
-- **Column details** — Every column with its Redshift type and auto-mapped Databricks equivalent
+- **Table properties** — Row count, size, and platform-specific properties (Redshift: dist style, encoding, % used; Snowflake: cluster by, auto clustering, retention time)
+- **Column details** — Every column with its source type and auto-mapped target equivalent
 - **Constraints** — Primary keys, foreign keys, unique constraints per table
-- **Databricks DDL preview** — Auto-generated `CREATE TABLE ... USING DELTA` statement
+- **Target DDL preview** — Auto-generated `CREATE TABLE ... USING DELTA` statement
 - CSV export for column mappings
 
 ### Tab 4: Relationships
@@ -225,7 +334,7 @@ Browse stored procedures, UDFs, views, and materialized views:
 - **Summary metrics** — Counts per object type
 - **Four sub-views** (toggle with radio buttons):
   - **Stored Procedures** — Expandable cards showing source code, language, args, return type, and referenced tables. Flagged as requiring manual rewrite
-  - **UDFs** — Source code with automation assessment (SQL UDFs = auto-convertible, Python UDFs = manual)
+  - **UDFs** — Source code with automation assessment (SQL UDFs = auto-convertible to target SQL UDF, Python UDFs = manual)
   - **Views** — View definitions with dependency analysis (which tables each view reads from) and conversion status
   - **Materialized Views** — Definitions if available
 - **Automation Assessment** — Summary table showing which metadata objects can be auto-migrated vs. need manual work, with a progress bar
@@ -240,7 +349,7 @@ End-to-end data lineage built from FK relationships, view definitions, proc sour
 
 ### Tab 7: SQL Comparison
 
-Side-by-side source (Redshift) vs. target (Databricks) SQL:
+Side-by-side source vs. target SQL (labels adapt to the configured platforms):
 - Object selector dropdown
 - Info bar: classification, difficulty, rules applied, warnings
 - Source and target SQL panels with syntax highlighting
@@ -260,7 +369,7 @@ Per-table validation scorecards:
 ### Tab 9: Manual Work
 
 Categorized list of items requiring human attention:
-- Stored procedures (need rewrite as Databricks notebooks)
+- Stored procedures (need rewrite as target-platform notebooks/workflows)
 - Manual rewrite objects (flagged by transpiler)
 - Flagged items from conversion
 - Low-confidence tables (below threshold)
@@ -269,24 +378,24 @@ Categorized list of items requiring human attention:
 
 ---
 
-## 8. Standalone Tools
+## 10. Standalone Tools
 
-These scripts complement the pipeline and can be run independently:
+These scripts complement the pipeline and can be run independently. Scripts marked **(Redshift only)** currently target Redshift and would need adaptation for Snowflake sources.
 
-| Script | Purpose | Command |
-|--------|---------|---------|
-| `metadata_extractor.py` | Extract metadata from a real Redshift cluster | `python metadata_extractor.py` |
-| `relationship_profiler.py` | Profile columns to infer FK relationships | `python relationship_profiler.py` |
-| `workload_analyzer.py` | Analyze query workload patterns | `python workload_analyzer.py` |
-| `sql_transpiler_service.py` | Advanced SQL transpilation service | `python sql_transpiler_service.py` |
-| `transpile.py` | CLI wrapper for SQL transpilation | `python transpile.py` |
-| `validation_generator.py` | Generate validation rules (Great Expectations, PyDeequ) | `python validation_generator.py` |
-| `confidence_calculator.py` | Compute per-object confidence scores | `python confidence_calculator.py` |
-| `export_to_s3.py` | Export Parquet to S3 (UNLOAD simulation) | `python export_to_s3.py` |
-| `databricks_ingest.py` | Ingest data into Databricks Delta tables | `python databricks_ingest.py` |
-| `ddl_deployer.py` | Generate deployment-ready DDL for Databricks | `python ddl_deployer.py` |
-| `deploy.sh` | Execute DDL against a Databricks SQL warehouse | `bash deploy.sh --dry-run` |
-| `capture_demo.py` | Capture dashboard screenshots (requires Playwright) | `python capture_demo.py` |
+| Script | Purpose | Platform | Command |
+|--------|---------|----------|---------|
+| `metadata_extractor.py` | Extract metadata from a real Redshift cluster | Redshift only | `python metadata_extractor.py` |
+| `relationship_profiler.py` | Profile columns to infer FK relationships | Redshift only | `python relationship_profiler.py` |
+| `workload_analyzer.py` | Analyze query workload patterns | Redshift only | `python workload_analyzer.py` |
+| `sql_transpiler_service.py` | Advanced SQL transpilation service | Redshift only | `python sql_transpiler_service.py` |
+| `transpile.py` | CLI wrapper for SQL transpilation | Redshift only | `python transpile.py` |
+| `validation_generator.py` | Generate validation rules (Great Expectations, PyDeequ) | Generic | `python validation_generator.py` |
+| `confidence_calculator.py` | Compute per-object confidence scores | Generic | `python confidence_calculator.py` |
+| `export_to_s3.py` | Export Parquet to S3 (UNLOAD simulation) | Redshift only | `python export_to_s3.py` |
+| `databricks_ingest.py` | Ingest data into Databricks Delta tables | Generic | `python databricks_ingest.py` |
+| `ddl_deployer.py` | Generate deployment-ready DDL for Databricks | Generic | `python ddl_deployer.py` |
+| `deploy.sh` | Execute DDL against a Databricks SQL warehouse | Generic | `bash deploy.sh --dry-run` |
+| `capture_demo.py` | Capture dashboard screenshots (requires Playwright) | Generic | `python capture_demo.py` |
 
 ### Relationship Profiler
 
@@ -318,7 +427,7 @@ python confidence_calculator.py --threshold 0.6
 
 ---
 
-## 9. Configuration
+## 11. Configuration
 
 All settings live in `config.yaml` at the project root.
 
@@ -326,7 +435,7 @@ All settings live in `config.yaml` at the project root.
 
 ```yaml
 project:
-  name: "Redshift to Databricks Migration"
+  name: "MigData"
   seed: 42                          # Random seed for reproducible mock data
 
 paths:
@@ -338,7 +447,10 @@ paths:
   logs: "artifacts/logs"
 
 source:
-  adapter: "mock"                   # "mock" or "redshift"
+  adapter: "mock_redshift"          # "mock_redshift" | "mock_snowflake" | "mock" (legacy) | "redshift" | "snowflake"
+
+target:
+  platform: "databricks"           # "databricks" (more targets coming)
 
 conversion:
   engine: "mock"                    # "mock" or "llm"
@@ -373,9 +485,23 @@ source:
     password: "${REDSHIFT_PASSWORD}"
 ```
 
+Or for Snowflake:
+
+```yaml
+source:
+  adapter: "snowflake"
+  snowflake:
+    account: "${SNOWFLAKE_ACCOUNT}"
+    warehouse: "${SNOWFLAKE_WAREHOUSE}"
+    database: "${SNOWFLAKE_DB}"
+    user: "${SNOWFLAKE_USER}"
+    password: "${SNOWFLAKE_PASSWORD}"
+    role: "${SNOWFLAKE_ROLE}"
+```
+
 ---
 
-## 10. Output Artifacts
+## 12. Output Artifacts
 
 After a full pipeline run, the following directories and files are produced:
 
@@ -418,23 +544,35 @@ C:\dev\data-migration\
 
 ---
 
-## 11. Switching from Mock to Real Systems
+## 13. Connecting Real Systems
 
-The toolkit uses a pluggable adapter pattern. To connect real systems:
+MigData supports connecting to real source and target systems. You can provide credentials either via the **connection page** in the UI or via **environment variables**.
 
-### Connect to Redshift
+### Real Redshift — Step by Step
 
-1. Set environment variables:
+**Prerequisites:** `psycopg2-binary` (already in `requirements.txt`)
+
+**Gather:** Cluster endpoint, port (default 5439), database name, IAM user, password.
+
+**Option A — Connection page (recommended):**
+
+1. On the connection page, select **Redshift** as source platform
+2. Fill in Host, Port, Database, User, Password
+3. Click **Test Source Connection** — wait for green success
+4. Optionally check **"Save connection details for next time"**
+5. Click **"Proceed to Dashboard →"**
+
+**Option B — Environment variables:**
 
 ```bash
-set REDSHIFT_HOST=your-cluster.region.redshift.amazonaws.com
+set REDSHIFT_HOST=my-cluster.abc123.us-east-1.redshift.amazonaws.com
 set REDSHIFT_PORT=5439
-set REDSHIFT_DB=your_database
-set REDSHIFT_USER=your_user
+set REDSHIFT_DB=analytics_dw
+set REDSHIFT_USER=migration_user
 set REDSHIFT_PASSWORD=your_password
 ```
 
-2. Update `config.yaml`:
+Then update `config.yaml`:
 
 ```yaml
 source:
@@ -447,17 +585,78 @@ source:
     password: "${REDSHIFT_PASSWORD}"
 ```
 
-3. Run the extraction tools:
+**Troubleshooting:**
+
+| Error symptom | Likely cause | Fix |
+|---|---|---|
+| Timeout / could not connect | Wrong host or port, or security group blocks access | Check Host and Port, ensure your IP is whitelisted |
+| Password authentication failed | Wrong user or password | Check User and Password |
+| Database does not exist | Wrong database name | Check Database name |
+
+### Real Snowflake — Step by Step
+
+**Prerequisites:** `pip install snowflake-connector-python>=3.6`
+
+**Gather:** Account identifier, warehouse, database, role, user, password.
+
+**Account identifier format:**
+- New URL format: `org-account` (e.g. `myorg-myaccount`)
+- Legacy format: `account.region.cloud` (e.g. `xy12345.us-east-1.aws`)
+
+**Option A — Connection page (recommended):**
+
+1. On the connection page, select **Snowflake** as source platform
+2. Fill in Account, Warehouse, Database, Role, User, Password
+3. Click **Test Source Connection** — wait for green success
+4. Optionally check **"Save connection details for next time"**
+5. Click **"Proceed to Dashboard →"**
+
+**Option B — Environment variables:**
 
 ```bash
-python metadata_extractor.py        # Extract full catalog
-python relationship_profiler.py     # Profile FK relationships
-python workload_analyzer.py         # Analyze query patterns
+set SNOWFLAKE_ACCOUNT=myorg-myaccount
+set SNOWFLAKE_WAREHOUSE=COMPUTE_WH
+set SNOWFLAKE_DB=ANALYTICS_DW
+set SNOWFLAKE_USER=migration_user
+set SNOWFLAKE_PASSWORD=your_password
+set SNOWFLAKE_ROLE=SYSADMIN
 ```
 
-### Connect to Databricks
+Then update `config.yaml`:
 
-1. Set environment variables:
+```yaml
+source:
+  adapter: "snowflake"
+  snowflake:
+    account: "${SNOWFLAKE_ACCOUNT}"
+    warehouse: "${SNOWFLAKE_WAREHOUSE}"
+    database: "${SNOWFLAKE_DB}"
+    user: "${SNOWFLAKE_USER}"
+    password: "${SNOWFLAKE_PASSWORD}"
+    role: "${SNOWFLAKE_ROLE}"
+```
+
+**Troubleshooting:**
+
+| Error symptom | Likely cause | Fix |
+|---|---|---|
+| Account not found | Wrong account identifier | Check Account identifier (format: org-account) |
+| Incorrect username or password | Wrong credentials | Check User and Password |
+| Warehouse does not exist / suspended | Wrong warehouse or it needs resuming | Check Warehouse name, ensure it is running |
+
+**Note on query logs:** Query log extraction requires `ACCOUNTADMIN` or `MONITOR` privilege to access `SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY`. Without it, catalog extraction still works but query logs will be empty.
+
+The real adapter (`src/snowflake_adapter.py`) implements `SourceAdapter` — queries `INFORMATION_SCHEMA` for metadata. No manual setup beyond installing the connector and providing credentials.
+
+### Connect to Databricks (Target)
+
+**Option A — Connection page:**
+
+1. On the connection page, uncheck **"Skip target connection"**
+2. Fill in Host, Access Token, HTTP Path
+3. Click **Test Target Connection**
+
+**Option B — Environment variables:**
 
 ```bash
 set DATABRICKS_HOST=your-workspace.cloud.databricks.com
@@ -465,7 +664,7 @@ set DATABRICKS_TOKEN=your_token
 set DATABRICKS_HTTP_PATH=/sql/1.0/warehouses/your_warehouse_id
 ```
 
-2. Update `config.yaml`:
+Then update `config.yaml`:
 
 ```yaml
 loader:
@@ -480,7 +679,7 @@ loader:
 
 ---
 
-## 12. Troubleshooting
+## 14. Troubleshooting
 
 ### "No data yet" on the dashboard
 
@@ -521,7 +720,7 @@ These tabs need the pipeline artifacts to exist. Ensure you have:
 - `artifacts/conversion_report.json` (from Step 2)
 - `mock_data/query_logs.json` (from Step 1, for lineage query heatmap)
 
-For inferred FK candidates, you need either a Redshift connection to run `relationship_profiler.py`, or manually place an `artifacts/fk_candidates.json` file.
+For inferred FK candidates, you need either a source database connection to run `relationship_profiler.py` (currently Redshift only), or manually place an `artifacts/fk_candidates.json` file.
 
 ### Pipeline step fails with timeout
 
